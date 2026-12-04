@@ -1,0 +1,59 @@
+00:40:28 remote pool start: 27 jobs 
+00:40:31 checkout sync msi f67e79d8 want f67e79d8 OK
+00:40:31 start e1l_e8F_d20_b48_0 cpu on msi (free 9.7 GB) commit f67e79d8  threads=1
+00:42:02 start e1l_e8F_d20_b48_1 cpu on msi (free 9.6 GB) commit f67e79d8  threads=1
+00:42:13 done e1l_e8F_d20_b48_0 on msi 1.7 min
+00:43:36 checkout sync msi 851e6030 want 851e6030 OK
+00:43:36 start e1l_e8F_d20_b48_2 cpu on msi (free 9.7 GB) commit 851e6030  threads=1
+00:43:47 done e1l_e8F_d20_b48_1 on msi 1.8 min
+00:45:08 start e1l_e8Fc_d20_b48_0 cpu on msi (free 9.7 GB) commit 851e6030  threads=1
+00:45:19 done e1l_e8F_d20_b48_2 on msi 1.7 min
+00:46:40 start e1l_e8Fc_d20_b48_1 cpu on msi (free 9.8 GB) commit 851e6030  threads=1
+00:46:51 done e1l_e8Fc_d20_b48_0 on msi 1.7 min
+00:48:12 start e1l_e8Fc_d20_b48_2 cpu on msi (free 9.8 GB) commit 851e6030  threads=1
+00:48:23 done e1l_e8Fc_d20_b48_1 on msi 1.7 min
+00:49:44 start e1l_e8F_d10_b48_0 cpu on msi (free 9.9 GB) commit 851e6030  threads=1
+00:49:55 done e1l_e8Fc_d20_b48_2 on msi 1.7 min
+00:51:16 start e1l_e8F_d10_b48_1 cpu on msi (free 9.9 GB) commit 851e6030  threads=1
+00:51:27 done e1l_e8F_d10_b48_0 on msi 1.7 min
+00:52:50 checkout sync msi 0b1b5408 want 0b1b5408 OK
+00:52:50 start e1l_e8F_d10_b48_2 cpu on msi (free 9.9 GB) commit 0b1b5408  threads=1
+00:53:01 done e1l_e8F_d10_b48_1 on msi 1.8 min
+00:54:22 start e1l_e8Fc_d10_b48_0 cpu on msi (free 9.9 GB) commit 0b1b5408  threads=1
+00:54:33 done e1l_e8F_d10_b48_2 on msi 1.7 min
+00:55:54 start e1l_e8Fc_d10_b48_1 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+00:56:06 done e1l_e8Fc_d10_b48_0 on msi 1.7 min
+00:57:26 start e1l_e8Fc_d10_b48_2 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+00:57:38 done e1l_e8Fc_d10_b48_1 on msi 1.7 min
+00:58:58 start e1l_e8F_d05_b48_0 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+00:59:10 done e1l_e8Fc_d10_b48_2 on msi 1.7 min
+01:00:30 start e1l_e8F_d05_b48_1 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:00:44 done e1l_e8F_d05_b48_0 on msi 1.8 min
+01:02:04 start e1l_e8F_d05_b48_2 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:02:16 done e1l_e8F_d05_b48_1 on msi 1.8 min
+01:03:37 start e1l_e8Fc_d05_b48_0 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:03:48 done e1l_e8F_d05_b48_2 on msi 1.7 min
+01:05:09 start e1l_e8Fc_d05_b48_1 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:05:20 done e1l_e8Fc_d05_b48_0 on msi 1.7 min
+01:06:41 start e1l_e8Fc_d05_b48_2 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:06:52 done e1l_e8Fc_d05_b48_1 on msi 1.7 min
+01:08:13 start e1l_e8F_d02_b48_0 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:08:24 done e1l_e8Fc_d05_b48_2 on msi 1.7 min
+01:09:45 start e1l_e8F_d02_b48_1 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:09:57 done e1l_e8F_d02_b48_0 on msi 1.7 min
+01:11:17 start e1l_e8F_d02_b48_2 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:11:29 done e1l_e8F_d02_b48_1 on msi 1.7 min
+01:12:49 start e1l_e8Fc_d02_b48_0 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:13:01 done e1l_e8F_d02_b48_2 on msi 1.7 min
+01:14:22 start e1l_e8Fc_d02_b48_1 cpu on msi (free 9.9 GB) commit 0b1b5408  threads=1
+01:14:33 done e1l_e8Fc_d02_b48_0 on msi 1.7 min
+01:15:54 start e1l_e8Fc_d02_b48_2 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:16:05 done e1l_e8Fc_d02_b48_1 on msi 1.7 min
+01:17:26 start e1l_k0_b48_0 cpu on msi (free 9.8 GB) commit 0b1b5408  threads=1
+01:17:37 done e1l_e8Fc_d02_b48_2 on msi 1.7 min
+01:18:49 done e1l_k0_b48_0 on msi 1.4 min
+01:18:59 start e1l_k0_b48_1 cpu on msi (free 9.9 GB) commit 0b1b5408  threads=1
+01:20:21 done e1l_k0_b48_1 on msi 1.4 min
+01:20:31 start e1l_k0_b48_2 cpu on msi (free 9.9 GB) commit 0b1b5408  threads=1
+01:22:03 done e1l_k0_b48_2 on msi 1.5 min
+01:22:13 ACCOUNT submitted 27 | completed 27 {'msi': 27} | failed 0 | missing 0
