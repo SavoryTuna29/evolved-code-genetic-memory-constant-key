@@ -10,6 +10,7 @@ C.sha.e1c_ratchet.py.b44_seeded_code {"matches_registered": true, "match": "raw"
 C.sha.e1c_ratchet.py.b47_seeded_code_rerun {"matches_registered": true, "match": "raw"}
 C.sha.e1c_ratchet.py.b48_decoder_sd {"matches_registered": true, "match": "raw"}
 C.sha.e1c_ratchet.py.b51_total_load {"matches_registered": true, "match": "raw"}
+C.sha.e1c_ratchet.py.b52_grounded_bit {"matches_registered": true, "match": "raw"}
 C.sha.e1d_ratchet.py.b37_code_controls {"matches_registered": true, "match": "raw"}
 C.sha.e1d_ratchet.py.b38_rate_sweep {"matches_registered": true, "match": "raw"}
 C.sha.e1d_ratchet.py.b39_frame_block {"matches_registered": true, "match": "raw"}
@@ -22,6 +23,8 @@ C.sha.e1f_ratchet.py.b44_seeded_code {"matches_registered": true, "match": "raw"
 C.sha.e1f_ratchet.py.b47_seeded_code_rerun {"matches_registered": true, "match": "raw"}
 C.sha.e1f_ratchet.py.b48_decoder_sd {"matches_registered": true, "match": "raw"}
 C.sha.e1f_ratchet.py.b51_total_load {"matches_registered": true, "match": "raw"}
+C.sha.e1f_ratchet.py.b52_grounded_bit {"matches_registered": true, "match": "raw"}
+C.sha.e1o_ratchet.py.b52_grounded_bit {"matches_registered": true, "match": "raw"}
 C.sha.e1l_ratchet.py.b48_decoder_sd {"matches_registered": true, "match": "raw"}
 C.sha.e1l_ratchet.py.b51_total_load {"matches_registered": true, "match": "raw"}
 C.sha.e1n_ratchet.py.b51_total_load {"matches_registered": true, "match": "raw"}
@@ -40,6 +43,7 @@ C.sha.e1b_ratchet.py.b44_seeded_code {"matches_registered": true, "match": "raw"
 C.sha.e1b_ratchet.py.b47_seeded_code_rerun {"matches_registered": true, "match": "raw"}
 C.sha.e1b_ratchet.py.b48_decoder_sd {"matches_registered": true, "match": "raw"}
 C.sha.e1b_ratchet.py.b51_total_load {"matches_registered": true, "match": "raw"}
+C.sha.e1b_ratchet.py.b52_grounded_bit {"matches_registered": true, "match": "raw"}
 C.sha.mancheck.py.b25_evolved_code {"matches_registered": true, "match": "raw"}
 C.sha.mancheck.py.b29_narrow_code {"matches_registered": true, "match": "raw"}
 C.sha.mancheck.py.b30_shuffled_code {"matches_registered": true, "match": "raw"}
@@ -52,6 +56,7 @@ C.sha.mancheck.py.b44_seeded_code {"matches_registered": true, "match": "raw"}
 C.sha.mancheck.py.b47_seeded_code_rerun {"matches_registered": true, "match": "raw"}
 C.sha.mancheck.py.b48_decoder_sd {"matches_registered": true, "match": "raw"}
 C.sha.mancheck.py.b51_total_load {"matches_registered": true, "match": "raw"}
+C.sha.mancheck.py.b52_grounded_bit {"matches_registered": true, "match": "raw"}
 C.sha.b25_score.py.b25_evolved_code {"matches_registered": true, "match": "raw"}
 C.sha.mancheck_b25.json.b25_evolved_code {"matches_registered": true, "match": "raw"}
 C.sha.b25_queue_msi.json.b25_evolved_code {"matches_registered": true, "match": "raw"}
@@ -101,6 +106,10 @@ C.sha.b51_score.py.b51_total_load {"matches_registered": true, "match": "raw"}
 C.sha.mancheck_b51.json.b51_total_load {"matches_registered": true, "match": "raw"}
 C.sha.b51_queue_msi.json.b51_total_load {"matches_registered": true, "match": "raw"}
 C.sha.b51_total_load.md.b51_total_load {"matches_registered": true, "match": "raw"}
+C.sha.b52_score.py.b52_grounded_bit {"matches_registered": true, "match": "raw"}
+C.sha.mancheck_b52.json.b52_grounded_bit {"matches_registered": true, "match": "raw"}
+C.sha.b52_queue_msi.json.b52_grounded_bit {"matches_registered": true, "match": "raw"}
+C.sha.b52_grounded_bit.md.b52_grounded_bit {"matches_registered": true, "match": "raw"}
 G.mean 0.4282506840796021
 G.ci [0.38684166666666675, 0.4649112810945275]
 G.n 6
@@ -880,6 +889,56 @@ L.cells.e8Fc_L3.R 0.7101340746268657
 L.cells.e8Fc_L3.SO 0.49986915920398023
 L.cells.e8Fc_L3.lt -0.4061644751243781
 L.cells.k0.R 0.7084234676616916
+M.mancheck {"passed": true, "lines": ["PASS e8FG_g400 vs e8FGc_g400: 3 paired runs, byte-identical: 0 (allowed 0%) ", "PASS e8FG_g400 vs e8FG1_g400: 3 paired runs, byte-identical: 0 (allowed 0%) ", "PASS e8FG1_g400 vs e8FGc_g400: 3 paired runs, byte-identical: 0 (allowed 0%) ", "PASS e8FG_g2000 vs e8FG1_g2000: 3 paired runs, byte-identical: 0 (allowed 0%) ", "PASS e8FGc_g400 vs k0: 3 paired runs, byte-identical: 0 (allowed 0%) ", "MANIPULATION CHECK PASSED"]}
+M.verdicts.V-G "HIT"
+M.verdicts.V-K "HIT"
+M.verdicts.P-1 "miss"
+M.verdicts.P-2 "miss"
+M.verdicts.P-3 "HIT"
+M.verdicts.P-4 "miss"
+M.verdicts.P-5 "HIT"
+M.OUTCOME "partial extension"
+M.tests.V-G.R_G1_minus_key {"mean": 0.13103421393034825, "ci": [0.10283885696517413, 0.15924839104477606], "pos": 28}
+M.tests.V-G.SO0_G1 {"mean": 0.827955223880597, "ci": [0.7296764303482586, 0.9088983208955224], "pos": 30}
+M.tests.V-K.key_minus_k0 {"mean": -0.0854259776119403, "ci": [-0.10130583488805968, -0.06837284776119404], "pos": 2}
+M.tests.P-1.R_vs_G1 {"mean": -0.13691804975124378, "ci": [-0.15963006050995024, -0.11511001840796016], "pos": 0}
+M.tests.P-1.SOR {"mean": 0.5227141019900496, "ci": [0.5190275712686566, 0.5262746108208954], "pos": 30}
+M.tests.P-1.hit false
+M.tests.P-2 {"mean": -0.13691804975124378, "ci": [-0.15963006050995024, -0.11511001840796016], "pos": 0}
+M.tests.P-3 {"mean": 0.02253465422885573, "ci": [0.018957167350746273, 0.025997698631840788], "pos": 30}
+M.tests.P-4.R_vs_G1 {"mean": -0.26691221589205394, "ci": [-0.29830488949275363, -0.23549528302098952], "pos": 0}
+M.tests.P-4.SOR {"mean": 0.5153596396801599, "ci": [0.5124445993878061, 0.518378804547726], "pos": 30}
+M.tests.P-4.hit false
+M.tests.P-5 {"mean": 0.015579370814592704, "ci": [0.012671396026986505, 0.0186218740129935], "pos": 28}
+M.reported.SOR_FG_2000_minus_400 {"mean": -0.00735446230988984, "ci": [-0.010994405013165063, -0.00339549961092215], "pos": 6}
+M.reported.R_FG_minus_k0_g400 {"mean": -0.09130981343283581, "ci": [-0.10299366511194025, -0.07921533855721387], "pos": 0}
+M.reported.R_FG1_minus_k0_g400 {"mean": 0.045608236318407956, "ci": [0.029542478731343268, 0.06302187257462685], "pos": 25}
+M.reported.R_FG_minus_G1_g2000 {"mean": -0.26691221589205394, "ci": [-0.29830488949275363, -0.23549528302098952], "pos": 0}
+M.cells.e8FG_g400.R 0.7182486592039801
+M.cells.e8FG_g400.SO0 0.6533805970149252
+M.cells.e8FG_g400.SOR 0.5227141019900496
+M.cells.e8FG_g400.lt -1.4400593507462687
+M.cells.e8FG_g2000.R 0.5887639525237381
+M.cells.e8FG_g2000.SO0 0.5612913543228386
+M.cells.e8FG_g2000.SOR 0.5153596396801599
+M.cells.e8FG_g2000.lt -2.3479362228885554
+M.cells.e8FGc_g400.R 0.7241324950248758
+M.cells.e8FGc_g400.SO0 0.4998333333333333
+M.cells.e8FGc_g400.SOR 0.5000289029850746
+M.cells.e8FGc_g400.lt -1.4943188706467658
+M.cells.e8FGc_g2000.R 0.7204695412293854
+M.cells.e8FGc_g2000.SO0 0.49998450774612685
+M.cells.e8FGc_g2000.SOR 0.5002204942528734
+M.cells.e8FGc_g2000.lt -1.6906858520739632
+M.cells.e8FG1_g400.R 0.8551667089552238
+M.cells.e8FG1_g400.SO0 0.827955223880597
+M.cells.e8FG1_g400.SOR 0.500179447761194
+M.cells.e8FG1_g400.lt 0.14257433830845775
+M.cells.e8FG1_g2000.R 0.8556761684157921
+M.cells.e8FG1_g2000.SO0 0.8331034482758624
+M.cells.e8FG1_g2000.SOR 0.4997802688655672
+M.cells.e8FG1_g2000.lt 0.1286412348825587
+M.cells.k0_g400.R 0.8095584726368159
 X.rl_matched.k4.evolved 0.364
 X.rl_matched.k4.fixed 0.307
 X.rl_matched.k4.diff {"mean": 0.057, "ci": [-0.05, 0.178], "n": 30}
@@ -988,6 +1047,21 @@ Q.cross_b51_minus_b48.L2-d05.A_bits {"mean": 8.288805970151081e-05, "ci": [-0.00
 Q.cross_b51_minus_b48.L2-d05.SO {"mean": -0.00121509203980108, "ci": [-0.0077702346393035, 0.0051529365049751245]}
 Q.cross_b51_minus_b48.L3-d02.A_bits {"mean": -0.0017379900497512162, "ci": [-0.007135179353233797, 0.0037010112562189472]}
 Q.cross_b51_minus_b48.L3-d02.SO {"mean": 0.0011762587064678698, "ci": [-0.00563514794776124, 0.0077946371890548335]}
-C.jobs {"b25p": 2, "b25": 27, "b29": 20, "b30": 21, "b36": 15, "b37": 42, "b38": 75, "b39": 36, "b41": 54, "b44": 30, "b47": 30, "b48": 27, "b51": 21}
+O.so0_drop.g400 {"mean": 0.17457462686567166, "ci": [0.11157207711442785, 0.22757978855721392], "pos": 27}
+O.so0_drop.g2000 {"mean": 0.27181209395302347, "ci": [0.19567007746126935, 0.3367349825087457], "pos": 27}
+O.r_FG_minus_key.g400 {"mean": -0.005883835820895509, "ci": [-0.01843067767412933, 0.0059253496268656825], "pos": 14}
+O.r_FG_minus_key.g2000 {"mean": -0.1317055887056472, "ci": [-0.14624271450524734, -0.11762353521989002], "pos": 0}
+O.lt.e8FG_g400 -1.4400593507462687
+O.lt.e8FG1_g400 0.14257433830845775
+O.lt.e8FGc_g400 -1.4943188706467658
+O.lt.e8FG_g2000 -2.3479362228885554
+O.lt.e8FG1_g2000 0.1286412348825587
+O.lt.e8FGc_g2000 -1.6906858520739632
+O.lt_FG_minus_key.g400 {"mean": 0.05425951990049751, "ci": [-0.07497535230099506, 0.18400624241293534], "pos": 17}
+O.lt_FG_minus_key.g2000 {"mean": -0.6572503708145928, "ci": [-0.838569422826087, -0.4916282508495753], "pos": 2}
+O.so0_G1_wrong_seeds 4
+O.r_FG_minus_k0 {"mean": -0.09130981343283581, "ci": [-0.10299366511194025, -0.07921533855721387], "pos": 0}
+O.cost_growth {"mean": -0.12999416614081022, "ci": [-0.14654141954237443, -0.11289645853603049], "pos": 1}
+C.jobs {"b25p": 2, "b25": 27, "b29": 20, "b30": 21, "b36": 15, "b37": 42, "b38": 75, "b39": 36, "b41": 54, "b44": 30, "b47": 30, "b48": 27, "b51": 21, "b52": 21}
 C.b37_d1_changed_lines [55]
 C.b37_d1_line_counts [68, 68]

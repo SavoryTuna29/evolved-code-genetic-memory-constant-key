@@ -14,6 +14,8 @@ Label prefixes:
   D.  batch 47, batch 44 on fresh seeds with the gate window corrected (b47_score.py); D.mancheck. Note: D.*.SOK_early
       is generations 1-5 (the P-6 gate window), whereas A.*.SOK_early is generations 1-20
   R.  post hoc numbers added after the version 3 red-team pass (analysis/p13_v6.py; batch 48 runs)
+  M.  batch 52, a grounded bit plus free bits under the frame (b52_score.py; version 5); M.mancheck
+  O.  post hoc numbers for batch 52's substance (analysis/p13_v8.py; version 5)
   Q.  post hoc numbers added after the version 4 red-team pass (analysis/p13_v7.py; batches 48 and 51)
   L.  batch 51, encoder and decoder mutation lowered together, unseeded (b51_score.py; version 4); L.mancheck
   B.  batch 48, decoder mutation-rate sweep under the frame, unseeded (b48_score.py; version 3); B.mancheck
@@ -27,7 +29,7 @@ Label prefixes:
   Z.  batch 39, genetic memory blocked by a shared random frame (b39_score.py); Z.mancheck
   U.  batch 41, per-feature precision (P) and trust floor (L) under the frame (b41_score.py); U.mancheck
   Simulators: e1c_ratchet_b30.py is batch 30's (registered as e1c_ratchet.py); e1c_ratchet.py is batch 36's (adds
-  --world; registered in batches 36-39); e1d/e1e/e1f/e1g/e1j/e1l/e1n_ratchet.py are batches 37/38/39/41/44+47/48/51's.
+  --world; registered in batches 36-39); e1d/e1e/e1f/e1g/e1j/e1l/e1n/e1o_ratchet.py are batches 37/38/39/41/44+47/48/51/52's.
 Interval values are {mean, ci: [2.5%, 97.5%], ...} (percentile bootstrap over seeds, B 10000, seed 12345)."""
 import hashlib
 import json
@@ -43,12 +45,13 @@ _41 = "b41_precision.sha256"
 _44, _47 = "b44_seeded_code.sha256", "b47_seeded_code_rerun.sha256"
 _48 = "b48_decoder_sd.sha256"
 _51 = "b51_total_load.sha256"
+_52 = "b52_grounded_bit.sha256"
 REG = {"e1c_ratchet_b25.py": ((_25, "e1c_ratchet.py"), (_29, "e1c_ratchet.py")), "e1c_ratchet_b30.py": ((_30, "e1c_ratchet.py"),),
-       "e1c_ratchet.py": ((_36, None), (_37, None), (_38, None), (_39, None), (_41, None), (_44, None), (_47, None), (_48, None), (_51, None)),
+       "e1c_ratchet.py": ((_36, None), (_37, None), (_38, None), (_39, None), (_41, None), (_44, None), (_47, None), (_48, None), (_51, None), (_52, None)),
        "e1d_ratchet.py": ((_37, None), (_38, None), (_39, None), (_41, None)), "e1e_ratchet.py": ((_38, None), (_39, None)),
-       "e1f_ratchet.py": ((_39, None), (_41, None), (_44, None), (_47, None), (_48, None), (_51, None)), "e1l_ratchet.py": ((_48, None), (_51, None)), "e1n_ratchet.py": ((_51, None),), "e1g_ratchet.py": ((_41, None),), "e1j_ratchet.py": ((_44, None), (_47, None)),
-       "e1b_ratchet.py": ((_25, None), (_29, None), (_30, None), (_36, None), (_37, None), (_38, None), (_39, None), (_41, None), (_44, None), (_47, None), (_48, None), (_51, None)),
-       "mancheck.py": ((_25, None), (_29, None), (_30, None), (_36, None), (_37, None), (_38, None), (_39, None), (_41, None), (_44, None), (_47, None), (_48, None), (_51, None)),
+       "e1f_ratchet.py": ((_39, None), (_41, None), (_44, None), (_47, None), (_48, None), (_51, None), (_52, None)), "e1o_ratchet.py": ((_52, None),), "e1l_ratchet.py": ((_48, None), (_51, None)), "e1n_ratchet.py": ((_51, None),), "e1g_ratchet.py": ((_41, None),), "e1j_ratchet.py": ((_44, None), (_47, None)),
+       "e1b_ratchet.py": ((_25, None), (_29, None), (_30, None), (_36, None), (_37, None), (_38, None), (_39, None), (_41, None), (_44, None), (_47, None), (_48, None), (_51, None), (_52, None)),
+       "mancheck.py": ((_25, None), (_29, None), (_30, None), (_36, None), (_37, None), (_38, None), (_39, None), (_41, None), (_44, None), (_47, None), (_48, None), (_51, None), (_52, None)),
        "b25_score.py": ((_25, None),), "../prereg/mancheck_b25.json": ((_25, None),), "runs/b25_queue_msi.json": ((_25, None),),
        "runs/b25pilot_queue_msi.json": ((_25, None),), "../prereg/b25_evolved_code.md": ((_25, None),),
        "b29_score.py": ((_29, None),), "../prereg/mancheck_b29.json": ((_29, None),), "runs/b29_queue_pit.json": ((_29, None),),
@@ -72,7 +75,9 @@ REG = {"e1c_ratchet_b25.py": ((_25, "e1c_ratchet.py"), (_29, "e1c_ratchet.py")),
        "b48_score.py": ((_48, None),), "../prereg/mancheck_b48.json": ((_48, None),), "runs/b48_queue_msi.json": ((_48, None),),
        "../prereg/b48_decoder_sd.md": ((_48, None),),
        "b51_score.py": ((_51, None),), "../prereg/mancheck_b51.json": ((_51, None),), "runs/b51_queue_msi.json": ((_51, None),),
-       "../prereg/b51_total_load.md": ((_51, None),)}
+       "../prereg/b51_total_load.md": ((_51, None),),
+       "b52_score.py": ((_52, None),), "../prereg/mancheck_b52.json": ((_52, None),), "runs/b52_queue_msi.json": ((_52, None),),
+       "../prereg/b52_grounded_bit.md": ((_52, None),)}
 OUT = {}
 
 
@@ -136,7 +141,8 @@ def main():
                                   ("A", "mancheck_b44.json", ["b44_score.py"], "b44_score.json"),
                                   ("D", "mancheck_b47.json", ["b47_score.py"], "b47_score.json"),
                                   ("B", "mancheck_b48.json", ["b48_score.py"], "b48_score.json"),
-                                  ("L", "mancheck_b51.json", ["b51_score.py"], "b51_score.json")):
+                                  ("L", "mancheck_b51.json", ["b51_score.py"], "b51_score.json"),
+                                  ("M", "mancheck_b52.json", ["b52_score.py"], "b52_score.json")):
         OUT[f"{key}.mancheck"] = mancheck(os.path.join("..", "prereg", spec))
         run(score)
         flat(key, json.load(open(os.path.join(H, "runs", out))))
@@ -152,8 +158,10 @@ def main():
     flat("R", json.load(open(os.path.join(H, "runs", "p13_v6.json"))))
     run(["analysis/p13_v7.py"])
     flat("Q", json.load(open(os.path.join(H, "runs", "p13_v7.json"))))
+    run(["analysis/p13_v8.py"])
+    flat("O", json.load(open(os.path.join(H, "runs", "p13_v8.json"))))
     jd = os.path.join(H, "runs", "j2live")
-    OUT["C.jobs"] = {b: sum(1 for d in os.listdir(jd) if f"_{b}_" in d) for b in ("b25p", "b25", "b29", "b30", "b36", "b37", "b38", "b39", "b41", "b44", "b47", "b48", "b51")}
+    OUT["C.jobs"] = {b: sum(1 for d in os.listdir(jd) if f"_{b}_" in d) for b in ("b25p", "b25", "b29", "b30", "b36", "b37", "b38", "b39", "b41", "b44", "b47", "b48", "b51", "b52")}
     d1 = open(os.path.join(H, "b37_score.py"), encoding="utf-8").read(); d2 = open(os.path.join(H, "b37_score_d1.py"), encoding="utf-8").read()
     OUT["C.b37_d1_changed_lines"] = [i + 1 for i, (a, b) in enumerate(zip(d1.splitlines(), d2.splitlines())) if a != b]
     OUT["C.b37_d1_line_counts"] = [len(d1.splitlines()), len(d2.splitlines())]

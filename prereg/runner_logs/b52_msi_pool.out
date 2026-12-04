@@ -1,0 +1,45 @@
+15:35:08 remote pool start: 21 jobs 
+15:35:10 checkout sync msi 91fd1bd1 want 91fd1bd1 OK
+15:35:10 start e1o_e8FG_g400_b52_0 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+15:36:41 start e1o_e8FG_g400_b52_1 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+15:36:53 done e1o_e8FG_g400_b52_0 on msi 1.7 min
+15:38:13 start e1o_e8FG_g400_b52_2 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+15:38:25 done e1o_e8FG_g400_b52_1 on msi 1.7 min
+15:39:45 start e1o_e8FGc_g400_b52_0 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+15:39:57 done e1o_e8FG_g400_b52_2 on msi 1.7 min
+15:41:18 start e1o_e8FGc_g400_b52_1 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+15:41:29 done e1o_e8FGc_g400_b52_0 on msi 1.7 min
+15:42:50 start e1o_e8FGc_g400_b52_2 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+15:43:01 done e1o_e8FGc_g400_b52_1 on msi 1.7 min
+15:44:22 start e1o_e8FG1_g400_b52_0 cpu on msi (free 9.6 GB) commit 91fd1bd1  threads=1
+15:44:34 done e1o_e8FGc_g400_b52_2 on msi 1.7 min
+15:45:54 start e1o_e8FG1_g400_b52_1 cpu on msi (free 9.6 GB) commit 91fd1bd1  threads=1
+15:46:06 done e1o_e8FG1_g400_b52_0 on msi 1.7 min
+15:47:27 start e1o_e8FG1_g400_b52_2 cpu on msi (free 9.6 GB) commit 91fd1bd1  threads=1
+15:47:38 done e1o_e8FG1_g400_b52_1 on msi 1.7 min
+15:48:59 start e1o_e8FG_g2000_b52_0 cpu on msi (free 9.6 GB) commit 91fd1bd1  threads=1
+15:49:10 done e1o_e8FG1_g400_b52_2 on msi 1.7 min
+15:50:31 start e1o_e8FG_g2000_b52_1 cpu on msi (free 9.6 GB) commit 91fd1bd1  threads=1
+15:52:02 start e1o_e8FG_g2000_b52_2 cpu on msi (free 9.6 GB) commit 91fd1bd1  threads=1
+15:56:53 done e1o_e8FG_g2000_b52_0 on msi 7.9 min
+15:56:54 start e1o_e8FGc_g2000_b52_0 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+15:58:25 done e1o_e8FG_g2000_b52_1 on msi 7.9 min
+15:58:26 start e1o_e8FGc_g2000_b52_1 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+15:59:58 done e1o_e8FG_g2000_b52_2 on msi 7.9 min
+15:59:58 start e1o_e8FGc_g2000_b52_2 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+16:04:50 done e1o_e8FGc_g2000_b52_0 on msi 7.9 min
+16:04:50 start e1o_e8FG1_g2000_b52_0 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+16:06:12 done e1o_e8FGc_g2000_b52_1 on msi 7.8 min
+16:06:23 start e1o_e8FG1_g2000_b52_1 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+16:07:54 done e1o_e8FGc_g2000_b52_2 on msi 7.9 min
+16:07:55 start e1o_e8FG1_g2000_b52_2 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+16:12:46 done e1o_e8FG1_g2000_b52_0 on msi 7.9 min
+16:12:47 start e1o_k0_g400_b52_0 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+16:14:18 done e1o_e8FG1_g2000_b52_1 on msi 7.9 min
+16:14:20 done e1o_k0_g400_b52_0 on msi 1.5 min
+16:14:20 start e1o_k0_g400_b52_1 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+16:15:42 done e1o_e8FG1_g2000_b52_2 on msi 7.8 min
+16:15:43 done e1o_k0_g400_b52_1 on msi 1.4 min
+16:15:54 start e1o_k0_g400_b52_2 cpu on msi (free 9.7 GB) commit 91fd1bd1  threads=1
+16:17:15 done e1o_k0_g400_b52_2 on msi 1.4 min
+16:17:25 ACCOUNT submitted 21 | completed 21 {'msi': 21} | failed 0 | missing 0

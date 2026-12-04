@@ -1,0 +1,359 @@
+[
+ {
+  "out": "e1o_e8FG_g400_b52_0",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--tags",
+   "_b52s00,_b52s01,_b52s02,_b52s03,_b52s04,_b52s05,_b52s06,_b52s07,_b52s08,_b52s09",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_e8FG_g400_b52_1",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--tags",
+   "_b52s10,_b52s11,_b52s12,_b52s13,_b52s14,_b52s15,_b52s16,_b52s17,_b52s18,_b52s19",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_e8FG_g400_b52_2",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--tags",
+   "_b52s20,_b52s21,_b52s22,_b52s23,_b52s24,_b52s25,_b52s26,_b52s27,_b52s28,_b52s29",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_e8FGc_g400_b52_0",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--tags",
+   "_b52s00,_b52s01,_b52s02,_b52s03,_b52s04,_b52s05,_b52s06,_b52s07,_b52s08,_b52s09",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_e8FGc_g400_b52_1",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--tags",
+   "_b52s10,_b52s11,_b52s12,_b52s13,_b52s14,_b52s15,_b52s16,_b52s17,_b52s18,_b52s19",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_e8FGc_g400_b52_2",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--tags",
+   "_b52s20,_b52s21,_b52s22,_b52s23,_b52s24,_b52s25,_b52s26,_b52s27,_b52s28,_b52s29",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_e8FG1_g400_b52_0",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--tags",
+   "_b52s00,_b52s01,_b52s02,_b52s03,_b52s04,_b52s05,_b52s06,_b52s07,_b52s08,_b52s09",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_e8FG1_g400_b52_1",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--tags",
+   "_b52s10,_b52s11,_b52s12,_b52s13,_b52s14,_b52s15,_b52s16,_b52s17,_b52s18,_b52s19",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_e8FG1_g400_b52_2",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--tags",
+   "_b52s20,_b52s21,_b52s22,_b52s23,_b52s24,_b52s25,_b52s26,_b52s27,_b52s28,_b52s29",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_e8FG_g2000_b52_0",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--tags",
+   "_b52s00,_b52s01,_b52s02,_b52s03,_b52s04,_b52s05,_b52s06,_b52s07,_b52s08,_b52s09",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1o_e8FG_g2000_b52_1",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--tags",
+   "_b52s10,_b52s11,_b52s12,_b52s13,_b52s14,_b52s15,_b52s16,_b52s17,_b52s18,_b52s19",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1o_e8FG_g2000_b52_2",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--tags",
+   "_b52s20,_b52s21,_b52s22,_b52s23,_b52s24,_b52s25,_b52s26,_b52s27,_b52s28,_b52s29",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1o_e8FGc_g2000_b52_0",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--tags",
+   "_b52s00,_b52s01,_b52s02,_b52s03,_b52s04,_b52s05,_b52s06,_b52s07,_b52s08,_b52s09",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1o_e8FGc_g2000_b52_1",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--tags",
+   "_b52s10,_b52s11,_b52s12,_b52s13,_b52s14,_b52s15,_b52s16,_b52s17,_b52s18,_b52s19",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1o_e8FGc_g2000_b52_2",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--tags",
+   "_b52s20,_b52s21,_b52s22,_b52s23,_b52s24,_b52s25,_b52s26,_b52s27,_b52s28,_b52s29",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1o_e8FG1_g2000_b52_0",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--tags",
+   "_b52s00,_b52s01,_b52s02,_b52s03,_b52s04,_b52s05,_b52s06,_b52s07,_b52s08,_b52s09",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1o_e8FG1_g2000_b52_1",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--tags",
+   "_b52s10,_b52s11,_b52s12,_b52s13,_b52s14,_b52s15,_b52s16,_b52s17,_b52s18,_b52s19",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1o_e8FG1_g2000_b52_2",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--tags",
+   "_b52s20,_b52s21,_b52s22,_b52s23,_b52s24,_b52s25,_b52s26,_b52s27,_b52s28,_b52s29",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1o_k0_g400_b52_0",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k0",
+   "--tags",
+   "_b52s00,_b52s01,_b52s02,_b52s03,_b52s04,_b52s05,_b52s06,_b52s07,_b52s08,_b52s09",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_k0_g400_b52_1",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k0",
+   "--tags",
+   "_b52s10,_b52s11,_b52s12,_b52s13,_b52s14,_b52s15,_b52s16,_b52s17,_b52s18,_b52s19",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1o_k0_g400_b52_2",
+  "script": "e1o_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k0",
+   "--tags",
+   "_b52s20,_b52s21,_b52s22,_b52s23,_b52s24,_b52s25,_b52s26,_b52s27,_b52s28,_b52s29",
+   "--gens",
+   "400"
+  ]
+ }
+]

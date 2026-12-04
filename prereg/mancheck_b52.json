@@ -1,0 +1,290 @@
+{
+ "runs": {
+  "e8FG_g400": [
+   "e1o_e8FG_g400_b52_?"
+  ],
+  "e8FGc_g400": [
+   "e1o_e8FGc_g400_b52_?"
+  ],
+  "e8FG1_g400": [
+   "e1o_e8FG1_g400_b52_?"
+  ],
+  "e8FG_g2000": [
+   "e1o_e8FG_g2000_b52_?"
+  ],
+  "e8FGc_g2000": [
+   "e1o_e8FGc_g2000_b52_?"
+  ],
+  "e8FG1_g2000": [
+   "e1o_e8FG1_g2000_b52_?"
+  ],
+  "k0": [
+   "e1o_k0_g400_b52_?"
+  ]
+ },
+ "arm_tokens": {
+  "e8FG_g400": [
+   "e1o_e8FG_g400_b52_"
+  ],
+  "e8FGc_g400": [
+   "e1o_e8FGc_g400_b52_"
+  ],
+  "e8FG1_g400": [
+   "e1o_e8FG1_g400_b52_"
+  ],
+  "e8FG_g2000": [
+   "e1o_e8FG_g2000_b52_"
+  ],
+  "e8FGc_g2000": [
+   "e1o_e8FGc_g2000_b52_"
+  ],
+  "e8FG1_g2000": [
+   "e1o_e8FG1_g2000_b52_"
+  ],
+  "k0": [
+   "e1o_k0_g400_b52_"
+  ]
+ },
+ "fields": [
+  {
+   "arms": [
+    "e8FG_g400"
+   ],
+   "key": "GROUND",
+   "value": "G"
+  },
+  {
+   "arms": [
+    "e8FG_g400"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8FG_g400"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e8FG_g400"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e8FG_g400"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e8FGc_g400"
+   ],
+   "key": "GROUND",
+   "value": "G"
+  },
+  {
+   "arms": [
+    "e8FGc_g400"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8FGc_g400"
+   ],
+   "key": "MODE",
+   "value": "c"
+  },
+  {
+   "arms": [
+    "e8FGc_g400"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e8FGc_g400"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e8FG1_g400"
+   ],
+   "key": "GROUND",
+   "value": "G1"
+  },
+  {
+   "arms": [
+    "e8FG1_g400"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8FG1_g400"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e8FG1_g400"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e8FG1_g400"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e8FG_g2000"
+   ],
+   "key": "GROUND",
+   "value": "G"
+  },
+  {
+   "arms": [
+    "e8FG_g2000"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8FG_g2000"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e8FG_g2000"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e8FG_g2000"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e8FGc_g2000"
+   ],
+   "key": "GROUND",
+   "value": "G"
+  },
+  {
+   "arms": [
+    "e8FGc_g2000"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8FGc_g2000"
+   ],
+   "key": "MODE",
+   "value": "c"
+  },
+  {
+   "arms": [
+    "e8FGc_g2000"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e8FGc_g2000"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e8FG1_g2000"
+   ],
+   "key": "GROUND",
+   "value": "G1"
+  },
+  {
+   "arms": [
+    "e8FG1_g2000"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8FG1_g2000"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e8FG1_g2000"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e8FG1_g2000"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "k0"
+   ],
+   "key": "K",
+   "value": 0
+  }
+ ],
+ "differ": [
+  [
+   "e8FG_g400",
+   "e8FGc_g400"
+  ],
+  [
+   "e8FG_g400",
+   "e8FG1_g400"
+  ],
+  [
+   "e8FG1_g400",
+   "e8FGc_g400"
+  ],
+  [
+   "e8FG_g2000",
+   "e8FG1_g2000"
+  ],
+  [
+   "e8FGc_g400",
+   "k0"
+  ]
+ ],
+ "max_identical_frac": 0.0
+}
