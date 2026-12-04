@@ -1,0 +1,87 @@
+11:05:15 remote pool start: 42 jobs 
+11:05:18 checkout sync msi 25d6bb2b want 25d6bb2b OK
+11:05:18 start e1d_e4_b37_0 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:07:20 done e1d_e4_b37_0 on msi 2.0 min
+11:07:21 start e1d_e4_b37_1 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:09:23 done e1d_e4_b37_1 on msi 2.0 min
+11:09:23 start e1d_e4_b37_2 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:10:54 start e1d_e8_b37_0 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:11:36 done e1d_e4_b37_2 on msi 2.2 min
+11:12:58 done e1d_e8_b37_0 on msi 2.1 min
+11:12:59 start e1d_e8_b37_1 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:14:30 start e1d_e8_b37_2 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:15:12 done e1d_e8_b37_1 on msi 2.2 min
+11:16:02 start e1d_k4_b37_0 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:16:45 done e1d_e8_b37_2 on msi 2.3 min
+11:18:07 done e1d_k4_b37_0 on msi 2.1 min
+11:18:08 start e1d_k4_b37_1 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:20:10 done e1d_k4_b37_1 on msi 2.0 min
+11:20:10 start e1d_k4_b37_2 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:22:12 done e1d_k4_b37_2 on msi 2.0 min
+11:22:13 start e1d_k8_b37_0 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:24:15 done e1d_k8_b37_0 on msi 2.0 min
+11:24:16 start e1d_k8_b37_1 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:26:18 done e1d_k8_b37_1 on msi 2.0 min
+11:26:18 start e1d_k8_b37_2 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:28:21 done e1d_k8_b37_2 on msi 2.0 min
+11:28:22 start e1d_k0_b37_0 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:30:15 done e1d_k0_b37_0 on msi 1.9 min
+11:30:16 start e1d_k0_b37_1 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:32:08 done e1d_k0_b37_1 on msi 1.9 min
+11:32:09 start e1d_k0_b37_2 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:34:01 done e1d_k0_b37_2 on msi 1.9 min
+11:34:02 start e1d_e4c_b37_0 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:35:32 start e1d_e4c_b37_1 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:36:14 done e1d_e4c_b37_0 on msi 2.2 min
+11:37:36 done e1d_e4c_b37_1 on msi 2.1 min
+11:37:37 start e1d_e4c_b37_2 cpu on msi (free 11.1 GB) commit 25d6bb2b  threads=1
+11:39:08 start e1d_e8c_b37_0 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:39:50 done e1d_e4c_b37_2 on msi 2.2 min
+11:40:41 start e1d_e8c_b37_1 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:41:23 done e1d_e8c_b37_0 on msi 2.2 min
+11:42:13 start e1d_e8c_b37_2 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:42:56 done e1d_e8c_b37_1 on msi 2.2 min
+11:43:46 start e1d_e8w_b37_0 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:44:28 done e1d_e8c_b37_2 on msi 2.3 min
+11:45:19 start e1d_e8w_b37_1 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:46:01 done e1d_e8w_b37_0 on msi 2.2 min
+11:46:52 start e1d_e8w_b37_2 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:47:34 done e1d_e8w_b37_1 on msi 2.2 min
+11:48:25 start e1d_e8s_b37_0 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:49:07 done e1d_e8w_b37_2 on msi 2.2 min
+11:49:58 start e1d_e8s_b37_1 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:50:40 done e1d_e8s_b37_0 on msi 2.3 min
+11:51:30 start e1d_e8s_b37_2 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:52:13 done e1d_e8s_b37_1 on msi 2.2 min
+11:53:03 start e1d_e4R_b37_0 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:53:45 done e1d_e8s_b37_2 on msi 2.2 min
+11:54:36 start e1d_e4R_b37_1 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:56:07 start e1d_e4R_b37_2 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:57:02 done e1d_e4R_b37_0 on msi 4.0 min
+11:57:42 start e1d_e8R_b37_0 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:58:35 done e1d_e4R_b37_1 on msi 4.0 min
+11:59:15 start e1d_e8R_b37_1 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+11:59:57 done e1d_e4R_b37_2 on msi 3.8 min
+12:00:48 start e1d_e8R_b37_2 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+12:01:41 done e1d_e8R_b37_0 on msi 4.0 min
+12:02:21 start e1d_k4R_b37_0 cpu on msi (free 10.9 GB) commit 25d6bb2b  threads=1
+12:03:14 done e1d_e8R_b37_1 on msi 4.0 min
+12:03:54 start e1d_k4R_b37_1 cpu on msi (free 10.9 GB) commit 25d6bb2b  threads=1
+12:04:37 done e1d_e8R_b37_2 on msi 3.8 min
+12:05:59 done e1d_k4R_b37_0 on msi 3.6 min
+12:06:00 start e1d_k4R_b37_2 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+12:07:32 done e1d_k4R_b37_1 on msi 3.6 min
+12:07:32 start e1d_k8R_b37_0 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+12:09:03 start e1d_k8R_b37_1 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+12:09:45 done e1d_k4R_b37_2 on msi 3.8 min
+12:10:36 start e1d_k8R_b37_2 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+12:11:18 done e1d_k8R_b37_0 on msi 3.8 min
+12:12:09 start e1d_k0R_b37_0 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+12:12:53 done e1d_k8R_b37_1 on msi 3.8 min
+12:14:15 done e1d_k8R_b37_2 on msi 3.7 min
+12:14:16 start e1d_k0R_b37_1 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+12:15:48 done e1d_k0R_b37_0 on msi 3.7 min
+12:15:49 start e1d_k0R_b37_2 cpu on msi (free 11.0 GB) commit 25d6bb2b  threads=1
+12:17:54 done e1d_k0R_b37_1 on msi 3.6 min
+12:19:26 done e1d_k0R_b37_2 on msi 3.6 min
+12:19:36 ACCOUNT submitted 42 | completed 42 {'msi': 42} | failed 0 | missing 0

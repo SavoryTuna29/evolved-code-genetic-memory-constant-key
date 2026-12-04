@@ -1,0 +1,136 @@
+"""Paper 13: re-derive every number quoted in paper.md from the shipped run outputs (numpy only; no simulator is run).
+    python reproduce_numbers.py      # prints each number with its label and writes numbers.json
+Label prefixes:
+  C.  hash checks (raw, LF-normalised or CRLF bytes; C.sha.*.match records which) and run counts. e1c_ratchet_b25.py
+      is the simulator of batches 25 and 29 (registered there as e1c_ratchet.py); e1c_ratchet.py is batch 30's, which
+      adds the shuffled arms and leaves every other arm byte-identical.
+  G.  batch 25 pilot gate (b25_score.py --stage gate)
+  E.  batch 25 main (b25_score.py --stage main); E.mancheck
+  N.  batch 29 (b29_score.py); N.mancheck
+  S.  batch 30 (b30_score.py); S.mancheck
+  X.  exploratory (analysis/p13_extra.py)
+  Y.  post hoc trust gene and sign accuracy readouts (analysis/p13_v2.py)
+  T.  post hoc contrasts added after red-team review 1b (analysis/p13_v3.py): batch 38 genes vs fixed culture
+  K.  batch 36, second world family F32 (b36_score.py); K.mancheck
+  V.  batch 37, controls: redrawn world, constant key, winner shuffle (b37_score_d1.py: the frozen b37_score.py with
+      its one-character syntax fix, deviation D1 in prereg/b37_RESULTS.md); V.mancheck
+  W.  batch 38, rate-of-change sweep (b38_score.py); W.mancheck
+  Z.  batch 39, genetic memory blocked by a shared random frame (b39_score.py); Z.mancheck
+  U.  batch 41, per-feature precision (P) and trust floor (L) under the frame (b41_score.py); U.mancheck
+  Simulators: e1c_ratchet_b30.py is batch 30's (registered as e1c_ratchet.py); e1c_ratchet.py is batch 36's (adds
+  --world; registered in batches 36-39); e1d/e1e/e1f/e1g_ratchet.py are batches 37/38/39/41's.
+Interval values are {mean, ci: [2.5%, 97.5%], ...} (percentile bootstrap over seeds, B 10000, seed 12345)."""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+H = os.path.dirname(os.path.abspath(__file__))
+P = os.path.join(H, "..", "prereg")
+_25, _29, _30 = "b25_evolved_code.sha256", "b29_narrow_code.sha256", "b30_shuffled_code.sha256"
+_36, _37, _38, _39 = "b36_second_world.sha256", "b37_code_controls.sha256", "b38_rate_sweep.sha256", "b39_frame_block.sha256"
+_41 = "b41_precision.sha256"
+REG = {"e1c_ratchet_b25.py": ((_25, "e1c_ratchet.py"), (_29, "e1c_ratchet.py")), "e1c_ratchet_b30.py": ((_30, "e1c_ratchet.py"),),
+       "e1c_ratchet.py": ((_36, None), (_37, None), (_38, None), (_39, None), (_41, None)),
+       "e1d_ratchet.py": ((_37, None), (_38, None), (_39, None), (_41, None)), "e1e_ratchet.py": ((_38, None), (_39, None)),
+       "e1f_ratchet.py": ((_39, None), (_41, None)), "e1g_ratchet.py": ((_41, None),),
+       "e1b_ratchet.py": ((_25, None), (_29, None), (_30, None), (_36, None), (_37, None), (_38, None), (_39, None), (_41, None)),
+       "mancheck.py": ((_25, None), (_29, None), (_30, None), (_36, None), (_37, None), (_38, None), (_39, None), (_41, None)),
+       "b25_score.py": ((_25, None),), "../prereg/mancheck_b25.json": ((_25, None),), "runs/b25_queue_msi.json": ((_25, None),),
+       "runs/b25pilot_queue_msi.json": ((_25, None),), "../prereg/b25_evolved_code.md": ((_25, None),),
+       "b29_score.py": ((_29, None),), "../prereg/mancheck_b29.json": ((_29, None),), "runs/b29_queue_pit.json": ((_29, None),),
+       "../prereg/b29_narrow_code.md": ((_29, None),),
+       "b30_score.py": ((_30, None),), "../prereg/mancheck_b30.json": ((_30, None),), "runs/b30_queue_pit.json": ((_30, None),),
+       "../prereg/b30_shuffled_code.md": ((_30, None),),
+       "b36_score.py": ((_36, None),), "../prereg/mancheck_b36.json": ((_36, None),), "runs/b36_queue_msi.json": ((_36, None),),
+       "../prereg/b36_second_world.md": ((_36, None),),
+       "b37_score.py": ((_37, None),), "../prereg/mancheck_b37.json": ((_37, None),), "runs/b37_queue_msi.json": ((_37, None),),
+       "../prereg/b37_code_controls.md": ((_37, None),),
+       "b38_score.py": ((_38, None),), "../prereg/mancheck_b38.json": ((_38, None),), "runs/b38_queue_msi.json": ((_38, None),),
+       "../prereg/b38_rate_sweep.md": ((_38, None),),
+       "b39_score.py": ((_39, None),), "../prereg/mancheck_b39.json": ((_39, None),), "runs/b39_queue_msi.json": ((_39, None),),
+       "../prereg/b39_frame_block.md": ((_39, None),),
+       "b41_score.py": ((_41, None),), "../prereg/mancheck_b41.json": ((_41, None),), "runs/b41_queue_msi.json": ((_41, None),),
+       "../prereg/b41_precision.md": ((_41, None),)}
+OUT = {}
+
+
+def hash_match(path, reg_hash):
+    raw = open(path, "rb").read()
+    lf = raw.replace(b"\r\n", b"\n")
+    for mode, b in (("raw", raw), ("lf", lf), ("crlf", lf.replace(b"\n", b"\r\n"))):
+        if hashlib.sha256(b).hexdigest() == reg_hash:
+            return mode
+    return None
+
+
+def registered(regfile, path, name=None):
+    base = name or os.path.basename(path)
+    if isinstance(regfile, tuple):  # (hash file, registered name): the batch 20 simulator, shipped as k3_sim_b20.py
+        regfile, base = regfile
+    for line in open(os.path.join(P, regfile), encoding="utf-8"):
+        p = line.split()
+        if len(p) == 2 and os.path.basename(p[1].lstrip("*")) == base:
+            return p[0]
+    raise SystemExit(f"{path} not in {regfile}")
+
+
+def run(args, check=True, capture=False):
+    return subprocess.run([sys.executable] + args, cwd=H, check=check, text=True,
+                          stdout=subprocess.PIPE if capture else subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                          env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+
+
+def mancheck(spec):
+    r = run(["mancheck.py", spec, "--root", "runs/j2live"], check=False, capture=True)
+    return dict(passed=r.returncode == 0, lines=[ln for ln in r.stdout.splitlines() if not ln.startswith("PASS field")])
+
+
+def flat(prefix, d, depth=0):
+    for k, v in d.items():
+        key = f"{prefix}.{k}"
+        if isinstance(v, dict) and not ({"mean", "ci"} <= set(v)) and depth < 3:
+            flat(key, v, depth + 1)
+        else:
+            OUT[key] = v
+
+
+def main():
+    for path, regs in REG.items():
+        for reg, name in regs:
+            mode = hash_match(os.path.join(H, path), registered(reg, path, name))
+            OUT[f"C.sha.{os.path.basename(path)}.{reg.split('.')[0]}"] = dict(matches_registered=mode is not None, match=mode)
+            if mode is None:
+                raise SystemExit(f"{path} does not match its registered hash in {reg}")
+    run(["b25_score.py", "--stage", "gate"])
+    flat("G", json.load(open(os.path.join(H, "runs", "b25_gate.json"))))
+    for key, spec, score, out in (("E", "mancheck_b25.json", ["b25_score.py", "--stage", "main"], "b25_score.json"),
+                                  ("N", "mancheck_b29.json", ["b29_score.py"], "b29_score.json"),
+                                  ("S", "mancheck_b30.json", ["b30_score.py"], "b30_score.json"),
+                                  ("K", "mancheck_b36.json", ["b36_score.py"], "b36_score.json"),
+                                  ("V", "mancheck_b37.json", ["b37_score_d1.py"], "b37_score.json"),
+                                  ("W", "mancheck_b38.json", ["b38_score.py"], "b38_score.json"),
+                                  ("Z", "mancheck_b39.json", ["b39_score.py"], "b39_score.json"),
+                                  ("U", "mancheck_b41.json", ["b41_score.py"], "b41_score.json")):
+        OUT[f"{key}.mancheck"] = mancheck(os.path.join("..", "prereg", spec))
+        run(score)
+        flat(key, json.load(open(os.path.join(H, "runs", out))))
+    run(["analysis/p13_extra.py"])
+    flat("X", json.load(open(os.path.join(H, "runs", "p13_extra.json"))))
+    run(["analysis/p13_v2.py"])
+    flat("Y", json.load(open(os.path.join(H, "runs", "p13_v2.json"))))
+    run(["analysis/p13_v3.py"])
+    flat("T", json.load(open(os.path.join(H, "runs", "p13_v3.json"))))
+    jd = os.path.join(H, "runs", "j2live")
+    OUT["C.jobs"] = {b: sum(1 for d in os.listdir(jd) if f"_{b}_" in d) for b in ("b25p", "b25", "b29", "b30", "b36", "b37", "b38", "b39", "b41")}
+    d1 = open(os.path.join(H, "b37_score.py"), encoding="utf-8").read(); d2 = open(os.path.join(H, "b37_score_d1.py"), encoding="utf-8").read()
+    OUT["C.b37_d1_changed_lines"] = [i + 1 for i, (a, b) in enumerate(zip(d1.splitlines(), d2.splitlines())) if a != b]
+    OUT["C.b37_d1_line_counts"] = [len(d1.splitlines()), len(d2.splitlines())]
+    json.dump(OUT, open(os.path.join(H, "numbers.json"), "w"), indent=1, default=float)
+    for k, v in OUT.items():
+        print(k, json.dumps(v, default=float))
+
+
+if __name__ == "__main__":
+    main()

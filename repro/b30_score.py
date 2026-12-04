@@ -1,0 +1,71 @@
+"""Batch 30 scorer (designs/b30_shuffled_code.md; frozen with it). Reads <root>/e1c_<arm>_b30_<b>/{log,transfer}.csv.
+Arms e4 e4s e8 e8s e64 e64s k0 (s = shuffled messages), tags _b30s00..29. Per tag: R_late = mean training reward over the last third of generations;
+TR_late = mean transfer reward over transfer rows in the last third (as batch 25). Paired bootstrap over tags,
+B 10000, seed 12345; HIT = registered direction with the CI excluding 0.
+  P-1 R(e8) - R(e8s) > 0; P-2 R(e4) - R(e4s) > 0; P-3 TR(e8) - TR(e8s) > 0; P-4 TR(e4) - TR(e4s) > 0
+  Reported: e64 - e64s and e<k>s - k0 (R and TR), cells.
+  python b30_score.py [--root runs/j2live] [--out runs/b30_score.json]"""
+import argparse
+import csv
+import json
+import os
+
+import numpy as np
+
+ARMS = ["e4", "e4s", "e8", "e8s", "e64", "e64s", "k0"]
+TAGS = [f"_b30s{i:02d}" for i in range(30)]
+
+
+def read(root, arm):
+    L, T = {}, {}
+    for b in range(3):
+        d = os.path.join(root, f"e1c_{arm}_b30_{b}")
+        try:
+            if "minutes" not in json.load(open(os.path.join(d, "config.json"))):
+                return None
+        except Exception:
+            return None
+        for r in csv.DictReader(open(os.path.join(d, "log.csv"))):
+            L.setdefault(r["tag"], []).append(r)
+        for r in csv.DictReader(open(os.path.join(d, "transfer.csv"))):
+            T.setdefault(r["tag"], []).append(r)
+    out = {}
+    for tag in TAGS:
+        rs = L[tag]; G = len(rs); lo = 2 * G // 3
+        tr = [x for x in T[tag] if int(x["gen"]) >= lo]
+        out[tag] = dict(R=float(np.mean([float(x["R"]) for x in rs[lo:]])), TR=float(np.mean([float(x["TR"]) for x in tr])))
+    return out
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=os.path.join(here, "runs", "j2live"))
+    ap.add_argument("--out", default=os.path.join(here, "runs", "b30_score.json"))
+    a = ap.parse_args()
+    D = {arm: read(a.root, arm) for arm in ARMS}
+    if any(v is None for v in D.values()):
+        print("pending"); return
+    rng = np.random.default_rng(12345)
+    C = {}
+    for pid, (x, y, k) in {"P-1": ("e8", "e8s", "R"), "P-2": ("e4", "e4s", "R"), "P-3": ("e8", "e8s", "TR"),
+                           "P-4": ("e4", "e4s", "TR")}.items():
+        d = np.array([D[x][t][k] - D[y][t][k] for t in TAGS])
+        bs = d[rng.integers(0, len(d), (10000, len(d)))].mean(1)
+        ci = [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]
+        C[pid] = dict(mean=float(d.mean()), ci=ci, n=len(d), pos=int((d > 0).sum()),
+                      verdict="HIT" if d.mean() > 0 and ci[0] > 0 else "miss")
+    rep = {}
+    for nm, (x, y) in {"e64-e64s": ("e64", "e64s"), "e4s-k0": ("e4s", "k0"), "e8s-k0": ("e8s", "k0"), "e64s-k0": ("e64s", "k0")}.items():
+        for k in ("R", "TR"):
+            d = np.array([D[x][t][k] - D[y][t][k] for t in TAGS])
+            bs = d[rng.integers(0, len(d), (10000, len(d)))].mean(1)
+            rep[f"{nm}.{k}"] = dict(mean=float(d.mean()), ci=[float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))])
+    cells = {arm: {k: float(np.mean([D[arm][t][k] for t in TAGS])) for k in ("R", "TR")} for arm in ARMS}
+    out = dict(verdicts={k: v["verdict"] for k, v in C.items() if k.startswith("P-")}, contrasts=C, reported=rep, cells=cells)
+    json.dump(out, open(a.out, "w"), indent=1)
+    print(out["verdicts"])
+
+
+if __name__ == "__main__":
+    main()

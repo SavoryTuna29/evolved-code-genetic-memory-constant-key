@@ -1,0 +1,206 @@
+{
+ "runs": {
+  "e4": [
+   "e1c_e4_b25_?"
+  ],
+  "e8": [
+   "e1c_e8_b25_?"
+  ],
+  "e16": [
+   "e1c_e16_b25_?"
+  ],
+  "e64": [
+   "e1c_e64_b25_?"
+  ],
+  "k4": [
+   "e1c_k4_b25_?"
+  ],
+  "k8": [
+   "e1c_k8_b25_?"
+  ],
+  "k16": [
+   "e1c_k16_b25_?"
+  ],
+  "k64": [
+   "e1c_k64_b25_?"
+  ],
+  "k0": [
+   "e1c_k0_b25_?"
+  ]
+ },
+ "fields": [
+  {
+   "arms": [
+    "e4"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e16"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e64"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "k4"
+   ],
+   "key": "EVOLVED",
+   "value": 0
+  },
+  {
+   "arms": [
+    "k8"
+   ],
+   "key": "EVOLVED",
+   "value": 0
+  },
+  {
+   "arms": [
+    "k16"
+   ],
+   "key": "EVOLVED",
+   "value": 0
+  },
+  {
+   "arms": [
+    "k64"
+   ],
+   "key": "EVOLVED",
+   "value": 0
+  },
+  {
+   "arms": [
+    "k0"
+   ],
+   "key": "EVOLVED",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e4"
+   ],
+   "key": "K",
+   "value": 4
+  },
+  {
+   "arms": [
+    "e8"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e16"
+   ],
+   "key": "K",
+   "value": 16
+  },
+  {
+   "arms": [
+    "e64"
+   ],
+   "key": "K",
+   "value": 64
+  },
+  {
+   "arms": [
+    "k4"
+   ],
+   "key": "K",
+   "value": 4
+  },
+  {
+   "arms": [
+    "k8"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "k16"
+   ],
+   "key": "K",
+   "value": 16
+  },
+  {
+   "arms": [
+    "k64"
+   ],
+   "key": "K",
+   "value": 64
+  },
+  {
+   "arms": [
+    "k0"
+   ],
+   "key": "K",
+   "value": 0
+  }
+ ],
+ "differ": [
+  [
+   "e16",
+   "k16"
+  ],
+  [
+   "e8",
+   "e64"
+  ],
+  [
+   "e64",
+   "k64"
+  ],
+  [
+   "e4",
+   "k0"
+  ]
+ ],
+ "arm_tokens": {
+  "e4": [
+   "e1c_e4_b25"
+  ],
+  "e8": [
+   "e1c_e8_b25"
+  ],
+  "e16": [
+   "e1c_e16_b25"
+  ],
+  "e64": [
+   "e1c_e64_b25"
+  ],
+  "k4": [
+   "e1c_k4_b25"
+  ],
+  "k8": [
+   "e1c_k8_b25"
+  ],
+  "k16": [
+   "e1c_k16_b25"
+  ],
+  "k64": [
+   "e1c_k64_b25"
+  ],
+  "k0": [
+   "e1c_k0_b25"
+  ]
+ }
+}

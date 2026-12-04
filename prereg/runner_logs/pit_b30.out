@@ -1,0 +1,43 @@
+09:05:25 start e1c_e4_b30_0 (cap 3, floor 6144 MB, pid 564245)
+09:05:39 start e1c_e4_b30_1 (cap 3, floor 6144 MB, pid 564312)
+09:09:09 start e1c_e4_b30_2 (cap 3, floor 6144 MB, pid 564791)
+09:09:19 done e1c_e4_b30_1 rc 0
+09:09:19 done e1c_e4_b30_0 rc 0
+09:10:08 start e1c_e4s_b30_0 (cap 3, floor 6144 MB, pid 564973)
+09:10:19 done e1c_e4_b30_2 rc 0
+09:10:23 start e1c_e4s_b30_1 (cap 3, floor 6144 MB, pid 565109)
+09:10:37 start e1c_e4s_b30_2 (cap 3, floor 6144 MB, pid 565171)
+09:11:09 done e1c_e4s_b30_0 rc 0
+09:13:20 start e1c_e8_b30_0 (cap 3, floor 6144 MB, pid 565648)
+09:13:30 done e1c_e4s_b30_2 rc 0
+09:13:30 done e1c_e4s_b30_1 rc 0
+09:13:34 start e1c_e8_b30_1 (cap 3, floor 6144 MB, pid 565725)
+09:13:48 start e1c_e8_b30_2 (cap 3, floor 6144 MB, pid 565806)
+09:14:19 done e1c_e8_b30_0 rc 0
+09:14:23 start e1c_e8s_b30_0 (cap 3, floor 6144 MB, pid 565963)
+09:14:37 done e1c_e8_b30_1 rc 0
+09:15:15 start e1c_e8s_b30_1 (cap 3, floor 6144 MB, pid 566144)
+09:15:25 done e1c_e8_b30_2 rc 0
+09:15:25 done e1c_e8s_b30_0 rc 0
+09:17:44 start e1c_e8s_b30_2 (cap 3, floor 6144 MB, pid 566723)
+09:17:54 done e1c_e8s_b30_1 rc 0
+09:18:30 start e1c_e64_b30_0 (cap 3, floor 6144 MB, pid 566906)
+09:18:40 done e1c_e8s_b30_2 rc 0
+09:21:58 start e1c_e64_b30_1 (cap 3, floor 6144 MB, pid 567977)
+09:22:09 done e1c_e64_b30_0 rc 0
+09:50:00 start e1c_e64_b30_2 (cap 3, floor 6144 MB, pid 571687)
+09:50:10 done e1c_e64_b30_1 rc 0
+09:50:14 start e1c_e64s_b30_0 (cap 3, floor 6144 MB, pid 571803)
+09:50:29 start e1c_e64s_b30_1 (cap 3, floor 6144 MB, pid 571865)
+09:52:04 done e1c_e64_b30_2 rc 0
+09:52:08 start e1c_e64s_b30_2 (cap 3, floor 6144 MB, pid 572155)
+09:52:18 done e1c_e64s_b30_0 rc 0
+09:52:22 start e1c_k0_b30_0 (cap 3, floor 6144 MB, pid 572214)
+09:52:32 done e1c_e64s_b30_1 rc 0
+09:52:36 start e1c_k0_b30_1 (cap 3, floor 6144 MB, pid 572286)
+09:53:29 done e1c_k0_b30_1 rc 0
+09:53:29 done e1c_k0_b30_0 rc 0
+09:53:33 start e1c_k0_b30_2 (cap 3, floor 6144 MB, pid 572492)
+09:54:01 done e1c_e64s_b30_2 rc 0
+09:54:19 done e1c_k0_b30_2 rc 0
+09:54:19 queue runs/b30_queue_pit.json finished

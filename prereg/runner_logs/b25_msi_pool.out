@@ -1,0 +1,62 @@
+07:53:59 remote pool start: 27 jobs 
+07:53:59 start e1c_e4_b25_0 cpu on msi (free 11.2 GB) commit 1f4c4757  threads=1
+07:55:31 done e1c_e4_b25_0 on msi 1.5 min
+07:55:31 start e1c_e4_b25_1 cpu on msi (free 11.1 GB) commit 1f4c4757  threads=1
+07:57:04 done e1c_e4_b25_1 on msi 1.5 min
+07:57:06 checkout sync msi b92435f5 want b92435f5 OK
+07:57:06 start e1c_e4_b25_2 cpu on msi (free 11.2 GB) commit b92435f5  threads=1
+07:58:38 done e1c_e4_b25_2 on msi 1.5 min
+07:58:38 start e1c_e8_b25_0 cpu on msi (free 11.2 GB) commit b92435f5  threads=1
+08:00:09 start e1c_e8_b25_1 cpu on msi (free 11.1 GB) commit b92435f5  threads=1
+08:00:20 done e1c_e8_b25_0 on msi 1.7 min
+08:01:41 start e1c_e8_b25_2 cpu on msi (free 11.1 GB) commit b92435f5  threads=1
+08:01:52 done e1c_e8_b25_1 on msi 1.7 min
+08:03:13 start e1c_e16_b25_0 cpu on msi (free 11.1 GB) commit b92435f5  threads=1
+08:03:25 done e1c_e8_b25_2 on msi 1.7 min
+08:04:47 checkout sync msi aad7cc35 want aad7cc35 OK
+08:04:47 start e1c_e16_b25_1 cpu on msi (free 11.1 GB) commit aad7cc35  threads=1
+08:04:58 done e1c_e16_b25_0 on msi 1.8 min
+08:06:19 start e1c_e16_b25_2 cpu on msi (free 11.1 GB) commit aad7cc35  threads=1
+08:06:30 done e1c_e16_b25_1 on msi 1.7 min
+08:07:51 start e1c_e64_b25_0 cpu on msi (free 11.1 GB) commit aad7cc35  threads=1
+08:08:13 done e1c_e16_b25_2 on msi 1.9 min
+08:09:23 start e1c_e64_b25_1 cpu on msi (free 11.1 GB) commit aad7cc35  threads=1
+08:10:54 start e1c_e64_b25_2 cpu on msi (free 11.0 GB) commit aad7cc35  threads=1
+08:11:05 done e1c_e64_b25_0 on msi 3.2 min
+08:12:28 checkout sync msi 9dbc45ab want 9dbc45ab OK
+08:12:28 start e1c_k4_b25_0 cpu on msi (free 11.0 GB) commit 9dbc45ab  threads=1
+08:12:40 done e1c_e64_b25_1 on msi 3.3 min
+08:14:01 done e1c_k4_b25_0 on msi 1.5 min
+08:14:03 checkout sync msi 14f6a0d3 want 14f6a0d3 OK
+08:14:03 start e1c_k4_b25_1 cpu on msi (free 11.1 GB) commit 14f6a0d3  threads=1
+08:14:15 done e1c_e64_b25_2 on msi 3.3 min
+08:15:36 done e1c_k4_b25_1 on msi 1.5 min
+08:15:37 start e1c_k4_b25_2 cpu on msi (free 11.2 GB) commit 14f6a0d3  threads=1
+08:17:08 done e1c_k4_b25_2 on msi 1.5 min
+08:17:11 checkout sync msi e9acbcbc want e9acbcbc OK
+08:17:11 start e1c_k8_b25_0 cpu on msi (free 11.2 GB) commit e9acbcbc  threads=1
+08:18:42 done e1c_k8_b25_0 on msi 1.5 min
+08:18:43 start e1c_k8_b25_1 cpu on msi (free 11.2 GB) commit e9acbcbc  threads=1
+08:20:14 done e1c_k8_b25_1 on msi 1.5 min
+08:20:15 start e1c_k8_b25_2 cpu on msi (free 11.2 GB) commit e9acbcbc  threads=1
+08:21:46 done e1c_k8_b25_2 on msi 1.5 min
+08:21:47 start e1c_k16_b25_0 cpu on msi (free 11.2 GB) commit e9acbcbc  threads=1
+08:23:20 done e1c_k16_b25_0 on msi 1.6 min
+08:23:21 start e1c_k16_b25_1 cpu on msi (free 11.2 GB) commit e9acbcbc  threads=1
+08:24:53 done e1c_k16_b25_1 on msi 1.5 min
+08:24:53 start e1c_k16_b25_2 cpu on msi (free 11.2 GB) commit e9acbcbc  threads=1
+08:26:25 done e1c_k16_b25_2 on msi 1.5 min
+08:26:25 start e1c_k64_b25_0 cpu on msi (free 11.1 GB) commit e9acbcbc  threads=1
+08:27:57 done e1c_k64_b25_0 on msi 1.5 min
+08:27:58 start e1c_k64_b25_1 cpu on msi (free 11.2 GB) commit e9acbcbc  threads=1
+08:29:29 done e1c_k64_b25_1 on msi 1.5 min
+08:29:30 start e1c_k64_b25_2 cpu on msi (free 11.1 GB) commit e9acbcbc  threads=1
+08:31:01 done e1c_k64_b25_2 on msi 1.5 min
+08:31:02 start e1c_k0_b25_0 cpu on msi (free 11.1 GB) commit e9acbcbc  threads=1
+08:32:23 done e1c_k0_b25_0 on msi 1.4 min
+08:32:34 start e1c_k0_b25_1 cpu on msi (free 11.1 GB) commit e9acbcbc  threads=1
+08:33:55 done e1c_k0_b25_1 on msi 1.4 min
+08:34:08 checkout sync msi e23864e1 want e23864e1 OK
+08:34:08 start e1c_k0_b25_2 cpu on msi (free 11.1 GB) commit e23864e1  threads=1
+08:35:29 done e1c_k0_b25_2 on msi 1.4 min
+08:35:39 ACCOUNT submitted 27 | completed 27 {'msi': 27} | failed 0 | missing 0

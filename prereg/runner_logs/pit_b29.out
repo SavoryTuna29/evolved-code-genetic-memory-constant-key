@@ -1,0 +1,41 @@
+08:44:36 start e1c_e4_b29_0 (cap 3, floor 6144 MB, pid 560706)
+08:45:22 start e1c_e4_b29_1 (cap 3, floor 6144 MB, pid 560843)
+08:45:32 done e1c_e4_b29_0 rc 0
+08:45:36 start e1c_e4_b29_2 (cap 3, floor 6144 MB, pid 560918)
+08:45:51 start e1c_e4_b29_3 (cap 3, floor 6144 MB, pid 560985)
+08:46:22 done e1c_e4_b29_1 rc 0
+08:48:33 start e1c_k4_b29_0 (cap 3, floor 6144 MB, pid 561302)
+08:48:43 done e1c_e4_b29_3 rc 0
+08:48:43 done e1c_e4_b29_2 rc 0
+08:48:47 start e1c_k4_b29_1 (cap 3, floor 6144 MB, pid 561369)
+08:49:01 start e1c_k4_b29_2 (cap 3, floor 6144 MB, pid 561439)
+08:49:34 done e1c_k4_b29_0 rc 0
+08:50:19 start e1c_k4_b29_3 (cap 3, floor 6144 MB, pid 561610)
+08:50:29 done e1c_k4_b29_1 rc 0
+08:50:29 done e1c_k4_b29_2 rc 0
+08:51:41 start e1c_e8_b29_0 (cap 3, floor 6144 MB, pid 561812)
+08:51:51 done e1c_k4_b29_3 rc 0
+08:51:55 start e1c_e8_b29_1 (cap 3, floor 6144 MB, pid 561872)
+08:52:09 start e1c_e8_b29_2 (cap 3, floor 6144 MB, pid 561937)
+08:52:41 done e1c_e8_b29_0 rc 0
+08:53:16 start e1c_e8_b29_3 (cap 3, floor 6144 MB, pid 562171)
+08:53:26 done e1c_e8_b29_2 rc 0
+08:53:27 done e1c_e8_b29_1 rc 0
+08:53:31 start e1c_k8_b29_0 (cap 3, floor 6144 MB, pid 562242)
+08:55:21 start e1c_k8_b29_1 (cap 3, floor 6144 MB, pid 562484)
+08:55:31 done e1c_e8_b29_3 rc 0
+08:55:31 done e1c_k8_b29_0 rc 0
+08:57:11 start e1c_k8_b29_2 (cap 3, floor 6144 MB, pid 562763)
+08:57:22 done e1c_k8_b29_1 rc 0
+08:57:26 start e1c_k8_b29_3 (cap 3, floor 6144 MB, pid 562840)
+08:58:12 start e1c_k0_b29_0 (cap 3, floor 6144 MB, pid 562971)
+08:58:22 done e1c_k8_b29_3 rc 0
+08:58:22 done e1c_k8_b29_2 rc 0
+09:01:14 start e1c_k0_b29_1 (cap 3, floor 6144 MB, pid 563572)
+09:01:24 done e1c_k0_b29_0 rc 0
+09:01:28 start e1c_k0_b29_2 (cap 3, floor 6144 MB, pid 563693)
+09:03:52 start e1c_k0_b29_3 (cap 3, floor 6144 MB, pid 563992)
+09:04:02 done e1c_k0_b29_1 rc 0
+09:04:35 done e1c_k0_b29_3 rc 0
+09:04:35 done e1c_k0_b29_2 rc 0
+09:04:35 queue runs/b29_queue_pit.json finished

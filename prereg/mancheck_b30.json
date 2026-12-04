@@ -1,0 +1,211 @@
+{
+ "runs": {
+  "e4": [
+   "e1c_e4_b30_?"
+  ],
+  "e4s": [
+   "e1c_e4s_b30_?"
+  ],
+  "e8": [
+   "e1c_e8_b30_?"
+  ],
+  "e8s": [
+   "e1c_e8s_b30_?"
+  ],
+  "e64": [
+   "e1c_e64_b30_?"
+  ],
+  "e64s": [
+   "e1c_e64s_b30_?"
+  ],
+  "k0": [
+   "e1c_k0_b30_?"
+  ]
+ },
+ "fields": [
+  {
+   "arms": [
+    "e4"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e4"
+   ],
+   "key": "K",
+   "value": 4
+  },
+  {
+   "arms": [
+    "e4"
+   ],
+   "key": "SHUFFLE",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e4s"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e4s"
+   ],
+   "key": "K",
+   "value": 4
+  },
+  {
+   "arms": [
+    "e4s"
+   ],
+   "key": "SHUFFLE",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e8"
+   ],
+   "key": "SHUFFLE",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e8s"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8s"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e8s"
+   ],
+   "key": "SHUFFLE",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e64"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e64"
+   ],
+   "key": "K",
+   "value": 64
+  },
+  {
+   "arms": [
+    "e64"
+   ],
+   "key": "SHUFFLE",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e64s"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e64s"
+   ],
+   "key": "K",
+   "value": 64
+  },
+  {
+   "arms": [
+    "e64s"
+   ],
+   "key": "SHUFFLE",
+   "value": 1
+  },
+  {
+   "arms": [
+    "k0"
+   ],
+   "key": "EVOLVED",
+   "value": 0
+  },
+  {
+   "arms": [
+    "k0"
+   ],
+   "key": "K",
+   "value": 0
+  },
+  {
+   "arms": [
+    "k0"
+   ],
+   "key": "SHUFFLE",
+   "value": 0
+  }
+ ],
+ "differ": [
+  [
+   "e4",
+   "e4s"
+  ],
+  [
+   "e8",
+   "e8s"
+  ],
+  [
+   "e64",
+   "e64s"
+  ]
+ ],
+ "arm_tokens": {
+  "e4": [
+   "e1c_e4_"
+  ],
+  "e4s": [
+   "e1c_e4s_"
+  ],
+  "e8": [
+   "e1c_e8_"
+  ],
+  "e8s": [
+   "e1c_e8s_"
+  ],
+  "e64": [
+   "e1c_e64_"
+  ],
+  "e64s": [
+   "e1c_e64s_"
+  ],
+  "k0": [
+   "e1c_k0_"
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+14:54:01 remote pool start: 36 jobs 
+14:54:02 start e1f_e8F_wS_b39_0 cpu on msi (free 11.0 GB) commit 178fdf31  threads=1
+14:55:35 checkout sync msi 1b376b22 want 1b376b22 OK
+14:55:35 start e1f_e8F_wS_b39_1 cpu on msi (free 10.9 GB) commit 1b376b22  threads=1
+14:55:46 done e1f_e8F_wS_b39_0 on msi 1.7 min
+14:57:08 checkout sync msi 250c5dae want 250c5dae OK
+14:57:08 start e1f_e8F_wS_b39_2 cpu on msi (free 11.0 GB) commit 250c5dae  threads=1
+14:57:20 done e1f_e8F_wS_b39_1 on msi 1.8 min
+14:58:41 start e1f_e8Fc_wS_b39_0 cpu on msi (free 11.0 GB) commit 250c5dae  threads=1
+14:58:52 done e1f_e8F_wS_b39_2 on msi 1.7 min
+15:00:13 start e1f_e8Fc_wS_b39_1 cpu on msi (free 10.9 GB) commit 250c5dae  threads=1
+15:00:24 done e1f_e8Fc_wS_b39_0 on msi 1.7 min
+15:01:45 start e1f_e8Fc_wS_b39_2 cpu on msi (free 10.9 GB) commit 250c5dae  threads=1
+15:01:56 done e1f_e8Fc_wS_b39_1 on msi 1.7 min
+15:03:17 start e1f_e16F_wS_b39_0 cpu on msi (free 10.9 GB) commit 250c5dae  threads=1
+15:03:29 done e1f_e8Fc_wS_b39_2 on msi 1.7 min
+15:04:49 start e1f_e16F_wS_b39_1 cpu on msi (free 11.0 GB) commit 250c5dae  threads=1
+15:05:11 done e1f_e16F_wS_b39_0 on msi 1.9 min
+15:06:23 checkout sync msi 11134974 want 11134974 OK
+15:06:23 start e1f_e16F_wS_b39_2 cpu on msi (free 11.0 GB) commit 11134974  threads=1
+15:06:45 done e1f_e16F_wS_b39_1 on msi 1.9 min
+15:07:55 start e1f_e16Fc_wS_b39_0 cpu on msi (free 11.0 GB) commit 11134974  threads=1
+15:08:17 done e1f_e16F_wS_b39_2 on msi 1.9 min
+15:09:27 start e1f_e16Fc_wS_b39_1 cpu on msi (free 11.0 GB) commit 11134974  threads=1
+15:09:49 done e1f_e16Fc_wS_b39_0 on msi 1.9 min
+15:11:00 start e1f_e16Fc_wS_b39_2 cpu on msi (free 10.9 GB) commit 11134974  threads=1
+15:11:21 done e1f_e16Fc_wS_b39_1 on msi 1.9 min
+15:12:33 checkout sync msi 0d3386e4 want 0d3386e4 OK
+15:12:33 start e1f_e8RF_w10_b39_0 cpu on msi (free 11.0 GB) commit 0d3386e4  threads=1
+15:12:55 done e1f_e16Fc_wS_b39_2 on msi 1.9 min
+15:14:05 start e1f_e8RF_w10_b39_1 cpu on msi (free 11.0 GB) commit 0d3386e4  threads=1
+15:15:36 start e1f_e8RF_w10_b39_2 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:15:58 done e1f_e8RF_w10_b39_0 on msi 3.4 min
+15:17:08 start e1f_e8RFc_w10_b39_0 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:17:30 done e1f_e8RF_w10_b39_1 on msi 3.4 min
+15:18:40 start e1f_e8RFc_w10_b39_1 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:18:52 done e1f_e8RF_w10_b39_2 on msi 3.3 min
+15:20:13 start e1f_e8RFc_w10_b39_2 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:20:24 done e1f_e8RFc_w10_b39_0 on msi 3.3 min
+15:21:45 start e1f_e16RF_w10_b39_0 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:22:06 done e1f_e8RFc_w10_b39_1 on msi 3.4 min
+15:23:17 start e1f_e16RF_w10_b39_1 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:23:38 done e1f_e8RFc_w10_b39_2 on msi 3.4 min
+15:24:49 start e1f_e16RF_w10_b39_2 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:25:10 done e1f_e16RF_w10_b39_0 on msi 3.4 min
+15:26:21 start e1f_e16RFc_w10_b39_0 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:26:43 done e1f_e16RF_w10_b39_1 on msi 3.4 min
+15:27:53 start e1f_e16RFc_w10_b39_1 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:28:15 done e1f_e16RF_w10_b39_2 on msi 3.4 min
+15:29:25 start e1f_e16RFc_w10_b39_2 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:29:47 done e1f_e16RFc_w10_b39_0 on msi 3.4 min
+15:30:58 start e1f_e8RF_w50_b39_0 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:31:29 done e1f_e16RFc_w10_b39_1 on msi 3.6 min
+15:32:30 start e1f_e8RF_w50_b39_1 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:32:51 done e1f_e16RFc_w10_b39_2 on msi 3.4 min
+15:32:53 done e1f_e8RF_w50_b39_0 on msi 1.9 min
+15:34:03 start e1f_e8RF_w50_b39_2 cpu on msi (free 11.0 GB) commit 0d3386e4  threads=1
+15:34:25 done e1f_e8RF_w50_b39_1 on msi 1.9 min
+15:35:35 start e1f_e8RFc_w50_b39_0 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:36:07 done e1f_e8RF_w50_b39_2 on msi 2.1 min
+15:37:08 start e1f_e8RFc_w50_b39_1 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:37:40 done e1f_e8RFc_w50_b39_0 on msi 2.1 min
+15:38:40 start e1f_e8RFc_w50_b39_2 cpu on msi (free 11.0 GB) commit 0d3386e4  threads=1
+15:39:12 done e1f_e8RFc_w50_b39_1 on msi 2.1 min
+15:40:13 start e1f_e16RF_w50_b39_0 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:40:34 done e1f_e8RFc_w50_b39_2 on msi 1.9 min
+15:41:45 start e1f_e16RF_w50_b39_1 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:42:26 done e1f_e16RF_w50_b39_0 on msi 2.2 min
+15:43:17 start e1f_e16RF_w50_b39_2 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:43:58 done e1f_e16RF_w50_b39_1 on msi 2.2 min
+15:44:49 start e1f_e16RFc_w50_b39_0 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:45:20 done e1f_e16RF_w50_b39_2 on msi 2.1 min
+15:46:21 start e1f_e16RFc_w50_b39_1 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:47:02 done e1f_e16RFc_w50_b39_0 on msi 2.2 min
+15:47:53 start e1f_e16RFc_w50_b39_2 cpu on msi (free 10.9 GB) commit 0d3386e4  threads=1
+15:48:25 done e1f_e16RFc_w50_b39_1 on msi 2.1 min
+15:49:57 done e1f_e16RFc_w50_b39_2 on msi 2.1 min
+15:50:07 ACCOUNT submitted 36 | completed 36 {'msi': 36} | failed 0 | missing 0

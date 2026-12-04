@@ -1,0 +1,287 @@
+[
+ {
+  "out": "e1c_e4_b36_0",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e4",
+   "--tags",
+   "_b36s00,_b36s01,_b36s02,_b36s03,_b36s04,_b36s05,_b36s06,_b36s07,_b36s08,_b36s09",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_e4_b36_1",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e4",
+   "--tags",
+   "_b36s10,_b36s11,_b36s12,_b36s13,_b36s14,_b36s15,_b36s16,_b36s17,_b36s18,_b36s19",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_e4_b36_2",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e4",
+   "--tags",
+   "_b36s20,_b36s21,_b36s22,_b36s23,_b36s24,_b36s25,_b36s26,_b36s27,_b36s28,_b36s29",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_k4_b36_0",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k4",
+   "--tags",
+   "_b36s00,_b36s01,_b36s02,_b36s03,_b36s04,_b36s05,_b36s06,_b36s07,_b36s08,_b36s09",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_k4_b36_1",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k4",
+   "--tags",
+   "_b36s10,_b36s11,_b36s12,_b36s13,_b36s14,_b36s15,_b36s16,_b36s17,_b36s18,_b36s19",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_k4_b36_2",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k4",
+   "--tags",
+   "_b36s20,_b36s21,_b36s22,_b36s23,_b36s24,_b36s25,_b36s26,_b36s27,_b36s28,_b36s29",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_e8_b36_0",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8",
+   "--tags",
+   "_b36s00,_b36s01,_b36s02,_b36s03,_b36s04,_b36s05,_b36s06,_b36s07,_b36s08,_b36s09",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_e8_b36_1",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8",
+   "--tags",
+   "_b36s10,_b36s11,_b36s12,_b36s13,_b36s14,_b36s15,_b36s16,_b36s17,_b36s18,_b36s19",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_e8_b36_2",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "e8",
+   "--tags",
+   "_b36s20,_b36s21,_b36s22,_b36s23,_b36s24,_b36s25,_b36s26,_b36s27,_b36s28,_b36s29",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_k8_b36_0",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k8",
+   "--tags",
+   "_b36s00,_b36s01,_b36s02,_b36s03,_b36s04,_b36s05,_b36s06,_b36s07,_b36s08,_b36s09",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_k8_b36_1",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k8",
+   "--tags",
+   "_b36s10,_b36s11,_b36s12,_b36s13,_b36s14,_b36s15,_b36s16,_b36s17,_b36s18,_b36s19",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_k8_b36_2",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k8",
+   "--tags",
+   "_b36s20,_b36s21,_b36s22,_b36s23,_b36s24,_b36s25,_b36s26,_b36s27,_b36s28,_b36s29",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_k0_b36_0",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k0",
+   "--tags",
+   "_b36s00,_b36s01,_b36s02,_b36s03,_b36s04,_b36s05,_b36s06,_b36s07,_b36s08,_b36s09",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_k0_b36_1",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k0",
+   "--tags",
+   "_b36s10,_b36s11,_b36s12,_b36s13,_b36s14,_b36s15,_b36s16,_b36s17,_b36s18,_b36s19",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ },
+ {
+  "out": "e1c_k0_b36_2",
+  "script": "e1c_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "msi"
+  ],
+  "args": [
+   "--arm",
+   "k0",
+   "--tags",
+   "_b36s20,_b36s21,_b36s22,_b36s23,_b36s24,_b36s25,_b36s26,_b36s27,_b36s28,_b36s29",
+   "--gens",
+   "400",
+   "--world",
+   "F32"
+  ]
+ }
+]

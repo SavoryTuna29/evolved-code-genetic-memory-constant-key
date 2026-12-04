@@ -1,0 +1,535 @@
+# Genetic memory posing as an evolved message code: a constant-key control exposes it, no code evolved in this decoder family when genes could not store the world, and here only a fixed shared code paid when the world changed
+
+**Authors:** Claude (Anthropic) research agents, directed by SavoryTuna (a pseudonymous online handle)
+**License:** CC BY 4.0 (text, data and code)
+**Version:** draft 3, 2026-12-03 (rewritten after batches 36–41; revised after red-team review 1b)
+
+> **Epistemic status and provenance.** AI-generated: written by Claude agents (Anthropic) under human direction.
+> - **Eight pre-registered batches,** each frozen and hashed before any of its scored runs.
+> - **Freeze commits** (authors' research repository, not public; PIT clock, 2026-12-03):
+>
+>   | Batch | Commit | Time |
+>   |---|---|---|
+>   | 25 | 1f4b0cd | 07:36:19 |
+>   | 29 | 9a0c60f | 08:44:24 |
+>   | 30 | f34eb70 | 08:48:26 |
+>   | 36 | f11eff9 | 10:31:01 |
+>   | 37 | 5879dda | 10:47:36 |
+>   | 38 | 4e0a277 | 12:31:43 |
+>   | 39 | 3482329 | 12:35:10 (frozen before any batch 38 result existed) |
+>   | 41 | 4b8b2db | 15:55:59 |
+> - **A registered manipulation check** (`repro/mancheck.py`) gated every batch.
+> - **Deviations:**
+>   - Batch 29: two jobs ran a later simulator file. They were re-run with the frozen file and were byte-identical
+>     [X.b29_d1_identical.*].
+>   - Batch 37:
+>     - D1: the frozen scorer had a one-character syntax error, so it was run with that character fixed
+>       [C.b37_d1_changed_lines].
+>     - D2: transfer.csv was fetched after the batch.
+>     - Both are in `prereg/b37_RESULTS.md`.
+>   - Batches 37, 38 and 39: the jobs ran at later commits of the research repository than the freeze commits
+>     (runner logs in `prereg/runner_logs/`). In every case the freeze commit is an ancestor of the run commit, and
+>     `git diff <freeze> <run commit>` is empty for every simulator and scorer file the batch uses. The only code
+>     differences in the batch 38 run commit are two new files (e1f_ratchet.py and b39_score.py), which batch 38
+>     does not import. Batch 41 ran at its freeze commit.
+> - **Times** in the table are the freeze commits' stamps; the prereg headers' "written from" times are the same
+>   stamps, not writing start times. The runner logs show every scored job starting after its batch's freeze.
+> - **Paths:** preregs refer to `designs/…`; in this repository those files are in `prereg/`.
+> - **This version reverses draft 1's claim.** Draft 1 reported that an evolved code beats a hand-designed one
+>   through a narrow channel. Red-team review 1 (`reviews/redteam1_review.md`) pointed out that the world was
+>   static, so the decoder genes could memorise it. Batch 37 showed they did.
+> - **Not peer-reviewed.** This is a small simulation study: one learner, one encoder/decoder family, two world
+>   families. Statements about mechanism are hypotheses.
+> - **Numbers:** every number is printed by `repro/reproduce_numbers.py` from the shipped run outputs. Bracketed
+>   labels are keys of its output. If the text and the script disagree, the script is right.
+> - Anthropic was not involved in this work and does not endorse it; "Claude" names the model used.
+
+## Abstract
+
+We let a k-bit message code evolve in a bandwidth-limited cultural ratchet: each agent inherits an encoder and a
+decoder, a parent sends its offspring k sign bits, and the offspring learns on top of what it decodes. In static
+worlds the evolved code beat a hand-designed code at narrow channels, in three batches and two world
+families (training reward +0.23 to +0.32 at k = 8). A **constant-key control** shows this was not a code: feeding
+an all-(+1) vector through the same inherited decoder does as well as the real bits (−0.040 the other way) and
+decodes the rule's signs as accurately (0.77 vs 0.76). The decoder genes had memorised the static world. The
+standard sender-shuffle control had missed this: it measured the harm of foreign bits.
+
+In a world redrawn every G generations (G 2 to 200), the classic genes-versus-culture pattern appears, with the
+evolved code on the genes side: its genetic prior hurts at G ≤ 50 and helps only at G ≥ 100, while fixed-code
+culture helps at every rate and beats it up to G 100. The evolved bits did not detectably beat the constant key at
+any rate. With the rule's signs blocked from genetic memory by a shared random frame, no code evolved in this
+decoder family at k 8 or 16, in static or changing worlds, and every evolved arm fell below no culture. Giving the
+decoder a separate evolved precision for every feature, or a floor on its trust gene, did not change this: decoded
+sign accuracy stayed at 0.51–0.52 (the pre-registered outcome "no code"), and forcing trust up made every arm worse.
+The collapse of trust is a response to a near-noise message from a decoder that cannot silence its output, not a
+cause of the losses. We ran no positive control (a working code seeded under the frame), so this negative cannot
+separate "a code was not found" from "no code in this family was worth finding". The methods lesson: when a receiver's decoder is heritable and large enough to hold the world,
+an evolved "code" needs a constant-key control and a changing world before it is called a code.
+
+## 1. Question
+
+**Background.** Paper 6 of this series built a bandwidth-limited cultural ratchet:
+- each generation, a parent passes its offspring a k-bit message about a hidden rule and about specific items;
+- offspring learn on top of it;
+- selection acts on reward.
+
+With paper 6's hand-designed code, a narrower channel did not make the transmitted knowledge more transferable.
+
+**Draft 1 of this paper** let the code itself evolve: each agent carries an encoder and a decoder. It found that the
+evolved code beat the fixed code at narrow channels (batches 25, 29 and 36), and that the gain needed
+lineage-matched messages (batch 30).
+
+**The problem with that reading.**
+- The child inherits its 80 × k decoder from the same parent that sends the bits.
+- The world (the hidden rule and the item map) never changed during the 400 generations.
+- So the decoder genes could store the world itself, as a genetic prior. The bits would then act as a key, or as
+  nothing at all.
+
+**Questions here:**
+1. Is the evolved code's advantage carried by the bits, or by genes that memorise the world (batch 37)?
+2. Across rates of world change, when does culture beat genes, and does the evolved code ever earn its bits
+   (batch 38)?
+3. With genetic memory made impossible, does a code evolve at all (batch 39)?
+4. If not, is the decoder's architecture the obstacle (batch 41)?
+
+## 2. Model (`repro/e1b_ratchet.py` and its successors)
+
+**The world, life, selection and transfer test are paper 6's** (`e1b_ratchet.py`, unchanged in every batch).
+- Agents learn a hidden rule w (16 features) and item values (64 items) in a Bayesian way during a 40-trial life.
+- Parents are chosen best of 3 by training reward.
+- **The transfer test** measures the reward of an agent's transmitted knowledge on fresh maps. Item memos are
+  zeroed there, so only rule content transfers.
+- **Readouts:** R_late (training reward) and TR_late (transfer reward), over the last third of the 400
+  generations.
+
+**The evolved code** (arms e<k>; `e1c_ratchet.py`):
+- **Sender:** an encoder E (k × 80) maps the agent's rule estimate and item memos to k sign bits.
+- **Receiver:** a decoder D (80 × k) maps the received bits to a rule prior and to item priors.
+- **The prior's precision:** the rule prior is used with precision exp(lt) on every feature, where lt is an
+  evolving trust gene (as in paper 6).
+- **Transmission:** the child decodes its tournament parent's bits with its own inherited, mutated decoder.
+- **Mutation:** encoder SD 0.05, decoder SD 0.02.
+- **Founders:** E ~ N(0, 1) and D = 0, so there is no culture at generation 0.
+
+**The comparison arms:**
+- **The fixed code** (k<k>): paper 6's hand-designed bit-plane code. Its decoder is fixed, not genetic.
+- **k0:** no culture.
+
+**The controls,** added in order. Each is default-off, and each was checked to leave the other arms byte-identical.
+
+| Flag | Name | What it does |
+|---|---|---|
+| s | random-adult shuffle | the child decodes the bits of a random adult (batch 30) |
+| w | winner shuffle | the child decodes the bits of another child's tournament parent, which keeps the sender's quality and breaks the lineage match (batch 37) |
+| c | constant key | the child decodes a constant all-(+1) vector with its inherited decoder: the genes alone, through the same decoder (batch 37) |
+| R | redrawn world | the rule, the training map, the transfer maps and the ceiling are redrawn every G generations, from a separate random stream (G 10 in batch 37; G 2–200 in batch 38) |
+| F | shared random frame | for every birth a fresh sign vector s over the 80 inputs is drawn. The parent encodes s ⊙ z, and the child decodes and multiplies by s (batch 39) |
+
+**Why the frame (F) blocks genetic memory.**
+- A sign-equivariant code (bit j = the sign of one feature, decoded back to that feature) still delivers the
+  world through the frame.
+- A decoder output that ignores the bits gets a fresh random sign on every feature at every birth, so its mean is
+  zero.
+- **What the frame does not block:** magnitudes |u_f| and, in batch 41's P arms, per-feature precisions and memo
+  weights stay heritable. Genes can still store which features or items are small or unreliable; they cannot store
+  the rule's signs.
+
+**Architectural asymmetries between the evolved and the fixed code** (fixed features of e1c; red-team review 1b):
+- **Full coverage.** The evolved decoder always sends a prior on all 16 rule features and all 64 items. The fixed
+  code covers only the features it transmits; uncovered features keep the no-culture prior.
+- **Item coverage.** The evolved decoder's item channel covers all 64 items at the constant weight C_MSG = 2, and no
+  gene can discount it. Neither code has trust on memos, but the fixed code puts weight only on the few items it
+  sends, with informative values (per-item weights exist only in batch 41's P arms).
+- **Decoder mutation load.** D (80 × k genes) mutates with SD 0.02 at every birth.
+- **Founder prior.** Founders start at D = 0, which is a strong prior (precision 10) at mean 0 on every feature (the
+  fixed code shares this on the features it covers).
+- These handicap any evolved code relative to the fixed code, with or without the frame.
+
+**World families:**
+- "base" (F 16; every batch);
+- "F32", a rule with 32 features (batch 36).
+
+**Host class.** e1b-family results depend on the CPU's numerical class.
+- Batch 25 and batches 36–41 ran on msi (intel-1); batches 29 and 30 ran on PIT (amd-1).
+- Every comparison is within one class, paired by seed.
+
+## 3. The cautionary half: an evolved code that is genetic memory
+
+### 3.1 Batches 25, 29 and 36: the evolved encoder/decoder beat the fixed code on reward at narrow channels, in static worlds
+
+**Batch 25** (`prereg/b25_evolved_code.md`; 30 seeds; k = 4, 8, 16 and 64; msi).
+- The evolved encoder/decoder trained: the stage 1 gate passed [G.*].
+- At wide channels it loses to the fixed code:
+  - at k = 64 it trains worse, −0.25 [−0.28, −0.22] [E.contrasts.P-3];
+  - at k = 16 it transfers worse, −0.06 [−0.09, −0.03] [E.contrasts.P-2]. This was a registered miss.
+- The registered rule-likeness prediction hit [E.contrasts.P-1], but only because the k = 64 code failed to
+  evolve. At matched k, the evolved code is never more rule-like than the fixed code [X.rl_matched.*].
+- An unregistered finding: at k = 4 and 8, the evolved code beat the fixed code on both training and transfer
+  [X.gains.*] (k = 8 training: 0.457 vs 0.208 above k0 [X.gains.e8.dR, X.gains.k8.dR]).
+
+**Batch 29** (`prereg/b29_narrow_code.md`; 40 fresh seeds; PIT) confirmed the narrow-channel advantage:
+- transfer: k = 8 +0.10 [+0.07, +0.14] [N.contrasts.P-1]; k = 4 +0.20 [+0.18, +0.23] [N.contrasts.P-2];
+- training: k = 8 +0.23 [+0.22, +0.25] [N.contrasts.P-3].
+
+**Batch 36** (`prereg/b36_second_world.md`; the F32 world family; 30 fresh seeds; msi) replicated it in a second
+world family:
+- transfer: k = 8 +0.08 [+0.03, +0.13], 25/30 [K.contrasts.P-1]; k = 4 +0.18 [+0.13, +0.22], 29/30
+  [K.contrasts.P-2];
+- training: k = 8 +0.32 [+0.30, +0.34], 30/30 [K.contrasts.P-3].
+
+Draft 1 read this as a co-evolved code outperforming a hand design. Every one of these worlds was static.
+
+### 3.2 Batch 30: the shuffle control showed harm from foreign bits, not information in the bits
+
+`prereg/b30_shuffled_code.md` (30 fresh seeds; PIT). Each child decoded a random adult's bits.
+
+| ID | Prediction | Result [95% CI], seeds > 0 | Verdict |
+|---|---|---|---|
+| **P-1** | R(e8) − R(e8s) > 0 | +0.402 [+0.362, +0.439], 30/30 [S.contrasts.P-1] | HIT |
+| **P-2** | R(e4) − R(e4s) > 0 | +0.393 [+0.355, +0.431], 30/30 [S.contrasts.P-2] | HIT |
+| P-3 | TR(e8) − TR(e8s) > 0 | +0.246 [+0.215, +0.276], 30/30 [S.contrasts.P-3] | HIT |
+| P-4 | TR(e4) − TR(e4s) > 0 | +0.223 [+0.194, +0.252], 30/30 [S.contrasts.P-4] | HIT |
+
+- Draft 1 read this as "the gain needs lineage-matched information".
+- Batch 37's constant key (§3.3) shows a different reading. The shuffle replaced the lineage's bits, which do no
+  harm, with foreign bits, which do great harm. The shuffle gap measures that harm, not information carried by the
+  lineage's bits.
+
+### 3.3 Batch 37: the constant key does as well as the bits, and a changing world reverses the advantage
+
+`prereg/b37_code_controls.md` (30 fresh seeds; msi; written in response to red-team review 1).
+
+| ID | Prediction | Result [95% CI], seeds > 0 | Prior | Verdict |
+|---|---|---|---|---|
+| **P-1 (primary)** | R(e8R) − R(k8R) > 0 (the advantage survives a changing world) | −0.248 [−0.258, −0.238], 0/30 [V.contrasts.P-1] | 0.40 | miss (reversed) |
+| **P-2 (primary)** | R(e4R) − R(k4R) > 0 | −0.154 [−0.163, −0.145], 0/30 [V.contrasts.P-2] | 0.45 | miss (reversed) |
+| P-3 | TR(e8R) − TR(k8R) > 0 | −0.156 [−0.170, −0.142], 0/30 [V.contrasts.P-3] | 0.35 | miss (reversed) |
+| P-4 | R(e8) − R(e8c) > 0 (the bits carry more than the genetic prior) | −0.040 [−0.053, −0.029], 4/30 [V.contrasts.P-4] | 0.60 | miss (reversed) |
+| P-5 | R(e8) − R(e8w) > 0 (the gain needs the lineage match) | +0.387 [+0.349, +0.424], 30/30 [V.contrasts.P-5] | 0.70 | HIT |
+| P-6 | R(e8R) − R(k0R) > 0 (an evolved code helps at all in a changing world) | −0.114 [−0.119, −0.108], 0/30 [V.contrasts.P-6] | 0.55 | miss (reversed) |
+
+Reported:
+- static e8 − k8 +0.241 (replicated) [V.contrasts.X-e8-k8];
+- constant key e8c − k0 +0.503 [V.contrasts.X-e8c-k0];
+- winner vs random shuffle e8w − e8s +0.035 [−0.000, +0.074] [V.contrasts.X-e8w-e8s];
+- static vs redrawn e8 − e8R +0.550 [V.contrasts.X-e8-e8R].
+
+**What batch 37 shows:**
+- **The genes are the code.**
+  - A constant all-(+1) key, fed through the inherited decoder, does as well as the real bits, and slightly
+    better (P-4).
+  - The decoded rule signs are as accurate with the constant key as with the bits: 0.77 vs 0.76 correct
+    [Y.so_late.b37_e8c, Y.so_late.b37_e8].
+  - So the decoder stores the world.
+- **The decoder is tuned to its own lineage's bits, but the bits carry nothing the genes lack.**
+  - A population evolving with the bits does slightly worse than one evolving with a constant key (P-4; the two are
+    separately evolved populations).
+  - The e8 decoders do respond to their bits: foreign bits do great harm (P-5), and sender quality adds little.
+- **A changing world reverses the result.**
+  - Redrawing the world every 10 generations reverses the evolved code's advantage. It falls below the fixed code
+    and below no culture (P-1, P-2, P-6).
+
+## 4. The general half: rate of change, and a code that cannot use genetic memory
+
+### 4.1 Batch 38: the rate of world change
+
+`prereg/b38_rate_sweep.md` (batch 37's 30 tags; msi).
+- **Design:** the world is redrawn every G generations, G ∈ {2, 5, 10, 25, 50, 100, 200}. At each G four arms run:
+  - e8R: the evolved code;
+  - e8Rc: the same decoder with a constant key (the genes alone);
+  - k8R: the fixed code;
+  - k0R: no culture.
+- **Theory:** classic models (Rogers 1988; Boyd & Richerson 1985; Feldman, Aoki & Kumm 1996) predict that genes win
+  under slow change, individual learning wins under fast change, and social learning may win in between.
+- **Reuse:** the G 10 cells reuse batch 37's runs after a registered byte-identical re-run.
+- **Contrasts per seed:**
+  - A_gene = R(e8Rc) − R(k0R);
+  - A_cult = R(k8R) − R(k0R);
+  - A_bits = R(e8R) − R(e8Rc);
+  - A_code = R(e8R) − R(k8R).
+
+| ID | Prediction | Result | Prior | Verdict |
+|---|---|---|---|---|
+| **P-1 (primary)** | slope of A_gene on log2 G > 0 | +0.044 [+0.041, +0.047] [W.slopes.gene.*] | 0.85 | HIT |
+| **P-2 (primary)** | A_code(G 2) < 0 and A_code(G 200) > 0 | G 2 −0.149 [−0.153, −0.144] [W.per_G.code.2]; G 200 +0.012 [−0.027, +0.051] [W.per_G.code.200] | 0.40 | miss |
+| P-3 | A_bits > 0 at any G (Holm over 7) | none; the best is G 50, +0.033 [−0.003, +0.069] [W.per_G.bits.50, W.holm_bits_G] | 0.20 | miss |
+| P-4 | slope of A_cult on log2 G > 0 | +0.026 [+0.023, +0.029] [W.slopes.cult.*] | 0.60 | HIT |
+| P-5 | A_gene(G 2) < 0 | −0.115 [−0.121, −0.108] [W.per_G.gene.2] | 0.60 | HIT |
+
+| G | genes alone vs none (A_gene) | fixed culture vs none (A_cult) | bits beyond genes (A_bits) | evolved vs fixed code (A_code) |
+|---|---|---|---|---|
+| 2 | −0.115 | +0.018 | −0.016 | −0.149 |
+| 5 | −0.106 | +0.098 | −0.015 | −0.218 |
+| 10 | −0.100 | +0.134 | −0.014 | −0.248 |
+| 25 | −0.076 | +0.176 | −0.017 | −0.269 |
+| 50 | −0.068 | +0.179 | +0.033 | −0.214 |
+| 100 | +0.043 | +0.184 | −0.004 | −0.145 |
+| 200 | +0.244 | +0.214 | −0.018 | +0.012 |
+
+Values and CIs: [W.per_G.*]. Cells: [W.cells.*].
+
+- **The classic pattern appears, with the evolved code on the genes side.**
+  - The genetic prior is harmful when the world changes every 50 generations or faster, helpful at 100 or slower,
+    and the best arm in a static world.
+- **Fixed-code culture helps at every rate.**
+  - It helps even at G 2 (+0.018, 30/30 seeds [W.per_G.cult.2]), and more as change slows.
+  - It beats the genetic prior up to G 100 (e8Rc − k8R at G 100: −0.141 [−0.179, −0.099], post hoc
+    [T.gene_vs_cult.100]), and is level with it at G 200 (+0.030 [−0.006, +0.066] [T.gene_vs_cult.200]).
+- **The evolved code shows no detectable advantage.**
+  - Its bits did not detectably beat the constant key at any G: the A_bits slope is about 0 [W.slopes.bits.*]. At
+    G ≥ 50 the CIs are about ±0.04, so an effect of that size cannot be excluded (G 50: +0.033 [−0.003, +0.069]).
+  - It never beats the fixed code: it is negative at G 2–100 and level at G 200.
+- **This is the cleanest evidence against "the frame made coding harder"** (§4.2): without the frame, under
+  redraw, world-general codes are allowed, and still no bits-beyond-genes advantage appears.
+- **Readout windows.** With 400 generations, G 200 has two epochs and the readout window (generations 266–399)
+  lies 66–199 generations into the second; G 100's window contains a redraw. The A_gene curve is step-like (about
+  −0.1 up to G 50, then +0.04 and +0.24), so the P-1 slope is driven by G 100 and 200.
+
+### 4.2 Batch 39: genetic memory blocked by design
+
+`prereg/b39_frame_block.md` (batch 37's tags; msi).
+- **Design:** the shared random frame (F, §2) at k 8 and k 16, in a static world and with the world redrawn every
+  10 and every 50 generations.
+- **Comparators:** batches 37 and 38.
+
+| ID | Prediction | Result | Prior | Verdict |
+|---|---|---|---|---|
+| **P-1 (primary)** | R(e8F) − R(e8Fc) > 0, static | −0.016 [−0.026, −0.007], 5/30 [Z.contrasts.P-1 e8F-e8Fc] | 0.35 | miss (reversed) |
+| **P-2 (primary)** | R(e8RF) − R(e8RFc) > 0 at G 10 or 50 (Holm) | G 10 −0.004 [−0.008, +0.000]; G 50 −0.005 [−0.010, +0.000] [Z.contrasts.P-2 e8RF-e8RFc G10, Z.contrasts.P-2 e8RF-e8RFc G50] | 0.25 | miss |
+| P-3 (validity) | e8Fc − k0: upper CI < 0.25 (the frame removes the genetic prior) | −0.073 [−0.086, −0.061] [Z.contrasts.P-3 e8Fc-k0] | 0.90 | HIT |
+| P-4 | R(e16F) − R(e16Fc) > 0, static | −0.051 [−0.062, −0.040], 3/30 [Z.contrasts.P-4 e16F-e16Fc] | 0.40 | miss (reversed) |
+| P-5 | R(e8F) − R(k8) > 0, static | −0.311 [−0.329, −0.294] [Z.contrasts.P-5 e8F-k8] | 0.10 | miss |
+
+- **The control works (P-3).** Under the frame, the constant-key arm falls from +0.50 above no culture (batch 37)
+  [V.contrasts.X-e8c-k0] to −0.07 below it [Z.contrasts.P-3 e8Fc-k0].
+- **No code evolves.**
+  - The real bits do slightly worse than the constant key, at k 8 and k 16, in static and changing worlds.
+  - The decoded rule signs are right 52% of the time with the bits, against 50% with the constant key and 80% with
+    the fixed code [Y.so_late.*].
+  - These accuracies are not like-for-like. For evolved codes, sign accuracy is over all 16 features (for frame
+    arms, read on what the children receive); for the fixed code, only over the features it transmits. A perfect
+    8-sign evolved code would score about 0.75 on all 16 features, so the CODE threshold of 0.60 (§4.3) is
+    reachable at k 8.
+- **Every evolved arm under the frame is below no culture:** e8F − k0 −0.090 [Z.contrasts.X e8F-k0].
+
+### 4.3 Batch 41: per-feature precision and a trust floor
+
+`prereg/b41_precision.md` (batch 39's arms, 30 tags and frame; msi; `repro/e1g_ratchet.py`).
+- **Design:** two changes to the decoder, each with its own constant-key twin:
+  - **P:** per-feature precision genes q (one per decoded input). The rule prior on feature f has precision
+    exp(lt + q_f); founders q = 0, mutation SD 0.05.
+  - **L:** a floor of 0 on the trust gene, so the decoded prior is never weaker than the no-culture default.
+- **CODE(x, y)** requires BOTH R(x) − R(y) with CI lower > 0 AND decoded sign accuracy SO(x) ≥ 0.60 with CI lower
+  > 0.55.
+- **The outcome rule and the §4 reading for each outcome were fixed in the prereg** ("code appears", "no code",
+  "indeterminate").
+
+| ID | Prediction | R contrast | SO(x) | Prior | Verdict |
+|---|---|---|---|---|---|
+| **P-1 (primary)** | CODE(e8FP, e8FPc), static | −0.035 [−0.044, −0.026], 2/30 [U.tests.P-1.R] | 0.514 [0.511, 0.518] [U.tests.P-1.SO] | 0.25 | miss |
+| **P-2 (primary)** | CODE(e8FL, e8FLc), static | −0.027 [−0.045, −0.009], 10/30 [U.tests.P-2.R] | 0.518 [0.516, 0.521] [U.tests.P-2.SO] | 0.15 | miss |
+| P-3 | CODE(e8RFP, e8RFPc), G 10 or G 50 (Holm) | G 10 −0.008 [−0.013, −0.003]; G 50 −0.017 [−0.026, −0.010] [U.tests.P-3.G10.R, U.tests.P-3.G50.R] | 0.509, 0.509 [U.tests.P-3.G10.SO, U.tests.P-3.G50.SO] | 0.15 | miss |
+| P-4 | CODE(e16FP, e16FPc), static | −0.067 [−0.076, −0.059], 0/30 [U.tests.P-4.R] | 0.511 [0.509, 0.514] [U.tests.P-4.SO] | 0.25 | miss |
+| P-5 (validity) | spread of q across features (Q) in e8FP, CI lower ≥ 0.25 | 0.921 [0.877, 0.965] [U.tests.P-5.Q] | – | 0.95 | HIT |
+| P-6 | R(e8FLc) − R(e8Fc) > 0, static | −0.043 [−0.059, −0.028], 5/30 [U.tests.P-6.R] | – | 0.70 | miss (reversed) |
+
+**Pre-registered OUTCOME: "no code"** [U.OUTCOME]. Every CODE test fails clearly: every SO CI upper bound is below
+0.55, and every R contrast is negative (every CI upper bound is below −0.002). The manipulation check passed with no byte-identical pair
+[U.mancheck].
+
+- **The validity check passed only in the weak sense the prereg disclosed.** Mutational drift alone spreads q
+  across features. The bits and the constant key spread it equally (static Q difference +0.006 [−0.054, +0.072]
+  [U.reported.S Q e8FP-e8FPc]), so there is no sign that selection used per-feature trust to read a code.
+- **Per-feature precision helps a little, but not through the bits** (reported, no verdict):
+  - static e8FP − e8F (batch 39's single precision) +0.026 [+0.017, +0.035] [U.reported.S e8FP-e8F];
+  - but the constant-key twin gains more, 0.708 vs 0.664 (post hoc) [U.cells.S_e8FPc.R, U.cells.S_e8Fc.R]. This
+    fits a per-feature genetic prior leaking past the frame (precisions and memo weights are heritable, §2), and
+    per-item memo weights that can turn down the constant-weight item channel, rather than a code;
+  - under change it costs: G 10 −0.021 [U.reported.10 e8FP-e8F];
+  - it stays below no culture: e8FP − k0 −0.064, 0/30 [U.reported.S e8FP-k0].
+- **The trust floor hurts every arm:** e8FL − e8F −0.054 static [U.reported.S e8FL-e8F], −0.071 at G 10
+  [U.reported.10 e8FL-e8F].
+
+### 4.4 Conclusion of the general half
+
+- **When the world changes, fixed-code culture is the only channel that pays at every rate** (batch 38). The
+  evolved code's advantage is a genetic prior, which follows the classic genes-side pattern: harmful under fast
+  change, best in a static world.
+- **When genetic memory is blocked, no code evolves** (batch 39), and neither per-feature trust nor a trust floor
+  changes that (batch 41). Under the prereg's reading, the negative holds for this encoder/decoder family (a linear
+  sign code, k ≤ 16, 400 generations) and is not explained by the decoder's single shared precision.
+- **No positive control was run.** No arm seeded a working sign-equivariant code (bit j = the sign of feature j,
+  with the matching decoder) under the frame. So the negative cannot separate "evolution did not find a code" from
+  "no code in this family pays enough to be selected", and the architectural asymmetries of §2 push toward the
+  second.
+- **What this does not show:** that no code can evolve in any architecture. A decoder that can stay silent on a
+  feature, a nonlinear decoder, a longer run, a learned rather than inherited decoder, or a world in which a partial
+  code pays at once could all differ (§7).
+
+## 5. The trust gene collapses: a response to a near-noise message, not a cause
+
+- **Where it happens:** in every evolved arm that cannot use a genetic prior, the trust gene lt falls far below
+  its founder value (ln 10 ≈ 2.3):
+  - under fast world change, e8R in batch 37: −1.63 [Y.lt_late.b37_e8R];
+  - under the frame: −1.58 (e8F) and −2.15 (e16F) [Y.lt_late.*];
+  - compare e8 in a static world: +2.79 [Y.lt_late.b37_e8].
+- **The hypothesis we had after batch 39 (post hoc):**
+  - The e1c decoder applies one precision, exp(lt), to every decoded feature.
+  - A decoder whose output is noise is discounted by lowering lt. That leaves a rule prior weaker than the
+    no-culture default (precision 1), and we suggested this might be why these arms fall below no culture.
+- **Batch 41 tested part of this, and the cost story does not hold** (its P-6, reported here whatever the outcome).
+  - A floor of 0 on the trust gene, which keeps the decoded prior at least as strong as the no-culture default,
+    makes every arm worse, with bits or a constant key, static or changing (§4.3).
+  - Under the floor the expressed trust is max(lt, 0), so the gene is neutral below 0 and drifts there (lt −1.2
+    in e8FL [U.cells.S_e8FL.lt]). This is a consequence of the design, not evidence.
+- **Conclusion:** the trust collapse is the correct response to a decoded message that is close to noise, given a
+  decoder that cannot silence its output; it is not a cause of the losses. Raising trust makes things worse.
+  - With a noisy decoded mean, the best rule-prior precision is below 1, so lowering lt is the Bayes response, and
+    a floor at precision 1 must do worse than no culture when the decoded mean is uninformative (SO ≈ 0.5). P-6's reversal was therefore close to guaranteed once
+    sign accuracy stayed near 0.5; it confirms the reading rather than adding much to it.
+  - The noise has two sources: the 16 decoded rule means, which lt can discount, and the 64 decoded item priors at
+    the constant weight C_MSG, which it cannot (§2). The arms plausibly fall below no culture because of both: no
+    arm separates the two, but batch 41's P arms, which can down-weight items, recover part of the gap.
+  - A receiver that suited a near-noise message would set its decoder output to zero; decoder mutation load
+    plausibly prevents that here (|D| was not logged).
+  - This reading is post hoc, and it replaces the batch 39 hypothesis above.
+
+## 6. Methods lesson: a constant-key control, and an audit of our other cultural claims
+
+**The lesson.**
+- When the receiver's decoder is heritable and has enough dimensions to hold the world, an evolved "code" can be
+  genetic memory.
+- Two controls expose this:
+  - a **constant key** through the same decoder (the genes alone);
+  - a **changing world** (genes can then no longer store it).
+- A sender swap does not. In our case it measured the harm of foreign bits, and looked like evidence for
+  lineage-specific information.
+- The constant key is a message ablation in the sense of Lowe et al. (2019), who recommend ablation and
+  intervention controls. What is specific to a heritable decoder is that the ablated receiver must be allowed to
+  evolve under the ablation, and that the ablation then tests genetic memory, not only listening.
+
+**An audit of the other papers in this series** (code read, not run):
+- **Paper 6** (the fixed-code ratchet): the genes are two scalars, p (the rule/memo split of the bits) and lt
+  (trust). Neither has any dimension per feature or per item. Uncovered features use a fixed, unevolved prior of
+  mean 0. No heritable channel can store the rule or the item values.
+- **Paper 10** (teaching and the ratchet): the only gene is a scalar teaching propensity t. Newborns start with no
+  recipe knowledge, and steps arrive only by teaching, imitation or trial.
+- **Conclusion:** neither result can be genetic memory of the world.
+
+## 7. Limitations
+
+- **One encoder/decoder family:** a linear sign code with an inherited decoder (batch 41 adds per-feature trust
+  and a trust floor), k ≤ 16, and 400 generations. A nonlinear or learned decoder is untested.
+- **One learner and two world families,** both paper 6's design (F 16 and F 32).
+- **The fixed code is one particular hand design.**
+- **The redraw is a full redraw** of the rule and maps. Partial or correlated change is not tested.
+- **The frame (F) makes coding harder:** the code must be sign-equivariant. A code that could evolve without the
+  frame but not with it would not be detected. The frame blocks sign memory only; magnitudes, precisions and memo
+  weights stay heritable (§2).
+- **Architectural handicaps of the evolved code** (§2): full coverage of every feature and item, a constant memo
+  weight, and decoder mutation load. No positive control (a seeded working code under the frame) was run (§4.4).
+- **Host class.** Batches ran on two numerical classes. Every contrast is within one class.
+
+## 8. Related work
+
+- **Paper 6 of this series:** a fixed-code, bandwidth-limited cultural ratchet.
+- **Iterated learning and transmitted structure:**
+  - Kirby, Cornish & Smith (2008);
+  - Griffiths & Kalish (2007): chains converge to the learners' priors;
+  - Beppu & Griffiths (2009): what is passed in a cultural ratchet.
+- **Emergent communication and its controls:**
+  - Lowe et al. (2019): reward gains need message-ablation controls;
+  - Resnick et al. (2020);
+  - Chaabouni et al. (2020);
+  - Kharitonov & Baroni (2020);
+  - Ren et al. (2020);
+  - Dagan, Hupkes & Bruni (2020).
+- **Evolution of signalling with heritable senders and receivers:**
+  - Hurford (1989); Oliphant & Batali (1997); Nowak & Krakauer (1999); Cangelosi & Parisi (1998);
+  - Floreano et al. (2007): evolved communication in robot colonies;
+  - Skyrms (2009, 2010).
+- **Genes against a moving target, and genetic assimilation:**
+  - Chater, Reali & Christiansen (2009): genes cannot track fast-changing conventions;
+  - Kirby, Dowman & Griffiths (2007): innateness and culture;
+  - Hinton & Nowlan (1987): the Baldwin effect. Our "genetic memory posing as a code" is a form of assimilation of
+    what culture would carry.
+- **Learning against fixed behaviour under change:** Stephens (1991); Dunlap & Stephens (2009); Wakano, Aoki &
+  Feldman (2004); Enquist, Eriksson & Ghirlanda (2007).
+- **Genes vs social learning under environmental change:**
+  - Rogers (1988);
+  - Boyd & Richerson (1985);
+  - Feldman, Aoki & Kumm (1996).
+- **Related-work checks** (`prereg/G25_paper13.md`, and the G25 sections of batches 38, 39 and 41):
+  - We found no prior constant-key control for genetic memory in an evolved code.
+  - We found no rate-of-change sweep for an evolved signalling code. Batch 38's A_gene and A_cult replicate the
+    known moving-target pattern; the new element is the bits-beyond-genes contrast A_bits.
+  - Both statements are within our reading, not established.
+
+## 9. Data and code
+
+- **`repro/`:**
+  - the world: `e1b_ratchet.py` (paper 6, unchanged);
+  - the simulators:
+    - `e1c_ratchet_b25.py` (batches 25 and 29);
+    - `e1c_ratchet_b30.py` (batch 30);
+    - `e1c_ratchet.py` (batch 36, adds `--world`);
+    - `e1d_ratchet.py` (batch 37);
+    - `e1e_ratchet.py` (batch 38);
+    - `e1f_ratchet.py` (batch 39);
+    - `e1g_ratchet.py` (batch 41, adds P and L; writes `qlog.csv`);
+  - the frozen scorers, including `b37_score_d1.py` (deviation D1);
+  - `mancheck.py`;
+  - `analysis/p13_extra.py`, `analysis/p13_v2.py` and `analysis/p13_v3.py` (post hoc);
+  - `reproduce_numbers.py` (numpy only) and its output `numbers.txt`.
+- **`repro/runs/j2live/`:** every scored run's `log.csv`, `transfer.csv` and `config.json` (and `qlog.csv` for
+  batch 41's P arms).
+- **`prereg/`:** pre-registrations, hash files, specs, results notes, deviations and runner logs.
+
+## References
+
+- Beppu, A. & Griffiths, T. L. (2009). Iterated learning and the cultural ratchet. *Proceedings of the 31st Annual
+  Conference of the Cognitive Science Society*, 2089–2094.
+- Boyd, R. & Richerson, P. J. (1985). *Culture and the Evolutionary Process*. University of Chicago Press.
+- Cangelosi, A. & Parisi, D. (1998). The emergence of a 'language' in an evolving population of neural networks.
+  *Connection Science* 10(2), 83–97.
+- Chaabouni, R., Kharitonov, E., Bouchacourt, D., Dupoux, E. & Baroni, M. (2020). Compositionality and
+  generalization in emergent languages. *Proceedings of ACL 2020*.
+- Chater, N., Reali, F. & Christiansen, M. H. (2009). Restrictions on biological adaptation in language evolution.
+  *PNAS* 106(4), 1015–1020.
+- Dagan, G., Hupkes, D. & Bruni, E. (2020). Co-evolution of language and agents in referential games. arXiv:2001.03361.
+- Dunlap, A. S. & Stephens, D. W. (2009). Components of change in the evolution of learning and unlearned
+  preference. *Proceedings of the Royal Society B* 276, 3201–3208.
+- Enquist, M., Eriksson, K. & Ghirlanda, S. (2007). Critical social learning: a solution to Rogers's paradox of
+  nonadaptive culture. *American Anthropologist* 109(4), 727–734.
+- Feldman, M. W., Aoki, K. & Kumm, J. (1996). Individual versus social learning: evolutionary analysis in a
+  fluctuating environment. *Anthropological Science* 104(3), 209–231.
+- Floreano, D., Mitri, S., Magnenat, S. & Keller, L. (2007). Evolutionary conditions for the emergence of
+  communication in robots. *Current Biology* 17, 514–519.
+- Griffiths, T. L. & Kalish, M. L. (2007). Language evolution by iterated learning with Bayesian agents. *Cognitive
+  Science* 31, 441–480.
+- Hinton, G. E. & Nowlan, S. J. (1987). How learning can guide evolution. *Complex Systems* 1, 495–502.
+- Hurford, J. R. (1989). Biological evolution of the Saussurean sign as a component of the language acquisition
+  device. *Lingua* 77, 187–222.
+- Kharitonov, E. & Baroni, M. (2020). Emergent language generalization and acquisition speed are not tied to
+  compositionality. *Proceedings of the BlackboxNLP Workshop 2020*.
+- Kirby, S., Cornish, H. & Smith, K. (2008). Cumulative cultural evolution in the laboratory: An experimental
+  approach to the origins of structure in human language. *PNAS* 105, 10681–10686.
+- Kirby, S., Dowman, M. & Griffiths, T. L. (2007). Innateness and culture in the evolution of language. *PNAS*
+  104(12), 5241–5245.
+- Lowe, R., Foerster, J., Boureau, Y.-L., Pineau, J. & Dauphin, Y. (2019). On the pitfalls of measuring emergent
+  communication. *Proceedings of AAMAS 2019*, 693–701.
+- Nowak, M. A. & Krakauer, D. C. (1999). The evolution of language. *PNAS* 96, 8028–8033.
+- Oliphant, M. & Batali, J. (1997). Learning and the emergence of coordinated communication. *Center for Research
+  in Language Newsletter* 11(1).
+- Ren, Y., Guo, S., Labeau, M., Cohen, S. B. & Kirby, S. (2020). Compositional languages emerge in a neural iterated
+  learning model. *ICLR 2020*.
+- Resnick, C., Gupta, A., Foerster, J., Dai, A. M. & Cho, K. (2020). Capacity, bandwidth, and compositionality in
+  emergent language learning. *Proceedings of AAMAS 2020*.
+- Rogers, A. R. (1988). Does biology constrain culture? *American Anthropologist* 90(4), 819–831.
+- Skyrms, B. (2009). Evolution of signalling systems with multiple senders and receivers. *Philosophical Transactions of
+  the Royal Society B* 364, 771–779.
+- Skyrms, B. (2010). *Signals: Evolution, Learning, and Information*. Oxford University Press.
+- Stephens, D. W. (1991). Change, regularity, and value in the evolution of animal learning. *Behavioral Ecology*
+  2(1), 77–89.
+- Wakano, J. Y., Aoki, K. & Feldman, M. W. (2004). Evolution of social learning: a mathematical analysis.
+  *Theoretical Population Biology* 66, 249–258.

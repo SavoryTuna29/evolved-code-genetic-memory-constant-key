@@ -1,0 +1,7 @@
+07:51:22 remote pool start: 2 jobs 
+07:51:23 start e1c_e16_b25p_0 cpu on msi (free 11.2 GB) commit 9d809760  threads=1
+07:52:34 done e1c_e16_b25p_0 on msi 1.2 min
+07:52:56 checkout sync msi 1f4c4757 want 1f4c4757 OK
+07:52:56 start e1c_k0_b25p_0 cpu on msi (free 11.2 GB) commit 1f4c4757  threads=1
+07:53:48 done e1c_k0_b25p_0 on msi 0.9 min
+07:53:58 ACCOUNT submitted 2 | completed 2 {'msi': 2} | failed 0 | missing 0

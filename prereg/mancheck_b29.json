@@ -1,0 +1,109 @@
+{
+ "runs": {
+  "e4": [
+   "e1c_e4_b29_?"
+  ],
+  "k4": [
+   "e1c_k4_b29_?"
+  ],
+  "e8": [
+   "e1c_e8_b29_?"
+  ],
+  "k8": [
+   "e1c_k8_b29_?"
+  ],
+  "k0": [
+   "e1c_k0_b29_?"
+  ]
+ },
+ "fields": [
+  {
+   "arms": [
+    "e4"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e4"
+   ],
+   "key": "K",
+   "value": 4
+  },
+  {
+   "arms": [
+    "k4"
+   ],
+   "key": "EVOLVED",
+   "value": 0
+  },
+  {
+   "arms": [
+    "k4"
+   ],
+   "key": "K",
+   "value": 4
+  },
+  {
+   "arms": [
+    "e8"
+   ],
+   "key": "EVOLVED",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e8"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "k8"
+   ],
+   "key": "EVOLVED",
+   "value": 0
+  },
+  {
+   "arms": [
+    "k8"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "k0"
+   ],
+   "key": "EVOLVED",
+   "value": 0
+  },
+  {
+   "arms": [
+    "k0"
+   ],
+   "key": "K",
+   "value": 0
+  }
+ ],
+ "differ": [
+  [
+   "e4",
+   "k4"
+  ],
+  [
+   "e8",
+   "k8"
+  ],
+  [
+   "e4",
+   "e8"
+  ],
+  [
+   "k4",
+   "k0"
+  ]
+ ]
+}

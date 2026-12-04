@@ -1,0 +1,35 @@
+10:31:02 remote pool start: 15 jobs 
+10:31:05 checkout sync msi f11eff94 want f11eff94 OK
+10:31:05 start e1c_e4_b36_0 cpu on msi (free 11.1 GB) commit f11eff94  threads=1
+10:32:35 start e1c_e4_b36_1 cpu on msi (free 11.1 GB) commit f11eff94  threads=1
+10:34:06 start e1c_e4_b36_2 cpu on msi (free 11.0 GB) commit f11eff94  threads=1
+10:36:48 done e1c_e4_b36_0 on msi 5.7 min
+10:36:48 start e1c_k4_b36_0 cpu on msi (free 11.0 GB) commit f11eff94  threads=1
+10:38:40 done e1c_e4_b36_1 on msi 6.1 min
+10:38:40 start e1c_k4_b36_1 cpu on msi (free 11.0 GB) commit f11eff94  threads=1
+10:40:22 done e1c_e4_b36_2 on msi 6.3 min
+10:40:23 start e1c_k4_b36_2 cpu on msi (free 11.0 GB) commit f11eff94  threads=1
+10:43:03 done e1c_k4_b36_0 on msi 6.2 min
+10:43:06 checkout sync msi 08e426e9 want 08e426e9 OK
+10:43:06 start e1c_e8_b36_0 cpu on msi (free 11.0 GB) commit 08e426e9  threads=1
+10:44:47 done e1c_k4_b36_1 on msi 6.1 min
+10:44:48 start e1c_e8_b36_1 cpu on msi (free 11.0 GB) commit 08e426e9  threads=1
+10:46:29 done e1c_k4_b36_2 on msi 6.1 min
+10:46:30 start e1c_e8_b36_2 cpu on msi (free 11.0 GB) commit 08e426e9  threads=1
+10:49:32 done e1c_e8_b36_0 on msi 6.4 min
+10:49:34 checkout sync msi 5879dda0 want 5879dda0 OK
+10:49:34 start e1c_k8_b36_0 cpu on msi (free 11.0 GB) commit 5879dda0  threads=1
+10:51:16 done e1c_e8_b36_1 on msi 6.5 min
+10:51:17 start e1c_k8_b36_1 cpu on msi (free 11.0 GB) commit 5879dda0  threads=1
+10:52:48 done e1c_e8_b36_2 on msi 6.3 min
+10:52:49 start e1c_k8_b36_2 cpu on msi (free 11.0 GB) commit 5879dda0  threads=1
+10:55:40 done e1c_k8_b36_0 on msi 6.1 min
+10:55:41 start e1c_k0_b36_0 cpu on msi (free 11.0 GB) commit 5879dda0  threads=1
+10:57:33 done e1c_k8_b36_1 on msi 6.3 min
+10:57:33 start e1c_k0_b36_1 cpu on msi (free 11.0 GB) commit 5879dda0  threads=1
+10:59:05 done e1c_k8_b36_2 on msi 6.3 min
+10:59:06 start e1c_k0_b36_2 cpu on msi (free 11.0 GB) commit 5879dda0  threads=1
+11:01:47 done e1c_k0_b36_0 on msi 6.1 min
+11:03:19 done e1c_k0_b36_1 on msi 5.8 min
+11:04:40 done e1c_k0_b36_2 on msi 5.6 min
+11:04:50 ACCOUNT submitted 15 | completed 15 {'msi': 15} | failed 0 | missing 0

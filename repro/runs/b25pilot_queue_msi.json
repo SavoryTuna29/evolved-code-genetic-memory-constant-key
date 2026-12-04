@@ -1,0 +1,36 @@
+[
+{
+"out": "e1c_e16_b25p_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e16",
+"--tags",
+"_bp0,_bp1,_bp2,_bp3,_bp4,_bp5",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k0_b25p_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k0",
+"--tags",
+"_bp0,_bp1,_bp2,_bp3,_bp4,_bp5",
+"--gens",
+"400"
+]
+}
+]

@@ -1,0 +1,461 @@
+[
+{
+"out": "e1c_e4_b25_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e4",
+"--tags",
+"_b25s00,_b25s01,_b25s02,_b25s03,_b25s04,_b25s05,_b25s06,_b25s07,_b25s08,_b25s09",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e4_b25_1",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e4",
+"--tags",
+"_b25s10,_b25s11,_b25s12,_b25s13,_b25s14,_b25s15,_b25s16,_b25s17,_b25s18,_b25s19",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e4_b25_2",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e4",
+"--tags",
+"_b25s20,_b25s21,_b25s22,_b25s23,_b25s24,_b25s25,_b25s26,_b25s27,_b25s28,_b25s29",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e8_b25_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e8",
+"--tags",
+"_b25s00,_b25s01,_b25s02,_b25s03,_b25s04,_b25s05,_b25s06,_b25s07,_b25s08,_b25s09",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e8_b25_1",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e8",
+"--tags",
+"_b25s10,_b25s11,_b25s12,_b25s13,_b25s14,_b25s15,_b25s16,_b25s17,_b25s18,_b25s19",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e8_b25_2",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e8",
+"--tags",
+"_b25s20,_b25s21,_b25s22,_b25s23,_b25s24,_b25s25,_b25s26,_b25s27,_b25s28,_b25s29",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e16_b25_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e16",
+"--tags",
+"_b25s00,_b25s01,_b25s02,_b25s03,_b25s04,_b25s05,_b25s06,_b25s07,_b25s08,_b25s09",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e16_b25_1",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e16",
+"--tags",
+"_b25s10,_b25s11,_b25s12,_b25s13,_b25s14,_b25s15,_b25s16,_b25s17,_b25s18,_b25s19",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e16_b25_2",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e16",
+"--tags",
+"_b25s20,_b25s21,_b25s22,_b25s23,_b25s24,_b25s25,_b25s26,_b25s27,_b25s28,_b25s29",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e64_b25_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e64",
+"--tags",
+"_b25s00,_b25s01,_b25s02,_b25s03,_b25s04,_b25s05,_b25s06,_b25s07,_b25s08,_b25s09",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e64_b25_1",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e64",
+"--tags",
+"_b25s10,_b25s11,_b25s12,_b25s13,_b25s14,_b25s15,_b25s16,_b25s17,_b25s18,_b25s19",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_e64_b25_2",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"e64",
+"--tags",
+"_b25s20,_b25s21,_b25s22,_b25s23,_b25s24,_b25s25,_b25s26,_b25s27,_b25s28,_b25s29",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k4_b25_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k4",
+"--tags",
+"_b25s00,_b25s01,_b25s02,_b25s03,_b25s04,_b25s05,_b25s06,_b25s07,_b25s08,_b25s09",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k4_b25_1",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k4",
+"--tags",
+"_b25s10,_b25s11,_b25s12,_b25s13,_b25s14,_b25s15,_b25s16,_b25s17,_b25s18,_b25s19",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k4_b25_2",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k4",
+"--tags",
+"_b25s20,_b25s21,_b25s22,_b25s23,_b25s24,_b25s25,_b25s26,_b25s27,_b25s28,_b25s29",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k8_b25_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k8",
+"--tags",
+"_b25s00,_b25s01,_b25s02,_b25s03,_b25s04,_b25s05,_b25s06,_b25s07,_b25s08,_b25s09",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k8_b25_1",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k8",
+"--tags",
+"_b25s10,_b25s11,_b25s12,_b25s13,_b25s14,_b25s15,_b25s16,_b25s17,_b25s18,_b25s19",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k8_b25_2",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k8",
+"--tags",
+"_b25s20,_b25s21,_b25s22,_b25s23,_b25s24,_b25s25,_b25s26,_b25s27,_b25s28,_b25s29",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k16_b25_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k16",
+"--tags",
+"_b25s00,_b25s01,_b25s02,_b25s03,_b25s04,_b25s05,_b25s06,_b25s07,_b25s08,_b25s09",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k16_b25_1",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k16",
+"--tags",
+"_b25s10,_b25s11,_b25s12,_b25s13,_b25s14,_b25s15,_b25s16,_b25s17,_b25s18,_b25s19",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k16_b25_2",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k16",
+"--tags",
+"_b25s20,_b25s21,_b25s22,_b25s23,_b25s24,_b25s25,_b25s26,_b25s27,_b25s28,_b25s29",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k64_b25_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k64",
+"--tags",
+"_b25s00,_b25s01,_b25s02,_b25s03,_b25s04,_b25s05,_b25s06,_b25s07,_b25s08,_b25s09",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k64_b25_1",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k64",
+"--tags",
+"_b25s10,_b25s11,_b25s12,_b25s13,_b25s14,_b25s15,_b25s16,_b25s17,_b25s18,_b25s19",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k64_b25_2",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k64",
+"--tags",
+"_b25s20,_b25s21,_b25s22,_b25s23,_b25s24,_b25s25,_b25s26,_b25s27,_b25s28,_b25s29",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k0_b25_0",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k0",
+"--tags",
+"_b25s00,_b25s01,_b25s02,_b25s03,_b25s04,_b25s05,_b25s06,_b25s07,_b25s08,_b25s09",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k0_b25_1",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k0",
+"--tags",
+"_b25s10,_b25s11,_b25s12,_b25s13,_b25s14,_b25s15,_b25s16,_b25s17,_b25s18,_b25s19",
+"--gens",
+"400"
+]
+},
+{
+"out": "e1c_k0_b25_2",
+"script": "e1c_ratchet.py",
+"kind": "cpu",
+"ram": 0.3,
+"hosts": [
+"msi"
+],
+"args": [
+"--arm",
+"k0",
+"--tags",
+"_b25s20,_b25s21,_b25s22,_b25s23,_b25s24,_b25s25,_b25s26,_b25s27,_b25s28,_b25s29",
+"--gens",
+"400"
+]
+}
+]
