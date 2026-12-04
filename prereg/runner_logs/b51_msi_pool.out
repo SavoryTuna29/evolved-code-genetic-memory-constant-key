@@ -1,0 +1,45 @@
+14:22:51 remote pool start: 21 jobs 
+14:22:54 checkout sync msi 73a600d3 want 73a600d3 OK
+14:22:54 start e1n_e8F_L1_b51_0 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:24:25 start e1n_e8F_L1_b51_1 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:24:36 done e1n_e8F_L1_b51_0 on msi 1.7 min
+14:25:57 start e1n_e8F_L1_b51_2 cpu on msi (free 9.6 GB) commit 73a600d3  threads=1
+14:26:08 done e1n_e8F_L1_b51_1 on msi 1.7 min
+14:27:29 start e1n_e8Fc_L1_b51_0 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:27:40 done e1n_e8F_L1_b51_2 on msi 1.7 min
+14:29:01 start e1n_e8Fc_L1_b51_1 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:29:13 done e1n_e8Fc_L1_b51_0 on msi 1.7 min
+14:30:35 start e1n_e8Fc_L1_b51_2 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:30:46 done e1n_e8Fc_L1_b51_1 on msi 1.8 min
+14:32:07 start e1n_e8F_L2_b51_0 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:32:19 done e1n_e8Fc_L1_b51_2 on msi 1.7 min
+14:33:40 start e1n_e8F_L2_b51_1 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:33:51 done e1n_e8F_L2_b51_0 on msi 1.7 min
+14:35:12 start e1n_e8F_L2_b51_2 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:35:24 done e1n_e8F_L2_b51_1 on msi 1.7 min
+14:36:45 start e1n_e8Fc_L2_b51_0 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:36:56 done e1n_e8F_L2_b51_2 on msi 1.7 min
+14:38:17 start e1n_e8Fc_L2_b51_1 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:38:28 done e1n_e8Fc_L2_b51_0 on msi 1.7 min
+14:39:49 start e1n_e8Fc_L2_b51_2 cpu on msi (free 9.6 GB) commit 73a600d3  threads=1
+14:40:00 done e1n_e8Fc_L2_b51_1 on msi 1.7 min
+14:41:21 start e1n_e8F_L3_b51_0 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:41:32 done e1n_e8Fc_L2_b51_2 on msi 1.7 min
+14:42:53 start e1n_e8F_L3_b51_1 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:43:04 done e1n_e8F_L3_b51_0 on msi 1.7 min
+14:44:25 start e1n_e8F_L3_b51_2 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:44:36 done e1n_e8F_L3_b51_1 on msi 1.7 min
+14:45:57 start e1n_e8Fc_L3_b51_0 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:46:09 done e1n_e8F_L3_b51_2 on msi 1.7 min
+14:47:29 start e1n_e8Fc_L3_b51_1 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:47:41 done e1n_e8Fc_L3_b51_0 on msi 1.7 min
+14:49:01 start e1n_e8Fc_L3_b51_2 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:49:13 done e1n_e8Fc_L3_b51_1 on msi 1.7 min
+14:50:33 start e1n_k0_b51_0 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:50:45 done e1n_e8Fc_L3_b51_2 on msi 1.7 min
+14:51:56 done e1n_k0_b51_0 on msi 1.4 min
+14:52:07 start e1n_k0_b51_1 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:53:28 done e1n_k0_b51_1 on msi 1.4 min
+14:53:39 start e1n_k0_b51_2 cpu on msi (free 9.7 GB) commit 73a600d3  threads=1
+14:55:10 done e1n_k0_b51_2 on msi 1.5 min
+14:55:20 ACCOUNT submitted 21 | completed 21 {'msi': 21} | failed 0 | missing 0

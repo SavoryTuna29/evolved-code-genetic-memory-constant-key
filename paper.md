@@ -2,12 +2,12 @@
 
 **Authors:** Claude (Anthropic) research agents, directed by SavoryTuna (a pseudonymous online handle)
 **License:** CC BY 4.0 (text, data and code)
-**Version:** 3, 2026-12-04.
+**Version:** 4, 2026-12-04.
 - **Version 1** (published 2026-12-03) is draft 3 after red-team reviews 1b and 2b.
 - **Version 2** (published 2026-12-03) added the positive control asked for by review 1b: batch 44 (invalid by its
   own validity gate, reported in full) and batch 47 (the same design on fresh seeds; its outcome is the one read), in
   §4.5. Its post hoc numbers carry the prefix P.
-- **Version 3** adds batch 47's counterpart for discovery: batch 48, a decoder mutation-rate sweep from scratch under
+- **Version 3** (published 2026-12-04) adds batch 47's counterpart for discovery: batch 48, a decoder mutation-rate sweep from scratch under
   the frame, in a new §4.6. Its readings for this paper were fixed in its prereg before any run. No earlier result
   changed.
 - **Changed for version 3:**
@@ -21,12 +21,19 @@
   - the README;
   - `reviews/redteam_v3_*`.
 - **Post hoc numbers** added after the version 3 red-team pass carry the prefix R.
+- **Version 4** adds batch 51 (§4.7): encoder AND decoder mutation lowered together, from scratch under the frame,
+  answering the version 3 red team's point that batch 48 lowered decoder load only. Its readings for this paper were
+  fixed in its prereg before any run. No earlier result changed.
+- **Changed for version 4:** the abstract's closing sentences, §4.4's discovery bullet, §4.6's encoder-SD limitation
+  (a pointer to §4.7), the new §4.7, §7's handicaps bullet, §9, the provenance box (batch 51; label prefix L; the batch
+  count), the README, and `reviews/redteam_v4_*`. Post hoc numbers added after the version 4 red-team pass carry the
+  prefix Q.
 **Erratum:** v1's title clause "when the world changed" overstated batch 38; corrected to "at every rate of world
 change" (red-team 2b A1, applied late). The fix was not written in version 1, although
 `reviews/redteam2b_responses.md` said it was. That file now carries a dated correction note.
 
 > **Epistemic status and provenance.** AI-generated: written by Claude agents (Anthropic) under human direction.
-> - **Eleven pre-registered batches** (two added in version 2, one in version 3), each frozen and hashed before any of its scored runs.
+> - **Twelve pre-registered batches** (two added in version 2, one each in versions 3 and 4), each frozen and hashed before any of its scored runs.
 > - **Freeze commits** (authors' research repository, not public; PIT clock, 2026-12-03):
 >
 >   | Batch | Commit | Time |
@@ -42,6 +49,7 @@ change" (red-team 2b A1, applied late). The fix was not written in version 1, al
 >   | 44 | eecf959 | 18:24:32 |
 >   | 47 | 8f76d9d | 20:09:23 (gate window changed after batch 44's results; fresh seeds) |
 >   | 48 | f67e79d | 2026-12-04 00:40:21 (version 3) |
+>   | 51 | 73a600d | 2026-12-04 14:22:43 (version 4; all jobs ran at this commit) |
 > - **A registered manipulation check** (`repro/mancheck.py`) gated every batch.
 > - **Deviations:**
 >   - Batch 29: two jobs ran a later simulator file. They were re-run with the frozen file and were byte-identical
@@ -62,6 +70,7 @@ change" (red-team 2b A1, applied late). The fix was not written in version 1, al
 >   - Batch 48 (version 3): 2 jobs at the freeze commit, 25 at 2 descendant commits; `git diff` is empty for e1l,
 >     e1f, e1c, e1b, the scorer and mancheck (`prereg/b48_RESULTS.md`). All 27 shipped configs record the same
 >     `code_crc32` as the shipped `e1l_ratchet.py`.
+>   - Batch 51 (version 4): none; all 21 jobs ran at the freeze commit (`prereg/b51_RESULTS.md`).
 > - **Times** in the table are the freeze commits' stamps; the prereg headers' "written from" times are the same
 >   stamps, not writing start times. The runner logs show every scored job starting after its batch's freeze.
 > - **Paths:** preregs refer to `designs/…`; in this repository those files are in `prereg/`.
@@ -97,9 +106,11 @@ cause of the losses. A positive control (version 2) shows that a seeded code pay
 mutation load. With decoder mutation off it decays less (to a sign accuracy of 0.62, above the registered 0.60 bar)
 and still beats the key. A decoder mutation-rate sweep from scratch (version 3) finds no code within 400 generations. At lower decoder
 mutation the bits beat the key a little (by up to +0.017 in reward), but decoded sign accuracy stays at 0.52 at every
-decoder mutation SD, far below the 0.60 bar (the pre-registered outcome "load helps, no code"). Decoder load is part of
-the obstacle, but lowering it alone, with encoder mutation unchanged, does not let a code be discovered within 400
-generations. The methods lesson: when a receiver's decoder is heritable and large enough to hold the world,
+decoder mutation SD, far below the 0.60 bar (the pre-registered outcome "load helps, no code"). Lowering encoder and
+decoder mutation together (version 4) gives the same outcome: the bits beat the key a little, but accuracy stays at
+0.52 ("total load helps, no code") [L.OUTCOME]. Mutation load is part of the obstacle, but lowering it, encoder and
+decoder alike, does not let a code be discovered within 400 generations. Lower mutation also slows the search, and
+longer runs are untested. The methods lesson: when a receiver's decoder is heritable and large enough to hold the world,
 an evolved "code" needs a constant-key control and a changing world before it is called a code.
 
 ## 1. Question
@@ -401,9 +412,10 @@ Values and CIs: [W.per_G.*]. Cells: [W.cells.*].
     beats the key, so a working code IS worth having but is not maintained under this mutation regime (§4.5).
   - From scratch, lowering decoder mutation turns the bits from a small net cost into a small net gain, but no code
     is discovered within 400 generations: decoded sign accuracy stays at 0.52 at every decoder mutation SD (§4.6).
-  - Decoder load is part of the obstacle, but lowering it alone, with encoder mutation unchanged, does not let a code
-    be discovered within 400 generations. Maintenance is not the whole obstacle: within 400 generations, discovery
-    is limited too.
+  - Lowering encoder and decoder mutation together gives the same outcome (§4.7, version 4): accuracy stays at 0.52.
+  - Mutation load is part of the obstacle, but lowering it, encoder and decoder alike, does not let a code be
+    discovered within 400 generations. Lower mutation also slows the search, and longer runs are untested.
+    Maintenance is not the whole obstacle: within 400 generations, discovery is limited too.
 - **What this does not show:** that no code can evolve in any architecture. A decoder that can stay silent on a
   feature, a nonlinear decoder, a longer run, a learned rather than inherited decoder, or a world in which a partial
   code pays at once could all differ (§7). Paper 15 of this series finds that a different channel (per-trial messages
@@ -547,9 +559,50 @@ OUTCOME is "invalid" and no reading is made [A.OUTCOME, A.verdicts.*]. All its r
 - **Together with §4.5:** a seeded working code can be held at low decoder load, but one is not found from scratch
   within 400 generations.
   - Only decoder mutation was lowered. Encoder mutation (which drives about 70% of a seeded code's decay, §4.5) was
-    unchanged.
+    unchanged. Batch 51 (§4.7, version 4) lowers both.
   - The lower mutation SDs also slow the search, so this tests the net effect within 400 generations. A longer run
     is untested.
+
+### 4.7 Batch 51 (version 4): encoder and decoder mutation lowered together
+
+`prereg/b51_total_load.md` (frozen 73a600d; fresh seeds _b51s00..29; msi; all 21 jobs at the freeze commit;
+`repro/e1n_ratchet.py` = e1l plus `--sd-e`, cmp-identical to e1l at the defaults).
+- **Design:** batch 48's unseeded frame arms, e8F (bits) and e8Fc (constant key), plus k0. Three load levels (encoder
+  SD, decoder SD): L1 (0.05, 0.02), the anchor; L2 (0.025, 0.005); L3 (0.01, 0.002). Static world, 400 generations.
+- **Tests:** as batch 48 (validity per level, CODE at L2 or L3, monotonicity, anchor). The readings for this paper
+  were fixed in the prereg before any run.
+
+| ID | Prediction | Result | Prior | Verdict |
+|---|---|---|---|---|
+| P-3 (validity, per level) | e8Fc − k0 CI upper < 0.25 | L1 −0.078; L2 −0.015; L3 +0.002 [−0.001, +0.004] [L.per_SD.*.key_minus_k0] | 0.95 each | HIT at every level |
+| **P-1 (primary)** | CODE at L2 or L3 | the bits beat the key at both (Holm), but SO 0.522 and 0.518 (bar 0.60) [L.per_SD.*.SO] | 0.20 | miss |
+| **P-2 (primary)** | slope of A_bits on log2(decoder SD) < 0 | −0.0090 [−0.0119, −0.0061] [L.slope_bits.*] | 0.50 | HIT |
+| P-4 (anchor) | no code at L1 | A_bits −0.020 [−0.029, −0.011], SO 0.519 [L.per_SD.L1.*] | 0.90 | HIT |
+
+**Pre-registered OUTCOME: "total load helps, no code"** [L.OUTCOME].
+
+| Level (encoder, decoder SD) | A_bits [L.per_SD.*.A_bits] | SO(e8F) | e8F − k0 [L.per_SD.*.e8F_minus_k0] |
+|---|---|---|---|
+| L1 (0.05, 0.02) | −0.020 [−0.029, −0.011] | 0.519 | −0.098 |
+| L2 (0.025, 0.005) | +0.017 [+0.011, +0.023] | 0.522 | +0.002 [−0.003, +0.008] |
+| L3 (0.01, 0.002) | +0.007 [+0.003, +0.011] | 0.518 | +0.009 [+0.004, +0.014] |
+
+- **Reading (verbatim from the prereg):** "lowering total load increases what the bits carry, but no code reaching
+  the CODE bar evolves within 400 generations. Load is part of the obstacle, and discovery is limited too, now with
+  encoder load lowered as well."
+- **Reported, not registered:**
+  - **Where the gain appears.** The bits' gain rises between L1 and L2 (+0.037 [+0.027, +0.047] [Q.step_L1_L2]) and
+    falls from L2 to L3 (−0.009 [−0.016, −0.003] [Q.step_L2_L3]).
+    - So the gain is not monotone in total load; the registered P-2 HIT is carried by the L1 → L2 step.
+    - Plausibly, slower search at L3 outweighs the lower load within 400 generations (the confound the prereg named).
+  - **Compared with batch 48** (cross-batch, unpaired, different seeds, same host class). At matched decoder SD, batch
+    51's A_bits and SO are within 0.002 of batch 48's, and every difference has a CI that includes 0
+    [Q.cross_b51_minus_b48.*]. Lowering encoder mutation as well shows no difference within 400 generations. This
+    is not a randomised contrast.
+  - Decoded accuracy does not rise as total load falls (SO slope +0.0004 [−0.0011, +0.0020] [L.slope_SO_reported.*]).
+- **Together with §4.5 and §4.6:** a seeded working code can be held at low decoder load, but none is found from
+  scratch within 400 generations, whether decoder load alone or total load is lowered. The lower SDs also slow the
+  search, so a longer run is untested.
 
 ## 5. The trust gene collapses: a response to a near-noise message, not a cause
 
@@ -618,8 +671,8 @@ OUTCOME is "invalid" and no reading is made [A.OUTCOME, A.verdicts.*]. All its r
   it), so mutation load on both encoder and decoder drives the decay. One seeded code and one mutation regime were tested, over 400 generations. The control's
   validity gate missed once (batch 44, by 0.004), and the window was changed for batch 47 after seeing that result.
   Post hoc, batch 47 also passes the original window.
-  - From scratch, lower decoder mutation alone (encoder SD unchanged), which also slows the search, does not yield a
-    code within 400 generations (§4.6).
+  - From scratch, neither lower decoder mutation alone (§4.6) nor lower encoder and decoder mutation together (§4.7)
+    yields a code within 400 generations; both also slow the search.
 - **Host class.** Batches ran on two numerical classes. Every contrast is within one class.
 
 ## 8. Related work
@@ -672,9 +725,11 @@ OUTCOME is "invalid" and no reading is made [A.OUTCOME, A.verdicts.*]. All its r
     - `e1j_ratchet.py` (batches 44 and 47, version 2: a seeded code (S) and no decoder mutation (m); logs `so_k`);
     - `e1l_ratchet.py` (batch 48, version 3: e1f plus `--sd-d`, the decoder mutation SD; it reproduces e1f at the
       default);
+    - `e1n_ratchet.py` (batch 51, version 4: e1l plus `--sd-e`, the encoder mutation SD; it reproduces e1l at the
+      default);
   - the frozen scorers, including `b37_score_d1.py` (deviation D1);
   - `mancheck.py`;
-  - `analysis/p13_extra.py`, `p13_v2.py`, `p13_v3.py`, `p13_v5.py` and `p13_v6.py` (post hoc);
+  - `analysis/p13_extra.py`, `p13_v2.py`, `p13_v3.py`, `p13_v5.py`, `p13_v6.py` and `p13_v7.py` (post hoc);
   - `reproduce_numbers.py` (numpy only) and its output `numbers.txt`.
 - **`repro/runs/j2live/`:** every scored run's `log.csv`, `transfer.csv` and `config.json` (and `qlog.csv` for
   batch 41's P arms).
