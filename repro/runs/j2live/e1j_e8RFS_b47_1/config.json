@@ -1,0 +1,33 @@
+{
+ "exp": "E1j",
+ "arm": "e8RFS",
+ "tags": [
+  "_b47s10",
+  "_b47s11",
+  "_b47s12",
+  "_b47s13",
+  "_b47s14",
+  "_b47s15",
+  "_b47s16",
+  "_b47s17",
+  "_b47s18",
+  "_b47s19"
+ ],
+ "gens": 400,
+ "code_crc32": 1378859383,
+ "consts": {
+  "SD_E": 0.05,
+  "SD_D": 0.02,
+  "Z": 80,
+  "F": 16,
+  "EVOLVED": 1,
+  "K": 8,
+  "REDRAW": 1,
+  "REDRAW_G": 10,
+  "FRAME": 1,
+  "MODE": "none",
+  "SEEDED": 1,
+  "NOMUT": 0
+ },
+ "minutes": 3.319
+}

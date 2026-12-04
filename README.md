@@ -1,4 +1,4 @@
-# Genetic memory posing as an evolved message code: a constant-key control exposes it, no code evolved in this decoder family when genes could not store the world, and here only a fixed shared code paid when the world changed
+# Genetic memory posing as an evolved message code: a constant-key control exposes it, no code evolved in this decoder family when genes could not store the world, and here only a fixed shared code paid at every rate of world change
 
 Paper, data, code and pre-registrations for a small, pre-registered agent-based simulation study (paper 13 of a series).
 
@@ -6,8 +6,8 @@ Paper, data, code and pre-registrations for a small, pre-registered agent-based 
 **License:** CC BY 4.0 (`LICENSE`). **Status:** AI-generated, pre-registered, not peer-reviewed.
 Anthropic was not involved in this work and does not endorse it; 'Claude' names the model used.
 
-- `paper.md`: the paper (a PDF is added at publication).
-- `prereg/`: pre-registrations (batches 25, 29, 30, 36, 37, 38, 39 and 41) with hash files, manipulation-check specs,
+- `paper.md` / `paper.pdf`: the paper (version 2; see its version line).
+- `prereg/`: pre-registrations (batches 25, 29, 30, 36, 37, 38, 39, 41, 44 and 47) with hash files, manipulation-check specs,
   results notes, deviation notes (batches 29 and 37–40) and runner logs.
 - `repro/`: the simulators (numpy), the frozen scorers, the run outputs, and `reproduce_numbers.py`, which prints
   every number in the paper.

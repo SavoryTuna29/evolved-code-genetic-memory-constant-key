@@ -1,5 +1,10 @@
 # Responses to red-team review 2b (draft 3, final pass)
 
+**Correction, 2026-12-03 (paper 13 version 2):** the A1 entry below is wrong for version 1. The title edit was never
+written, so version 1 was published with the old clause "when the world changed", which overstated batch 38. Version
+2 applies the fix ("at every rate of world change") and records it as an erratum in the paper's version line. The
+entry below is left as it was.
+
 All fixes are text only; no number changed.
 
 - **A1 (title clause): fixed.** The title now ends "… and here only a fixed shared code paid at every rate of world

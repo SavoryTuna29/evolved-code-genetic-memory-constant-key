@@ -1,0 +1,64 @@
+20:09:29 remote pool start: 30 jobs 
+20:09:31 checkout sync msi 8f76d9dd want 8f76d9dd OK
+20:09:31 start e1j_e8FS_b47_0 cpu on msi (free 9.8 GB) commit 8f76d9dd  threads=1
+20:11:04 checkout sync msi bb4b4581 want bb4b4581 OK
+20:11:04 start e1j_e8FS_b47_1 cpu on msi (free 9.7 GB) commit bb4b4581  threads=1
+20:11:15 done e1j_e8FS_b47_0 on msi 1.7 min
+20:12:36 start e1j_e8FS_b47_2 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:12:47 done e1j_e8FS_b47_1 on msi 1.7 min
+20:14:08 start e1j_e8FSc_b47_0 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:14:20 done e1j_e8FS_b47_2 on msi 1.7 min
+20:15:40 start e1j_e8FSc_b47_1 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:15:52 done e1j_e8FSc_b47_0 on msi 1.7 min
+20:17:12 start e1j_e8FSc_b47_2 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:17:24 done e1j_e8FSc_b47_1 on msi 1.7 min
+20:18:45 start e1j_e8FSm_b47_0 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:18:56 done e1j_e8FSc_b47_2 on msi 1.7 min
+20:20:17 start e1j_e8FSm_b47_1 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:20:28 done e1j_e8FSm_b47_0 on msi 1.7 min
+20:21:49 start e1j_e8FSm_b47_2 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:22:00 done e1j_e8FSm_b47_1 on msi 1.7 min
+20:23:21 start e1j_e8FSmc_b47_0 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:23:32 done e1j_e8FSm_b47_2 on msi 1.7 min
+20:24:53 start e1j_e8FSmc_b47_1 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:25:04 done e1j_e8FSmc_b47_0 on msi 1.7 min
+20:26:25 start e1j_e8FSmc_b47_2 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:26:37 done e1j_e8FSmc_b47_1 on msi 1.7 min
+20:27:57 start e1j_e8RFS_b47_0 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:28:09 done e1j_e8FSmc_b47_2 on msi 1.7 min
+20:29:29 start e1j_e8RFS_b47_1 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:31:00 start e1j_e8RFS_b47_2 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:31:22 done e1j_e8RFS_b47_0 on msi 3.4 min
+20:32:32 start e1j_e8RFSc_b47_0 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:32:54 done e1j_e8RFS_b47_1 on msi 3.4 min
+20:34:05 start e1j_e8RFSc_b47_1 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:34:26 done e1j_e8RFS_b47_2 on msi 3.4 min
+20:35:37 start e1j_e8RFSc_b47_2 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:35:48 done e1j_e8RFSc_b47_0 on msi 3.3 min
+20:37:09 start e1j_e8RFSm_b47_0 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:37:20 done e1j_e8RFSc_b47_1 on msi 3.3 min
+20:38:41 start e1j_e8RFSm_b47_1 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:38:52 done e1j_e8RFSc_b47_2 on msi 3.3 min
+20:40:13 start e1j_e8RFSm_b47_2 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:40:35 done e1j_e8RFSm_b47_0 on msi 3.4 min
+20:41:45 start e1j_e8RFSmc_b47_0 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:42:07 done e1j_e8RFSm_b47_1 on msi 3.4 min
+20:43:17 start e1j_e8RFSmc_b47_1 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:43:39 done e1j_e8RFSm_b47_2 on msi 3.4 min
+20:44:50 start e1j_e8RFSmc_b47_2 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:45:11 done e1j_e8RFSmc_b47_0 on msi 3.4 min
+20:46:22 start e1j_k0_b47_0 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:46:43 done e1j_e8RFSmc_b47_1 on msi 3.4 min
+20:47:55 done e1j_k0_b47_0 on msi 1.5 min
+20:47:55 start e1j_k0_b47_1 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:48:17 done e1j_e8RFSmc_b47_2 on msi 3.5 min
+20:49:18 done e1j_k0_b47_1 on msi 1.4 min
+20:49:29 start e1j_k0_b47_2 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:51:01 done e1j_k0_b47_2 on msi 1.5 min
+20:51:01 start e1j_k0R_b47_0 cpu on msi (free 9.9 GB) commit bb4b4581  threads=1
+20:52:32 start e1j_k0R_b47_1 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:54:03 done e1j_k0R_b47_0 on msi 3.0 min
+20:54:04 start e1j_k0R_b47_2 cpu on msi (free 9.8 GB) commit bb4b4581  threads=1
+20:55:35 done e1j_k0R_b47_1 on msi 3.1 min
+20:57:07 done e1j_k0R_b47_2 on msi 3.0 min
+20:57:17 ACCOUNT submitted 30 | completed 30 {'msi': 30} | failed 0 | missing 0

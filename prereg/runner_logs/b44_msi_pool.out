@@ -1,0 +1,65 @@
+19:19:27 remote pool start: 30 jobs 
+19:19:28 start e1j_e8FS_b44_0 cpu on msi (free 9.8 GB) commit 94e8bb4a  threads=1
+19:21:00 checkout sync msi 7934a38a want 7934a38a OK
+19:21:00 start e1j_e8FS_b44_1 cpu on msi (free 9.8 GB) commit 7934a38a  threads=1
+19:21:12 done e1j_e8FS_b44_0 on msi 1.7 min
+19:22:32 start e1j_e8FS_b44_2 cpu on msi (free 9.8 GB) commit 7934a38a  threads=1
+19:22:44 done e1j_e8FS_b44_1 on msi 1.7 min
+19:24:05 done e1j_e8FS_b44_2 on msi 1.5 min
+19:24:06 start e1j_e8FSc_b44_0 cpu on msi (free 9.8 GB) commit 7934a38a  threads=1
+19:25:37 start e1j_e8FSc_b44_1 cpu on msi (free 9.7 GB) commit 7934a38a  threads=1
+19:25:48 done e1j_e8FSc_b44_0 on msi 1.7 min
+19:27:10 checkout sync msi 440f6790 want 440f6790 OK
+19:27:10 start e1j_e8FSc_b44_2 cpu on msi (free 9.8 GB) commit 440f6790  threads=1
+19:27:22 done e1j_e8FSc_b44_1 on msi 1.8 min
+19:28:43 start e1j_e8FSm_b44_0 cpu on msi (free 9.8 GB) commit 440f6790  threads=1
+19:28:54 done e1j_e8FSc_b44_2 on msi 1.7 min
+19:30:16 checkout sync msi 375d0d2f want 375d0d2f OK
+19:30:16 start e1j_e8FSm_b44_1 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+19:30:28 done e1j_e8FSm_b44_0 on msi 1.8 min
+19:31:49 start e1j_e8FSm_b44_2 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+19:32:00 done e1j_e8FSm_b44_1 on msi 1.7 min
+19:33:21 start e1j_e8FSmc_b44_0 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+19:33:32 done e1j_e8FSm_b44_2 on msi 1.7 min
+19:34:53 start e1j_e8FSmc_b44_1 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+19:35:04 done e1j_e8FSmc_b44_0 on msi 1.7 min
+19:36:25 start e1j_e8FSmc_b44_2 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+19:36:36 done e1j_e8FSmc_b44_1 on msi 1.7 min
+19:37:57 start e1j_e8RFS_b44_0 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+19:38:09 done e1j_e8FSmc_b44_2 on msi 1.7 min
+19:39:29 start e1j_e8RFS_b44_1 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+19:41:00 start e1j_e8RFS_b44_2 cpu on msi (free 9.7 GB) commit 375d0d2f  threads=1
+19:41:21 done e1j_e8RFS_b44_0 on msi 3.4 min
+19:42:32 start e1j_e8RFSc_b44_0 cpu on msi (free 9.7 GB) commit 375d0d2f  threads=1
+19:42:54 done e1j_e8RFS_b44_1 on msi 3.4 min
+19:44:04 start e1j_e8RFSc_b44_1 cpu on msi (free 9.7 GB) commit 375d0d2f  threads=1
+19:44:26 done e1j_e8RFS_b44_2 on msi 3.4 min
+19:45:37 start e1j_e8RFSc_b44_2 cpu on msi (free 9.7 GB) commit 375d0d2f  threads=1
+19:45:58 done e1j_e8RFSc_b44_0 on msi 3.4 min
+19:47:09 start e1j_e8RFSm_b44_0 cpu on msi (free 9.7 GB) commit 375d0d2f  threads=1
+19:47:20 done e1j_e8RFSc_b44_1 on msi 3.3 min
+19:48:41 start e1j_e8RFSm_b44_1 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+19:49:03 done e1j_e8RFSc_b44_2 on msi 3.4 min
+19:50:13 start e1j_e8RFSm_b44_2 cpu on msi (free 9.7 GB) commit 375d0d2f  threads=1
+19:50:35 done e1j_e8RFSm_b44_0 on msi 3.4 min
+19:51:45 start e1j_e8RFSmc_b44_0 cpu on msi (free 9.7 GB) commit 375d0d2f  threads=1
+19:52:07 done e1j_e8RFSm_b44_1 on msi 3.4 min
+19:53:18 start e1j_e8RFSmc_b44_1 cpu on msi (free 9.7 GB) commit 375d0d2f  threads=1
+19:53:39 done e1j_e8RFSm_b44_2 on msi 3.4 min
+19:54:50 start e1j_e8RFSmc_b44_2 cpu on msi (free 9.7 GB) commit 375d0d2f  threads=1
+19:55:11 done e1j_e8RFSmc_b44_0 on msi 3.4 min
+19:56:22 start e1j_k0_b44_0 cpu on msi (free 9.7 GB) commit 375d0d2f  threads=1
+19:56:43 done e1j_e8RFSmc_b44_1 on msi 3.4 min
+19:57:45 done e1j_k0_b44_0 on msi 1.4 min
+19:57:56 start e1j_k0_b44_1 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+19:58:17 done e1j_e8RFSmc_b44_2 on msi 3.5 min
+19:59:18 done e1j_k0_b44_1 on msi 1.4 min
+19:59:29 start e1j_k0_b44_2 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+20:00:51 done e1j_k0_b44_2 on msi 1.4 min
+20:01:01 start e1j_k0R_b44_0 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+20:02:32 start e1j_k0R_b44_1 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+20:04:03 done e1j_k0R_b44_0 on msi 3.0 min
+20:04:04 start e1j_k0R_b44_2 cpu on msi (free 9.8 GB) commit 375d0d2f  threads=1
+20:05:36 done e1j_k0R_b44_1 on msi 3.1 min
+20:07:07 done e1j_k0R_b44_2 on msi 3.0 min
+20:07:17 ACCOUNT submitted 30 | completed 30 {'msi': 30} | failed 0 | missing 0
