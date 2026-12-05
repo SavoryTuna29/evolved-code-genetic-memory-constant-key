@@ -1,0 +1,431 @@
+[
+ {
+  "out": "e1p_e8FG_L2_g400_b55_0",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s00,_b55s01,_b55s02,_b55s03,_b55s04,_b55s05,_b55s06,_b55s07,_b55s08,_b55s09",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_e8FG_L2_g400_b55_1",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s10,_b55s11,_b55s12,_b55s13,_b55s14,_b55s15,_b55s16,_b55s17,_b55s18,_b55s19",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_e8FG_L2_g400_b55_2",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s20,_b55s21,_b55s22,_b55s23,_b55s24,_b55s25,_b55s26,_b55s27,_b55s28,_b55s29",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_e8FGc_L2_g400_b55_0",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s00,_b55s01,_b55s02,_b55s03,_b55s04,_b55s05,_b55s06,_b55s07,_b55s08,_b55s09",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_e8FGc_L2_g400_b55_1",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s10,_b55s11,_b55s12,_b55s13,_b55s14,_b55s15,_b55s16,_b55s17,_b55s18,_b55s19",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_e8FGc_L2_g400_b55_2",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s20,_b55s21,_b55s22,_b55s23,_b55s24,_b55s25,_b55s26,_b55s27,_b55s28,_b55s29",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_e8FG1_L2_g400_b55_0",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s00,_b55s01,_b55s02,_b55s03,_b55s04,_b55s05,_b55s06,_b55s07,_b55s08,_b55s09",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_e8FG1_L2_g400_b55_1",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s10,_b55s11,_b55s12,_b55s13,_b55s14,_b55s15,_b55s16,_b55s17,_b55s18,_b55s19",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_e8FG1_L2_g400_b55_2",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s20,_b55s21,_b55s22,_b55s23,_b55s24,_b55s25,_b55s26,_b55s27,_b55s28,_b55s29",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_e8FG_L2_g2000_b55_0",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s00,_b55s01,_b55s02,_b55s03,_b55s04,_b55s05,_b55s06,_b55s07,_b55s08,_b55s09",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1p_e8FG_L2_g2000_b55_1",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s10,_b55s11,_b55s12,_b55s13,_b55s14,_b55s15,_b55s16,_b55s17,_b55s18,_b55s19",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1p_e8FG_L2_g2000_b55_2",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s20,_b55s21,_b55s22,_b55s23,_b55s24,_b55s25,_b55s26,_b55s27,_b55s28,_b55s29",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1p_e8FGc_L2_g2000_b55_0",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s00,_b55s01,_b55s02,_b55s03,_b55s04,_b55s05,_b55s06,_b55s07,_b55s08,_b55s09",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1p_e8FGc_L2_g2000_b55_1",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s10,_b55s11,_b55s12,_b55s13,_b55s14,_b55s15,_b55s16,_b55s17,_b55s18,_b55s19",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1p_e8FGc_L2_g2000_b55_2",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FGc",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s20,_b55s21,_b55s22,_b55s23,_b55s24,_b55s25,_b55s26,_b55s27,_b55s28,_b55s29",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1p_e8FG1_L2_g2000_b55_0",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s00,_b55s01,_b55s02,_b55s03,_b55s04,_b55s05,_b55s06,_b55s07,_b55s08,_b55s09",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1p_e8FG1_L2_g2000_b55_1",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s10,_b55s11,_b55s12,_b55s13,_b55s14,_b55s15,_b55s16,_b55s17,_b55s18,_b55s19",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1p_e8FG1_L2_g2000_b55_2",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "e8FG1",
+   "--sd-e",
+   "0.025",
+   "--sd-d",
+   "0.005",
+   "--tags",
+   "_b55s20,_b55s21,_b55s22,_b55s23,_b55s24,_b55s25,_b55s26,_b55s27,_b55s28,_b55s29",
+   "--gens",
+   "2000"
+  ]
+ },
+ {
+  "out": "e1p_k0_g400_b55_0",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "k0",
+   "--tags",
+   "_b55s00,_b55s01,_b55s02,_b55s03,_b55s04,_b55s05,_b55s06,_b55s07,_b55s08,_b55s09",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_k0_g400_b55_1",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "k0",
+   "--tags",
+   "_b55s10,_b55s11,_b55s12,_b55s13,_b55s14,_b55s15,_b55s16,_b55s17,_b55s18,_b55s19",
+   "--gens",
+   "400"
+  ]
+ },
+ {
+  "out": "e1p_k0_g400_b55_2",
+  "script": "e1p_ratchet.py",
+  "kind": "cpu",
+  "ram": 0.3,
+  "hosts": [
+   "laptop"
+  ],
+  "args": [
+   "--arm",
+   "k0",
+   "--tags",
+   "_b55s20,_b55s21,_b55s22,_b55s23,_b55s24,_b55s25,_b55s26,_b55s27,_b55s28,_b55s29",
+   "--gens",
+   "400"
+  ]
+ }
+]

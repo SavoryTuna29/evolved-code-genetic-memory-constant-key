@@ -1,0 +1,33 @@
+{
+ "exp": "E1p",
+ "arm": "e8FGSc",
+ "tags": [
+  "_b53s20",
+  "_b53s21",
+  "_b53s22",
+  "_b53s23",
+  "_b53s24",
+  "_b53s25",
+  "_b53s26",
+  "_b53s27",
+  "_b53s28",
+  "_b53s29"
+ ],
+ "gens": 400,
+ "code_crc32": 249917536,
+ "consts": {
+  "SD_E": 0.05,
+  "SD_D": 0.02,
+  "Z": 80,
+  "F": 16,
+  "EVOLVED": 1,
+  "K": 8,
+  "REDRAW": 0,
+  "REDRAW_G": 10,
+  "FRAME": 1,
+  "MODE": "c",
+  "GROUND": "G",
+  "SHIELD": 1
+ },
+ "minutes": 1.561
+}

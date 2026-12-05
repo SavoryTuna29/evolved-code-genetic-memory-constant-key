@@ -1,0 +1,573 @@
+{
+ "runs": {
+  "e1n_e8F_L1_g2000_b54": [
+   "e1n_e8F_L1_g2000_b54_?"
+  ],
+  "e1n_e8Fc_L1_g2000_b54": [
+   "e1n_e8Fc_L1_g2000_b54_?"
+  ],
+  "e1n_e8F_D05_g2000_b54": [
+   "e1n_e8F_D05_g2000_b54_?"
+  ],
+  "e1n_e8Fc_D05_g2000_b54": [
+   "e1n_e8Fc_D05_g2000_b54_?"
+  ],
+  "e1n_e8F_L2_g2000_b54": [
+   "e1n_e8F_L2_g2000_b54_?"
+  ],
+  "e1n_e8Fc_L2_g2000_b54": [
+   "e1n_e8Fc_L2_g2000_b54_?"
+  ],
+  "e1n_e8F_L3_g2000_b54": [
+   "e1n_e8F_L3_g2000_b54_?"
+  ],
+  "e1n_e8Fc_L3_g2000_b54": [
+   "e1n_e8Fc_L3_g2000_b54_?"
+  ],
+  "e1n_k0_g2000_b54": [
+   "e1n_k0_g2000_b54_?"
+  ]
+ },
+ "arm_tokens": {
+  "e1n_e8F_L1_g2000_b54": [
+   "e1n_e8F_L1_g2000_b54_"
+  ],
+  "e1n_e8Fc_L1_g2000_b54": [
+   "e1n_e8Fc_L1_g2000_b54_"
+  ],
+  "e1n_e8F_D05_g2000_b54": [
+   "e1n_e8F_D05_g2000_b54_"
+  ],
+  "e1n_e8Fc_D05_g2000_b54": [
+   "e1n_e8Fc_D05_g2000_b54_"
+  ],
+  "e1n_e8F_L2_g2000_b54": [
+   "e1n_e8F_L2_g2000_b54_"
+  ],
+  "e1n_e8Fc_L2_g2000_b54": [
+   "e1n_e8Fc_L2_g2000_b54_"
+  ],
+  "e1n_e8F_L3_g2000_b54": [
+   "e1n_e8F_L3_g2000_b54_"
+  ],
+  "e1n_e8Fc_L3_g2000_b54": [
+   "e1n_e8Fc_L3_g2000_b54_"
+  ],
+  "e1n_k0_g2000_b54": [
+   "e1n_k0_g2000_b54_"
+  ]
+ },
+ "fields": [
+  {
+   "arms": [
+    "e1n_e8F_L1_g2000_b54"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8F_L1_g2000_b54"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8F_L1_g2000_b54"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8F_L1_g2000_b54"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1n_e8F_L1_g2000_b54"
+   ],
+   "key": "SD_E",
+   "value": 0.05
+  },
+  {
+   "arms": [
+    "e1n_e8F_L1_g2000_b54"
+   ],
+   "key": "SD_D",
+   "value": 0.02
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g2000_b54"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g2000_b54"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g2000_b54"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g2000_b54"
+   ],
+   "key": "MODE",
+   "value": "c"
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g2000_b54"
+   ],
+   "key": "SD_E",
+   "value": 0.05
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g2000_b54"
+   ],
+   "key": "SD_D",
+   "value": 0.02
+  },
+  {
+   "arms": [
+    "e1n_e8F_D05_g2000_b54"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8F_D05_g2000_b54"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8F_D05_g2000_b54"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8F_D05_g2000_b54"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1n_e8F_D05_g2000_b54"
+   ],
+   "key": "SD_E",
+   "value": 0.05
+  },
+  {
+   "arms": [
+    "e1n_e8F_D05_g2000_b54"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_D05_g2000_b54"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_D05_g2000_b54"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_D05_g2000_b54"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_D05_g2000_b54"
+   ],
+   "key": "MODE",
+   "value": "c"
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_D05_g2000_b54"
+   ],
+   "key": "SD_E",
+   "value": 0.05
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_D05_g2000_b54"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g2000_b54"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g2000_b54"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g2000_b54"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g2000_b54"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g2000_b54"
+   ],
+   "key": "SD_E",
+   "value": 0.025
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g2000_b54"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g2000_b54"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g2000_b54"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g2000_b54"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g2000_b54"
+   ],
+   "key": "MODE",
+   "value": "c"
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g2000_b54"
+   ],
+   "key": "SD_E",
+   "value": 0.025
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g2000_b54"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1n_e8F_L3_g2000_b54"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8F_L3_g2000_b54"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8F_L3_g2000_b54"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8F_L3_g2000_b54"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1n_e8F_L3_g2000_b54"
+   ],
+   "key": "SD_E",
+   "value": 0.01
+  },
+  {
+   "arms": [
+    "e1n_e8F_L3_g2000_b54"
+   ],
+   "key": "SD_D",
+   "value": 0.002
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L3_g2000_b54"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L3_g2000_b54"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L3_g2000_b54"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L3_g2000_b54"
+   ],
+   "key": "MODE",
+   "value": "c"
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L3_g2000_b54"
+   ],
+   "key": "SD_E",
+   "value": 0.01
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L3_g2000_b54"
+   ],
+   "key": "SD_D",
+   "value": 0.002
+  },
+  {
+   "arms": [
+    "e1n_k0_g2000_b54"
+   ],
+   "key": "K",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_k0_g2000_b54"
+   ],
+   "key": "FRAME",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_k0_g2000_b54"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_k0_g2000_b54"
+   ],
+   "key": "MODE",
+   "value": "none"
+  }
+ ],
+ "differ": [
+  [
+   "e1n_e8F_L1_g2000_b54",
+   "e1n_e8Fc_L1_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L1_g2000_b54",
+   "e1n_e8F_D05_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L1_g2000_b54",
+   "e1n_e8Fc_D05_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L1_g2000_b54",
+   "e1n_e8F_L2_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L1_g2000_b54",
+   "e1n_e8Fc_L2_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L1_g2000_b54",
+   "e1n_e8F_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L1_g2000_b54",
+   "e1n_e8Fc_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L1_g2000_b54",
+   "e1n_k0_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L1_g2000_b54",
+   "e1n_e8F_D05_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L1_g2000_b54",
+   "e1n_e8Fc_D05_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L1_g2000_b54",
+   "e1n_e8F_L2_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L1_g2000_b54",
+   "e1n_e8Fc_L2_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L1_g2000_b54",
+   "e1n_e8F_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L1_g2000_b54",
+   "e1n_e8Fc_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L1_g2000_b54",
+   "e1n_k0_g2000_b54"
+  ],
+  [
+   "e1n_e8F_D05_g2000_b54",
+   "e1n_e8Fc_D05_g2000_b54"
+  ],
+  [
+   "e1n_e8F_D05_g2000_b54",
+   "e1n_e8F_L2_g2000_b54"
+  ],
+  [
+   "e1n_e8F_D05_g2000_b54",
+   "e1n_e8Fc_L2_g2000_b54"
+  ],
+  [
+   "e1n_e8F_D05_g2000_b54",
+   "e1n_e8F_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8F_D05_g2000_b54",
+   "e1n_e8Fc_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8F_D05_g2000_b54",
+   "e1n_k0_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_D05_g2000_b54",
+   "e1n_e8F_L2_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_D05_g2000_b54",
+   "e1n_e8Fc_L2_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_D05_g2000_b54",
+   "e1n_e8F_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_D05_g2000_b54",
+   "e1n_e8Fc_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_D05_g2000_b54",
+   "e1n_k0_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L2_g2000_b54",
+   "e1n_e8Fc_L2_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L2_g2000_b54",
+   "e1n_e8F_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L2_g2000_b54",
+   "e1n_e8Fc_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L2_g2000_b54",
+   "e1n_k0_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L2_g2000_b54",
+   "e1n_e8F_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L2_g2000_b54",
+   "e1n_e8Fc_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L2_g2000_b54",
+   "e1n_k0_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L3_g2000_b54",
+   "e1n_e8Fc_L3_g2000_b54"
+  ],
+  [
+   "e1n_e8F_L3_g2000_b54",
+   "e1n_k0_g2000_b54"
+  ],
+  [
+   "e1n_e8Fc_L3_g2000_b54",
+   "e1n_k0_g2000_b54"
+  ]
+ ],
+ "max_identical_frac": 0.0
+}

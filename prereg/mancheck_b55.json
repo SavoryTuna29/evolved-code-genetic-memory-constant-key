@@ -1,0 +1,467 @@
+{
+ "runs": {
+  "e1p_e8FG_L2_g400_b55": [
+   "e1p_e8FG_L2_g400_b55_?"
+  ],
+  "e1p_e8FGc_L2_g400_b55": [
+   "e1p_e8FGc_L2_g400_b55_?"
+  ],
+  "e1p_e8FG1_L2_g400_b55": [
+   "e1p_e8FG1_L2_g400_b55_?"
+  ],
+  "e1p_e8FG_L2_g2000_b55": [
+   "e1p_e8FG_L2_g2000_b55_?"
+  ],
+  "e1p_e8FGc_L2_g2000_b55": [
+   "e1p_e8FGc_L2_g2000_b55_?"
+  ],
+  "e1p_e8FG1_L2_g2000_b55": [
+   "e1p_e8FG1_L2_g2000_b55_?"
+  ],
+  "e1p_k0_g400_b55": [
+   "e1p_k0_g400_b55_?"
+  ]
+ },
+ "arm_tokens": {
+  "e1p_e8FG_L2_g400_b55": [
+   "e1p_e8FG_L2_g400_b55_"
+  ],
+  "e1p_e8FGc_L2_g400_b55": [
+   "e1p_e8FGc_L2_g400_b55_"
+  ],
+  "e1p_e8FG1_L2_g400_b55": [
+   "e1p_e8FG1_L2_g400_b55_"
+  ],
+  "e1p_e8FG_L2_g2000_b55": [
+   "e1p_e8FG_L2_g2000_b55_"
+  ],
+  "e1p_e8FGc_L2_g2000_b55": [
+   "e1p_e8FGc_L2_g2000_b55_"
+  ],
+  "e1p_e8FG1_L2_g2000_b55": [
+   "e1p_e8FG1_L2_g2000_b55_"
+  ],
+  "e1p_k0_g400_b55": [
+   "e1p_k0_g400_b55_"
+  ]
+ },
+ "fields": [
+  {
+   "arms": [
+    "e1p_e8FG_L2_g400_b55"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g400_b55"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g400_b55"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g400_b55"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g400_b55"
+   ],
+   "key": "SD_E",
+   "value": 0.025
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g400_b55"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g400_b55"
+   ],
+   "key": "GROUND",
+   "value": "G"
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g400_b55"
+   ],
+   "key": "SHIELD",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g400_b55"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g400_b55"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g400_b55"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g400_b55"
+   ],
+   "key": "MODE",
+   "value": "c"
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g400_b55"
+   ],
+   "key": "SD_E",
+   "value": 0.025
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g400_b55"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g400_b55"
+   ],
+   "key": "GROUND",
+   "value": "G"
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g400_b55"
+   ],
+   "key": "SHIELD",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g400_b55"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g400_b55"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g400_b55"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g400_b55"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g400_b55"
+   ],
+   "key": "SD_E",
+   "value": 0.025
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g400_b55"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g400_b55"
+   ],
+   "key": "GROUND",
+   "value": "G1"
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g400_b55"
+   ],
+   "key": "SHIELD",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g2000_b55"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g2000_b55"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g2000_b55"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g2000_b55"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g2000_b55"
+   ],
+   "key": "SD_E",
+   "value": 0.025
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g2000_b55"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g2000_b55"
+   ],
+   "key": "GROUND",
+   "value": "G"
+  },
+  {
+   "arms": [
+    "e1p_e8FG_L2_g2000_b55"
+   ],
+   "key": "SHIELD",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g2000_b55"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g2000_b55"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g2000_b55"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g2000_b55"
+   ],
+   "key": "MODE",
+   "value": "c"
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g2000_b55"
+   ],
+   "key": "SD_E",
+   "value": 0.025
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g2000_b55"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g2000_b55"
+   ],
+   "key": "GROUND",
+   "value": "G"
+  },
+  {
+   "arms": [
+    "e1p_e8FGc_L2_g2000_b55"
+   ],
+   "key": "SHIELD",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g2000_b55"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g2000_b55"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g2000_b55"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g2000_b55"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g2000_b55"
+   ],
+   "key": "SD_E",
+   "value": 0.025
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g2000_b55"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g2000_b55"
+   ],
+   "key": "GROUND",
+   "value": "G1"
+  },
+  {
+   "arms": [
+    "e1p_e8FG1_L2_g2000_b55"
+   ],
+   "key": "SHIELD",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_k0_g400_b55"
+   ],
+   "key": "K",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_k0_g400_b55"
+   ],
+   "key": "FRAME",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_k0_g400_b55"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1p_k0_g400_b55"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1p_k0_g400_b55"
+   ],
+   "key": "GROUND",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1p_k0_g400_b55"
+   ],
+   "key": "SHIELD",
+   "value": 0
+  }
+ ],
+ "differ": [
+  [
+   "e1p_e8FG_L2_g400_b55",
+   "e1p_e8FGc_L2_g400_b55"
+  ],
+  [
+   "e1p_e8FG_L2_g400_b55",
+   "e1p_e8FG1_L2_g400_b55"
+  ],
+  [
+   "e1p_e8FG_L2_g400_b55",
+   "e1p_k0_g400_b55"
+  ],
+  [
+   "e1p_e8FGc_L2_g400_b55",
+   "e1p_e8FG1_L2_g400_b55"
+  ],
+  [
+   "e1p_e8FGc_L2_g400_b55",
+   "e1p_k0_g400_b55"
+  ],
+  [
+   "e1p_e8FG1_L2_g400_b55",
+   "e1p_k0_g400_b55"
+  ],
+  [
+   "e1p_e8FG_L2_g2000_b55",
+   "e1p_e8FGc_L2_g2000_b55"
+  ],
+  [
+   "e1p_e8FG_L2_g2000_b55",
+   "e1p_e8FG1_L2_g2000_b55"
+  ],
+  [
+   "e1p_e8FGc_L2_g2000_b55",
+   "e1p_e8FG1_L2_g2000_b55"
+  ]
+ ],
+ "max_identical_frac": 0.0
+}

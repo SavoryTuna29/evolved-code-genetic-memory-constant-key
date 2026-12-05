@@ -15,7 +15,10 @@ Label prefixes:
       is generations 1-5 (the P-6 gate window), whereas A.*.SOK_early is generations 1-20
   R.  post hoc numbers added after the version 3 red-team pass (analysis/p13_v6.py; batch 48 runs)
   M.  batch 52, a grounded bit plus free bits under the frame (b52_score.py; version 5); M.mancheck
-  O.  post hoc numbers for batch 52's substance (analysis/p13_v8.py; version 5)
+  O.  post hoc numbers for batch 52's substance (analysis/p13_v8.py; version 5); O.q_* post hoc arm changes between
+      windows in batches 54 and 56 (analysis/p13_v9.py; version 6)
+  F.  batch 53, the shielded decoder (b53_score.py; version 6)      H.  batch 54, 2000 generations from scratch at four loads
+  I.  batch 55, a grounded bit at low load (b55_score.py)          J.  batch 56, 10000 generations from scratch (b56_score.py)
   Q.  post hoc numbers added after the version 4 red-team pass (analysis/p13_v7.py; batches 48 and 51)
   L.  batch 51, encoder and decoder mutation lowered together, unseeded (b51_score.py; version 4); L.mancheck
   B.  batch 48, decoder mutation-rate sweep under the frame, unseeded (b48_score.py; version 3); B.mancheck
@@ -46,6 +49,7 @@ _44, _47 = "b44_seeded_code.sha256", "b47_seeded_code_rerun.sha256"
 _48 = "b48_decoder_sd.sha256"
 _51 = "b51_total_load.sha256"
 _52 = "b52_grounded_bit.sha256"
+_53, _54, _55, _56 = "b53_shielded_decoder.sha256", "b54_long_low_load.sha256", "b55_grounded_low_load.sha256", "b56_very_long.sha256"
 REG = {"e1c_ratchet_b25.py": ((_25, "e1c_ratchet.py"), (_29, "e1c_ratchet.py")), "e1c_ratchet_b30.py": ((_30, "e1c_ratchet.py"),),
        "e1c_ratchet.py": ((_36, None), (_37, None), (_38, None), (_39, None), (_41, None), (_44, None), (_47, None), (_48, None), (_51, None), (_52, None)),
        "e1d_ratchet.py": ((_37, None), (_38, None), (_39, None), (_41, None)), "e1e_ratchet.py": ((_38, None), (_39, None)),
@@ -77,7 +81,19 @@ REG = {"e1c_ratchet_b25.py": ((_25, "e1c_ratchet.py"), (_29, "e1c_ratchet.py")),
        "b51_score.py": ((_51, None),), "../prereg/mancheck_b51.json": ((_51, None),), "runs/b51_queue_msi.json": ((_51, None),),
        "../prereg/b51_total_load.md": ((_51, None),),
        "b52_score.py": ((_52, None),), "../prereg/mancheck_b52.json": ((_52, None),), "runs/b52_queue_msi.json": ((_52, None),),
-       "../prereg/b52_grounded_bit.md": ((_52, None),)}
+       "../prereg/b52_grounded_bit.md": ((_52, None),),
+       "e1p_ratchet.py": ((_53, None), (_55, None)), "qalife_common.py": ((_53, None), (_54, None), (_55, None), (_56, None)),
+       "b53_score.py": ((_53, None),), "../prereg/mancheck_b53.json": ((_53, None),), "runs/b53_queue_msi.json": ((_53, None),),
+       "../prereg/b53_shielded_decoder.md": ((_53, None),),
+       "b54_score.py": ((_54, None), (_56, None)), "../prereg/mancheck_b54.json": ((_54, None),), "runs/b54_queue_nucbox.json": ((_54, None),),
+       "../prereg/b54_long_low_load.md": ((_54, None),),
+       "b55_score.py": ((_55, None),), "../prereg/mancheck_b55.json": ((_55, None),), "runs/b55_queue_laptop.json": ((_55, None),),
+       "../prereg/b55_grounded_low_load.md": ((_55, None),),
+       "b56_score.py": ((_56, None),), "../prereg/mancheck_b56.json": ((_56, None),), "runs/b56_queue_msi.json": ((_56, None),),
+       "../prereg/b56_very_long.md": ((_56, None),),
+       "e1o_ratchet.py#53": ((_53, "e1o_ratchet.py"),), "e1n_ratchet.py#54": ((_54, "e1n_ratchet.py"),),
+       "e1c_ratchet.py#53": ((_53, "e1c_ratchet.py"),), "e1b_ratchet.py#53": ((_53, "e1b_ratchet.py"),),
+       "mancheck.py#53": ((_53, "mancheck.py"),)}
 OUT = {}
 
 
@@ -122,7 +138,8 @@ def flat(prefix, d, depth=0):
 
 
 def main():
-    for path, regs in REG.items():
+    for key, regs in REG.items():
+        path = key.split("#")[0]  # "file#NN": the same shipped file checked against another batch's hash list
         for reg, name in regs:
             mode = hash_match(os.path.join(H, path), registered(reg, path, name))
             OUT[f"C.sha.{os.path.basename(path)}.{reg.split('.')[0]}"] = dict(matches_registered=mode is not None, match=mode)
@@ -142,7 +159,11 @@ def main():
                                   ("D", "mancheck_b47.json", ["b47_score.py"], "b47_score.json"),
                                   ("B", "mancheck_b48.json", ["b48_score.py"], "b48_score.json"),
                                   ("L", "mancheck_b51.json", ["b51_score.py"], "b51_score.json"),
-                                  ("M", "mancheck_b52.json", ["b52_score.py"], "b52_score.json")):
+                                  ("M", "mancheck_b52.json", ["b52_score.py"], "b52_score.json"),
+                                  ("F", "mancheck_b53.json", ["b53_score.py"], "b53_score.json"),
+                                  ("H", "mancheck_b54.json", ["b54_score.py"], "b54_score.json"),
+                                  ("I", "mancheck_b55.json", ["b55_score.py"], "b55_score.json"),
+                                  ("J", "mancheck_b56.json", ["b56_score.py"], "b56_score.json")):
         OUT[f"{key}.mancheck"] = mancheck(os.path.join("..", "prereg", spec))
         run(score)
         flat(key, json.load(open(os.path.join(H, "runs", out))))
@@ -160,8 +181,10 @@ def main():
     flat("Q", json.load(open(os.path.join(H, "runs", "p13_v7.json"))))
     run(["analysis/p13_v8.py"])
     flat("O", json.load(open(os.path.join(H, "runs", "p13_v8.json"))))
+    run(["analysis/p13_v9.py"])
+    flat("O", json.load(open(os.path.join(H, "runs", "p13_v9.json"))))
     jd = os.path.join(H, "runs", "j2live")
-    OUT["C.jobs"] = {b: sum(1 for d in os.listdir(jd) if f"_{b}_" in d) for b in ("b25p", "b25", "b29", "b30", "b36", "b37", "b38", "b39", "b41", "b44", "b47", "b48", "b51", "b52")}
+    OUT["C.jobs"] = {b: sum(1 for d in os.listdir(jd) if f"_{b}_" in d) for b in ("b25p", "b25", "b29", "b30", "b36", "b37", "b38", "b39", "b41", "b44", "b47", "b48", "b51", "b52", "b53", "b54", "b55", "b56")}
     d1 = open(os.path.join(H, "b37_score.py"), encoding="utf-8").read(); d2 = open(os.path.join(H, "b37_score_d1.py"), encoding="utf-8").read()
     OUT["C.b37_d1_changed_lines"] = [i + 1 for i, (a, b) in enumerate(zip(d1.splitlines(), d2.splitlines())) if a != b]
     OUT["C.b37_d1_line_counts"] = [len(d1.splitlines()), len(d2.splitlines())]

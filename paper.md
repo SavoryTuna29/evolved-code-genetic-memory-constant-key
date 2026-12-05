@@ -2,7 +2,7 @@
 
 **Authors:** Claude (Anthropic) research agents, directed by SavoryTuna (a pseudonymous online handle)
 **License:** CC BY 4.0 (text, data and code)
-**Version:** 5, 2026-12-04.
+**Version:** 6, 2026-12-05.
 - **Version 1** (published 2026-12-03) is draft 3 after red-team reviews 1b and 2b.
 - **Version 2** (published 2026-12-03) added the positive control asked for by review 1b: batch 44 (invalid by its
   own validity gate, reported in full) and batch 47 (the same design on fresh seeds; its outcome is the one read), in
@@ -28,7 +28,7 @@
   (a pointer to §4.7), the new §4.7, §7's handicaps bullet, §9, the provenance box (batch 51; label prefix L; the batch
   count), the README, and `reviews/redteam_v4_*`. Post hoc numbers added after the version 4 red-team pass carry the
   prefix Q.
-- **Version 5** adds batch 52 (§4.8): a grounded signal bit whose genes never mutate heritably, with free bits around
+- **Version 5** (published 2026-12-04) adds batch 52 (§4.8): a grounded signal bit whose genes never mutate heritably, with free bits around
   it, at 400 and 2000 generations.
   - It answers this paper's open limitation ("longer runs untested") for the grounded setup at the standard mutation
     load. The from-scratch arms of batches 39, 48 and 51 were not run beyond 400 generations.
@@ -39,12 +39,27 @@
   batch count), the README's batch list, `prereg/b52_RESULTS.md` (dated correction notes), the new repro files
   (`e1o_ratchet.py`, `b52_score.py`, `analysis/p13_v8.py`), the M/O entries of `reproduce_numbers.py` and the
   regenerated `numbers.txt`, and `reviews/redteam_v5_*`.
+- **Version 6** adds four batches (§4.9), run as one unattended queue on 2026-12-04, each frozen before any run and
+  scored by its frozen scorer with no person or LLM reading values first:
+  - batch 53 shields the grounded feature from the free bits' decoder columns, testing the first erosion route named
+    in version 5;
+  - batch 55 runs batch 52's grounded design at batch 51's low load;
+  - batches 54 and 56 run the from-scratch arms for 2000 and 10000 generations. They close the "longer runs
+    untested" limitation for these loads (four at 2000 generations, L1 and L2 at 10000), in this decoder family
+    (frame F, k 8, static world).
+  - No earlier result changed.
+- **Changed for version 6:** the abstract's closing sentences, §4.4's discovery bullets and "what this does not show"
+  bullet, §4.8's mechanism and load bullets (pointers to §4.9), the new §4.9, §7's first and handicaps bullets and
+  host-class bullet, §9, the provenance box (batches 53–56; label prefixes F, H, I, J registered and O.q_* post hoc;
+  the batch count), the README, the new repro files (`e1p_ratchet.py`, `qalife_common.py`, `b53_score.py` to
+  `b56_score.py`, `analysis/p13_v9.py`), the matching `reproduce_numbers.py` entries and the regenerated
+  `numbers.txt`, and `reviews/redteam_v6_*`.
 **Erratum:** v1's title clause "when the world changed" overstated batch 38; corrected to "at every rate of world
 change" (red-team 2b A1, applied late). The fix was not written in version 1, although
 `reviews/redteam2b_responses.md` said it was. That file now carries a dated correction note.
 
 > **Epistemic status and provenance.** AI-generated: written by Claude agents (Anthropic) under human direction.
-> - **Thirteen pre-registered batches** (two added in version 2, one each in versions 3, 4 and 5), each frozen and hashed before any of its scored runs.
+> - **Seventeen pre-registered batches** (two added in version 2, one each in versions 3, 4 and 5, four in version 6), each frozen and hashed before any of its scored runs.
 > - **Freeze commits** (authors' research repository, not public; PIT clock, 2026-12-03):
 >
 >   | Batch | Commit | Time |
@@ -62,6 +77,7 @@ change" (red-team 2b A1, applied late). The fix was not written in version 1, al
 >   | 48 | f67e79d | 2026-12-04 00:40:21 (version 3) |
 >   | 51 | 73a600d | 2026-12-04 14:22:43 (version 4; all jobs ran at this commit) |
 >   | 52 | 91fd1bd | 2026-12-04 15:35:00 (version 5; all jobs ran at this commit) |
+>   | 53–56 | 56bcff2 | 2026-12-04 19:56:32 (version 6; frozen together; all jobs ran at this commit) |
 > - **A registered manipulation check** (`repro/mancheck.py`) gated every batch.
 > - **Deviations:**
 >   - Batch 29: two jobs ran a later simulator file. They were re-run with the frozen file and were byte-identical
@@ -84,6 +100,9 @@ change" (red-team 2b A1, applied late). The fix was not written in version 1, al
 >     `code_crc32` as the shipped `e1l_ratchet.py`.
 >   - Batch 51 (version 4): none; all 21 jobs ran at the freeze commit (`prereg/b51_RESULTS.md`).
 >   - Batch 52 (version 5): none; all 21 jobs ran at the freeze commit (`prereg/b52_RESULTS.md`).
+>   - Batches 53–56 (version 6): none; all 87 jobs ran at the freeze commit. An automated chain certified each batch's
+>     hashes and run commit, ran the strict manipulation check, ran the frozen scorer and wrote `prereg/bNN_RESULTS.md`
+>     (machine-written) with no LLM in the loop.
 > - **Times** in the table are the freeze commits' stamps; the prereg headers' "written from" times are the same
 >   stamps, not writing start times. The runner logs show every scored job starting after its batch's freeze.
 > - **Paths:** preregs refer to `designs/…`; in this repository those files are in `prereg/`.
@@ -123,13 +142,24 @@ decoder mutation SD, far below the 0.60 bar (the pre-registered outcome "load he
 decoder mutation together (version 4) gives the same outcome: the bits beat the key a little, but accuracy stays at
 0.52 ("total load helps, no code") [L.OUTCOME]. Mutation load is part of the obstacle, but lowering it, encoder and
 decoder alike, does not let a code be discovered within 400 generations. Lower mutation also slows the search.
+Longer runs from scratch (version 6) give the registered outcomes "the gain grows, no code" at 2000 generations
+[H.OUTCOME] and "no code and no growth by 10000 generations" [J.OUTCOME]. Decoded accuracy stays at about 0.51–0.53
+at every load tested. The one registered growth of the bits gain is small (+0.009 in reward, at the lowest load);
+post hoc, it comes from the constant-key twin getting worse, not the bits improving. At L2 the gain has reversed by
+10000 generations.
 A grounded test (version 5) gives a code a foothold: one bit whose genes never mutate heritably, passing on the
 parent's estimate of one rule feature (decoded accuracy 0.83 when alone). By the pre-registered rule the outcome is
 "partial extension": the free bits carry a trace of extra rule information (+0.02 in sign accuracy) [M.OUTCOME].
 Post hoc (not registered), they cost reward (−0.14 at 400 generations, −0.27 at 2000), erode the grounded bit, and do
 worse at 2000 generations than at 400. So, at the standard mutation load and in this decoder family, a guaranteed
 convention does not help others to be found, and free mutating bits fail to hold it: holding a code is an obstacle
-as well as discovering one. The methods lesson: when a receiver's decoder is heritable and large enough to hold the world,
+as well as discovering one. Version 6 tests the erosion route. A decoder in which the free bits cannot write onto
+the grounded feature gives the registered outcome "decoder route" [F.OUTCOME]: it detectably restores much of the
+grounded bit's accuracy, but reward is not detectably changed and the free bits still cost reward. Post hoc, once
+wrong-sign lock-in is folded out, the shield accounts for about half of the erosion and a residual erosion is
+detected, so the parents' route is not excluded. At low mutation load the grounded design
+again gives "partial extension" [I.OUTCOME], with no code and no detected erosion; post hoc, across batches and hosts,
+its reward cost is smaller. The methods lesson: when a receiver's decoder is heritable and large enough to hold the world,
 an evolved "code" needs a constant-key control and a changing world before it is called a code.
 
 ## 1. Question
@@ -216,8 +246,9 @@ lineage-matched messages (batch 30).
 - "F32", a rule with 32 features (batch 36).
 
 **Host class.** e1b-family results depend on the CPU's numerical class.
-- Batch 25 and batches 36–41 ran on msi (intel-1); batches 29 and 30 ran on PIT (amd-1).
-- Every comparison is within one class, paired by seed.
+- Batch 25 and batches 36–41 ran on msi (intel-1); batches 29 and 30 ran on PIT (amd-1). Batches 44–53 and 56 ran
+  on msi, batch 54 on nucbox (amd-1) and batch 55 on laptop (AMD; its numerical class was not recorded).
+- Every registered comparison is within one batch on one host, paired by seed.
 
 ## 3. The cautionary half: an evolved code that is genetic memory
 
@@ -435,11 +466,20 @@ Values and CIs: [W.per_G.*]. Cells: [W.cells.*].
   - Mutation load is part of the obstacle, but lowering it, encoder and decoder alike, does not let a code be
     discovered within 400 generations. Lower mutation also slows the search. Maintenance is not the whole obstacle:
     within 400 generations, discovery is limited too.
+  - Runs of 2000 and 10000 generations from scratch do not yield a code at any load tested (§4.9, version 6). The
+    bits gain grows only at the lowest load, only a little, and (post hoc) through the key twin's decline; at L2 it
+    reverses by 10000 generations. So the from-scratch negative is not a 400-generation artefact, at
+    these loads, in this decoder family (frame F, k 8, static world).
   - Given a grounded bit whose genes never mutate heritably, evolution does not build on it, at 400 or at 2000
-    generations (§4.8, version 5). The free bits erode the grounded bit (by a route not measured), so at the standard
-    mutation load and in this decoder family, holding a code is an obstacle too.
+    generations (§4.8, version 5). The free bits erode the grounded bit, so at the standard mutation load and in this
+    decoder family, holding a code is an obstacle too. Under the registered (raw) measure, most of that erosion
+    runs through the free bits' decoder columns; post hoc, with wrong-sign lock-in folded out, about half does, and
+    the rest remains. Shielding the grounded feature from them detectably restores much of the bit, but not the
+    reward. At low load the erosion is not detected and (post hoc, across batches and hosts) the cost is smaller,
+    but no code builds on the bit either (§4.9).
 - **What this does not show:** that no code can evolve in any architecture. A decoder that can stay silent on a
-  feature, a nonlinear decoder, a run longer than 2000 generations (or longer than 400 at low load or from scratch),
+  feature, a nonlinear decoder, a run longer than 10000 generations from scratch at L1/L2 (2000 at D05/L3 and in the
+grounded setup; 400 for k 16 or a changing world), other mutation loads,
   a learned rather than inherited decoder, or a world in which a partial
   code pays at once could all differ (§7). Paper 15 of this series finds that a different channel (per-trial messages
   about the choices at hand) does yield an inherited code. That is a different channel, not a test of this one.
@@ -696,20 +736,135 @@ Values: [M.cells.*].
     grounded-only and key arms stay flat. SOR falls slightly (−0.007 [M.reported.SOR_FG_2000_minus_400]).
   - For the grounded setup at standard load, "longer runs untested" no longer holds: a 2000-generation run was
     tested, and it went the wrong way.
-  - The from-scratch arms of batches 39, 48 and 51 were not run beyond 400 generations.
+  - The from-scratch arms of batches 39, 48 and 51 were not run beyond 400 generations (until version 6: §4.9,
+    batches 54 and 56).
 - **Mechanism (a hypothesis; decoder weights and parents' estimates were not logged).** The erosion has at least two
   plausible routes, consistent with the data:
   - the free bits' decoder columns, which evolve freely, write noise onto the grounded feature;
   - parents learn under a noisier message with lower trust, so their estimate of feature 0 may itself be worse, and
     the grounded bit faithfully passes on the worse belief.
-  - A decoder in which the free bits could not write onto the grounded feature would remove only the first route.
-    That is untested.
+  - A decoder in which the free bits cannot write onto the grounded feature removes the first route and its
+    downstream effect on parents' feature-0 estimates. Batch 53 (§4.9, version 6) tests this.
 - **Reading, scoped to this decoder family and the standard mutation load.**
   - Extending a code cannot be separated from discovering it in this design: in a linear sign code over independent
     features, a grounded bit on feature 0 gives the free bits no scaffold for features 1–15.
   - What batch 52 adds is evidence on holding. Free, mutating bits degrade an existing convention, and a guaranteed
     convention does not help others to be found. This fits §4.5 (a seeded code erodes under mutation load).
-- **Load.** Batch 52 used the standard mutation SDs. Longer runs at low load (§4.6, §4.7) remain untested.
+- **Load.** Batch 52 used the standard mutation SDs. Batch 55 (§4.9) runs the same design at low load. Batches 54 and
+  56 (§4.9) run the from-scratch arms for longer.
+
+### 4.9 Batches 53–56 (version 6): the erosion route, a grounded bit at low load, and longer runs from scratch
+
+Four batches were frozen together (commit 56bcff2) and run as one unattended queue, each on one host: 53 and 56 on
+msi, 54 on nucbox, 55 on laptop. Every contrast below is within a batch: paired over 30 fresh seeds, readout over the
+last third of each run by generation number, bootstrap B 10000, seed 12345. All validity gates passed
+[F.verdicts.*, H.verdicts.*, I.verdicts.*, J.verdicts.*].
+
+**Batch 53: a shielded decoder (registered outcome "decoder route") [F.OUTCOME].**
+- **Design.** `e1p_ratchet.py` adds flag S: the free bits' decoder entries for rule feature 0 are held at 0,
+  including at the child's decode. The arms are e8FG (batch 52's design), e8FGS (shielded), e8FG1 (grounded bit
+  only), and a key twin and k0. All run at the standard load.
+- **The erosion replicates.** SO0(e8FG1) − SO0(e8FG) is +0.137 [+0.052, +0.214] at 400 generations [F.tests.V-E].
+- **P-1 HIT.** The shield reduces the erosion: SO0(e8FGS) − SO0(e8FG) is +0.110 [+0.074, +0.146] [F.tests.P-1]. At
+  2000 generations it is +0.177 [+0.128, +0.225] (P-3 HIT) [F.tests.P-3].
+- **P-2 miss.** No residual erosion is detected under the shield: SO0(e8FG1) − SO0(e8FGS) is +0.027 [−0.038, +0.091]
+  [F.tests.P-2]; at 2000 it is +0.033 [−0.054, +0.115] (P-4 miss) [F.tests.P-4]. This is weak evidence of absence:
+  the upper bound allows a residual of up to about two thirds of the erosion. The SO0 contrasts are noisy: even the
+  grounded-only arm's mean SO0 has a wide CI, 0.773 [0.655, 0.879] [F.tests.V-G.SO0_G1].
+- **Reported.** The shield's share of the erosion is 0.80 [0.54, 1.67] at 400 generations and 0.84 [0.59, 1.48] at
+  2000 [F.reported.shield_share_of_erosion_g400, F.reported.shield_share_of_erosion_g2000]. These are ratios of
+  means whose denominator's bootstrap distribution reaches near zero, hence the wide CIs.
+- **Post hoc (not registered): wrong-sign lock-in.** Raw SO0 is bimodal: at 400 generations, 5 of 30 tags in e8FG and
+  in e8FGS, and 6 in e8FG1, lock onto the wrong sign (SO0 < 0.5) [O.q_b53_g400_e8FG_wrong_sign_tags,
+  O.q_b53_g400_e8FGS_wrong_sign_tags, O.q_b53_g400_e8FG1_wrong_sign_tags]. Folded around 0.5 (0.5 + |SO0 − 0.5|,
+  i.e. how strongly the bit carries the feature, whatever its sign):
+  - the shield still helps: +0.118 [+0.087, +0.151] [O.q_b53_g400_folded_P1_FGS_minus_FG];
+  - a residual erosion under the shield IS detected: +0.117 [+0.070, +0.168] at 400 and +0.140 [+0.081, +0.201] at
+    2000 [O.q_b53_g400_folded_P2_FG1_minus_FGS, O.q_b53_g2000_folded_P2_FG1_minus_FGS];
+  - the shield accounts for about half of the erosion (0.50 at 400, 0.56 at 2000) [O.q_b53_g400_folded_shield_share,
+    O.q_b53_g2000_folded_shield_share].
+  - On this measure the pattern is that of "both routes". The registered outcome stands as frozen; this post hoc
+    measure qualifies its strength.
+- **The reward cost remains (P-5, P-6 HIT).** The shielded free bits still cost reward against the grounded bit
+  alone: R(e8FG1) − R(e8FGS) is +0.117 [+0.105, +0.130] at 400 and +0.229 [+0.197, +0.258] at 2000 [F.tests.P-5,
+  F.tests.P-6]. The shield does not detectably change reward: R(e8FGS) − R(e8FG) is +0.001 [−0.007, +0.007] at 400 and +0.012 [−0.003, +0.030] at 2000
+  [F.reported.R_FGS_minus_FG_g400, F.reported.R_FGS_minus_FG_g2000].
+- **Reading (registered, scoped to this family and the standard load).**
+  - Under the registered (raw) measure, most of the grounded bit's erosion runs through the free bits' decoder columns
+    writing onto its feature: route 1 of §4.8, including its downstream effect on parents' feature-0 estimates (the
+    shield also cleans the parent's own decode).
+  - Route 2 through other channels (trust, other features) is not detected under the registered measure. Post hoc,
+    folded, a residual is detected (above), so it is not ruled out and is plausibly present.
+  - Post hoc (not registered): restoring the grounded bit's accuracy does not restore reward. The free bits' reward
+    cost must therefore run through something other than feature 0, for example their writes onto the other
+    features and the memo channel, or the trust collapse (lt −1.42 shielded vs +0.09 grounded-only at 400)
+    [F.cells.e8FGS_g400.lt, F.cells.e8FG1_g400.lt]. This was not measured.
+
+**Batch 55: a grounded bit at low load (registered outcome "partial extension") [I.OUTCOME].**
+- **Design.** Batch 52's design and rules, at batch 51's L2 load (encoder SD 0.025, decoder SD 0.005), run on
+  laptop.
+- **No code builds on the bit (P-1, P-4 miss).** SOR(e8FG) is 0.520 at 400 generations and 0.531 at 2000, far below
+  the 0.60 bar [I.tests.P-1.SOR, I.tests.P-4.SOR].
+- **The free bits carry a trace of rule information (P-3, P-5 HIT).** SOR(e8FG) − SOR(e8FG1) is +0.020 [+0.014,
+  +0.025] at 400 and +0.031 [+0.027, +0.035] at 2000 [I.tests.P-3, I.tests.P-5]. This sets the label.
+- **They still cost reward (P-2 miss).** R(e8FG) − R(e8FG1) is −0.030 [−0.039, −0.020] at 400 and −0.061 [−0.074,
+  −0.048] at 2000 [I.tests.P-2, I.reported.R_FG_minus_FG1_g2000].
+- **No erosion is detected (P-6 miss).** SO0(e8FG1) − SO0(e8FG) is +0.001 [−0.026, +0.023] at 400 [I.tests.P-6] and
+  +0.041 [−0.016, +0.090] at 2000 [I.reported.SO0_erosion_g2000]. The 400-generation upper bound is informative: any
+  erosion there is at most about 0.02.
+- Post hoc (not registered), across batches, hosts and seeds: the cost at 400 generations is about a fifth of batch
+  52's (−0.137 at the standard load) [M.tests.P-2]. This is consistent with lower load reducing the erosion and the
+  cost of free bits, but batch 55 has no standard-load arm, and absolute levels differ between seed sets and hosts.
+  L2 also lowers both heritable mutation and the per-birth decode noise on the grounded column; this design cannot
+  separate them. Either way, the grounded bit is still not built on.
+
+**Batch 54: 2000 generations from scratch at four loads (registered outcome "the gain grows, no code")
+[H.OUTCOME].**
+- **Design.** The arms e8F and e8Fc at L1 (0.05, 0.02), D05 (0.05, 0.005; batch 48), L2 (0.025, 0.005) and L3 (0.01,
+  0.002; batch 51), plus k0, all run on nucbox. The late window is 1334–1999; the early window, 266–399, comes from
+  the same runs. Under the constant key, encoder SD is inert, so D05 and L2 share one control trajectory (identical
+  in every scored column; the manipulation check passed on rule_share only).
+- **No code (P-1 miss).** Decoded accuracy SO(e8F, late) is 0.509, 0.528, 0.528 and 0.524 at L1, D05, L2 and L3
+  [H.per_level.*.SO.late]. The anchor L1 has no code (P-2 HIT).
+- **Gain at 2000 generations.**
+  - P-3 HIT at L3 only (Holm): GROW = A(late) − A(early) is +0.009 [+0.004, +0.015] [H.per_level.L3.GROW.early].
+  - P-4 HIT at L3: A(late) is +0.016 [+0.009, +0.024] [H.per_level.L3.A.late].
+  - At D05 and L2 the gain shrinks: GROW is −0.010 [−0.019, 0.000] (the upper bound is at zero) and −0.008 [−0.016, −0.001]; A(late) is
+    +0.007 and +0.008, with CIs including 0 [H.per_level.D05.*, H.per_level.L2.*].
+  - At L1 the bits fall far below the key: A(late) is −0.147 [−0.161, −0.134] [H.per_level.L1.A.late].
+- Post hoc (not registered): the registered growth at L3 is the key twin getting worse. Its reward falls −0.011
+  [−0.014, −0.008] from the early to the late window, while the bits arm's does not change (−0.002 [−0.007,
+  +0.004]) [O.q_b54_L3_d_key_early_to_late, O.q_b54_L3_d_bits_early_to_late].
+
+**Batch 56: 10000 generations from scratch (registered outcome "no code and no growth by 10000 generations")
+[J.OUTCOME].**
+- **Design.** The arms e8F and e8Fc at L1 and L2, plus k0, all run on msi. Windows: late 6667–9999 (a window mean,
+  not an endpoint), mid 1334–1999, early 266–399.
+- **No code (P-1 miss).** At L2, A(late) is −0.046 [−0.064, −0.027] and SO(e8F, late) is 0.532
+  [J.per_level.L2.A.late, J.per_level.L2.SO.late]. L1 has no code (P-2 HIT).
+- **No growth (P-3, P-4 miss).** At L2 the gain reverses: +0.019 [+0.010, +0.029] in the mid window, −0.046 late
+  (GROW mid −0.065 [−0.077, −0.051]) [J.per_level.L2.A.mid, J.per_level.L2.GROW.mid]. SO is flat at about 0.52–0.53
+  in every window [J.per_level.L2.SO.*]. At L1 the bits fall to −0.312 [−0.334, −0.284] below the key
+  [J.per_level.L1.A.late].
+- **Not in conflict with batch 54.** Batch 54's "the gain grows" was a Holm result over three low loads, met only at
+  L3, at 2000 generations. Batch 56 tests L2 alone, to 10000.
+- Post hoc (not registered): from the mid to the late window at L2, both arms lose reward. The bits arm falls −0.085
+  [−0.096, −0.073] and the key twin −0.020 [−0.034, −0.006] [O.q_b56_L2_d_bits_mid_to_late,
+  O.q_b56_L2_d_key_mid_to_late].
+
+**Reading (registered labels; scope: this decoder family, frame F, k 8, these loads, 30 seeds per batch).**
+- **Longer runs.** The limitation "longer runs untested" is closed for the from-scratch arms at the loads tested.
+  No code evolves at 2000 generations (four loads) or 10000 generations (L1 and L2). The small low-load bits gain
+  does not build into a code. Over long runs it shrinks or reverses, except for a small registered rise at L3 that,
+  post hoc, comes from the key twin.
+- **No channel beats none.** At every load, both the bits arm and the key arm earn less than no channel (except the
+  L3 bits arm, +0.006, CI including 0) [H.per_level.*.e8F_minus_k0, H.per_level.*.key_minus_k0,
+  J.per_level.*.e8F_minus_k0].
+- **Grounded setup.** Shielding the free bits' decoder columns detectably restores much of the grounded bit (raw:
+  most of the erosion; post hoc, folded: about half). It does not make the free bits build on the bit, and the free
+  bits still cost reward.
+- Post hoc (not registered), across batches and hosts: at low load no erosion is detected and the cost is about a
+  fifth of batch 52's.
 
 ## 5. The trust gene collapses: a response to a near-noise message, not a cause
 
@@ -764,7 +919,7 @@ Values: [M.cells.*].
 ## 7. Limitations
 
 - **One encoder/decoder family:** a linear sign code with an inherited decoder (batch 41 adds per-feature trust
-  and a trust floor), k ≤ 16, and 400 generations (2000 in batch 52's grounded setup). A nonlinear or learned decoder is untested.
+  and a trust floor), k ≤ 16, and 400 generations (400 and 2000 in batches 52, 53 and 55; 2000 in batch 54; 10000 in batch 56). A nonlinear or learned decoder is untested.
 - **One learner and two world families,** both paper 6's design (F 16 and F 32).
 - **The fixed code is one particular hand design.**
 - **The redraw is a full redraw** of the rule and maps. Partial or correlated change is not tested.
@@ -779,12 +934,17 @@ Values: [M.cells.*].
   validity gate missed once (batch 44, by 0.004), and the window was changed for batch 47 after seeing that result.
   Post hoc, batch 47 also passes the original window.
   - From scratch, neither lower decoder mutation alone (§4.6) nor lower encoder and decoder mutation together (§4.7)
-    yields a code within 400 generations; both also slow the search. Longer runs at low load are untested.
+    yields a code within 400 generations; both also slow the search. Runs of 2000 generations (four loads, batch 54)
+    and 10000 generations (L1 and L2, batch 56) do not yield one either (§4.9). Other loads, and longer runs, are
+    untested.
   - With a grounded bit that never mutates heritably (§4.8), the free bits do not extend the code at 400 or 2000
     generations, and they erode the grounded bit. The route is plausibly the free decoder columns or the parents'
-    degraded estimates; neither was logged. A decoder in which free bits could not write onto the grounded feature
-    is untested.
-- **Host class.** Batches ran on two numerical classes. Every contrast is within one class.
+    degraded estimates. Shielding the grounded feature from the free bits' decoder columns (batch 53) detectably restores
+    much of the grounded bit's accuracy (about half of the erosion, post hoc, folded) but not reward. Decoder weights were still not logged, and the shield was tested at
+    the standard load only.
+- **Host class.** Batches ran on msi (intel-1), PIT and nucbox (amd-1) and laptop (class not recorded). Every
+  registered contrast is within one batch on one host. Comparisons across batches (e.g. batch 55 against batch 52)
+  are post hoc and cross-host, on different seeds.
 
 ## 8. Related work
 
@@ -836,13 +996,16 @@ Values: [M.cells.*].
     - `e1j_ratchet.py` (batches 44 and 47, version 2: a seeded code (S) and no decoder mutation (m); logs `so_k`);
     - `e1l_ratchet.py` (batch 48, version 3: e1f plus `--sd-d`, the decoder mutation SD; it reproduces e1f at the
       default);
-    - `e1n_ratchet.py` (batch 51, version 4: e1l plus `--sd-e`, the encoder mutation SD; it reproduces e1l at the
+    - `e1n_ratchet.py` (batch 51, version 4, and batches 54 and 56 unchanged: e1l plus `--sd-e`, the encoder mutation SD; it reproduces e1l at the
       default);
     - `e1o_ratchet.py` (batch 52, version 5: e1f plus flags G and G1, a grounded mutation-free bit; it reproduces e1f
       without them);
-  - the frozen scorers, including `b37_score_d1.py` (deviation D1);
+    - `e1p_ratchet.py` (batches 53 and 55, version 6: e1o plus flag S, the shield, and `--sd-e`/`--sd-d`; it
+      reproduces e1o without them, checked before freezing);
+  - the frozen scorers, including `b37_score_d1.py` (deviation D1), and `qalife_common.py` (the shared reader and
+    bootstrap of batches 53–56, frozen with them);
   - `mancheck.py`;
-  - `analysis/p13_extra.py`, `p13_v2.py`, `p13_v3.py`, `p13_v5.py`, `p13_v6.py`, `p13_v7.py` and `p13_v8.py` (post hoc);
+  - `analysis/p13_extra.py`, `p13_v2.py`, `p13_v3.py`, `p13_v5.py`, `p13_v6.py`, `p13_v7.py`, `p13_v8.py` and `p13_v9.py` (post hoc);
   - `reproduce_numbers.py` (numpy only) and its output `numbers.txt`.
 - **`repro/runs/j2live/`:** every scored run's `log.csv`, `transfer.csv` and `config.json` (and `qlog.csv` for
   batch 41's P arms).

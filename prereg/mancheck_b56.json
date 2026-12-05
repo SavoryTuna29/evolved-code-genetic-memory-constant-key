@@ -1,0 +1,277 @@
+{
+ "runs": {
+  "e1n_e8F_L1_g10000_b56": [
+   "e1n_e8F_L1_g10000_b56_?"
+  ],
+  "e1n_e8Fc_L1_g10000_b56": [
+   "e1n_e8Fc_L1_g10000_b56_?"
+  ],
+  "e1n_e8F_L2_g10000_b56": [
+   "e1n_e8F_L2_g10000_b56_?"
+  ],
+  "e1n_e8Fc_L2_g10000_b56": [
+   "e1n_e8Fc_L2_g10000_b56_?"
+  ],
+  "e1n_k0_g10000_b56": [
+   "e1n_k0_g10000_b56_?"
+  ]
+ },
+ "arm_tokens": {
+  "e1n_e8F_L1_g10000_b56": [
+   "e1n_e8F_L1_g10000_b56_"
+  ],
+  "e1n_e8Fc_L1_g10000_b56": [
+   "e1n_e8Fc_L1_g10000_b56_"
+  ],
+  "e1n_e8F_L2_g10000_b56": [
+   "e1n_e8F_L2_g10000_b56_"
+  ],
+  "e1n_e8Fc_L2_g10000_b56": [
+   "e1n_e8Fc_L2_g10000_b56_"
+  ],
+  "e1n_k0_g10000_b56": [
+   "e1n_k0_g10000_b56_"
+  ]
+ },
+ "fields": [
+  {
+   "arms": [
+    "e1n_e8F_L1_g10000_b56"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8F_L1_g10000_b56"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8F_L1_g10000_b56"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8F_L1_g10000_b56"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1n_e8F_L1_g10000_b56"
+   ],
+   "key": "SD_E",
+   "value": 0.05
+  },
+  {
+   "arms": [
+    "e1n_e8F_L1_g10000_b56"
+   ],
+   "key": "SD_D",
+   "value": 0.02
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g10000_b56"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g10000_b56"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g10000_b56"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g10000_b56"
+   ],
+   "key": "MODE",
+   "value": "c"
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g10000_b56"
+   ],
+   "key": "SD_E",
+   "value": 0.05
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L1_g10000_b56"
+   ],
+   "key": "SD_D",
+   "value": 0.02
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g10000_b56"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g10000_b56"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g10000_b56"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g10000_b56"
+   ],
+   "key": "MODE",
+   "value": "none"
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g10000_b56"
+   ],
+   "key": "SD_E",
+   "value": 0.025
+  },
+  {
+   "arms": [
+    "e1n_e8F_L2_g10000_b56"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g10000_b56"
+   ],
+   "key": "K",
+   "value": 8
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g10000_b56"
+   ],
+   "key": "FRAME",
+   "value": 1
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g10000_b56"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g10000_b56"
+   ],
+   "key": "MODE",
+   "value": "c"
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g10000_b56"
+   ],
+   "key": "SD_E",
+   "value": 0.025
+  },
+  {
+   "arms": [
+    "e1n_e8Fc_L2_g10000_b56"
+   ],
+   "key": "SD_D",
+   "value": 0.005
+  },
+  {
+   "arms": [
+    "e1n_k0_g10000_b56"
+   ],
+   "key": "K",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_k0_g10000_b56"
+   ],
+   "key": "FRAME",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_k0_g10000_b56"
+   ],
+   "key": "REDRAW",
+   "value": 0
+  },
+  {
+   "arms": [
+    "e1n_k0_g10000_b56"
+   ],
+   "key": "MODE",
+   "value": "none"
+  }
+ ],
+ "differ": [
+  [
+   "e1n_e8F_L1_g10000_b56",
+   "e1n_e8Fc_L1_g10000_b56"
+  ],
+  [
+   "e1n_e8F_L1_g10000_b56",
+   "e1n_e8F_L2_g10000_b56"
+  ],
+  [
+   "e1n_e8F_L1_g10000_b56",
+   "e1n_e8Fc_L2_g10000_b56"
+  ],
+  [
+   "e1n_e8F_L1_g10000_b56",
+   "e1n_k0_g10000_b56"
+  ],
+  [
+   "e1n_e8Fc_L1_g10000_b56",
+   "e1n_e8F_L2_g10000_b56"
+  ],
+  [
+   "e1n_e8Fc_L1_g10000_b56",
+   "e1n_e8Fc_L2_g10000_b56"
+  ],
+  [
+   "e1n_e8Fc_L1_g10000_b56",
+   "e1n_k0_g10000_b56"
+  ],
+  [
+   "e1n_e8F_L2_g10000_b56",
+   "e1n_e8Fc_L2_g10000_b56"
+  ],
+  [
+   "e1n_e8F_L2_g10000_b56",
+   "e1n_k0_g10000_b56"
+  ],
+  [
+   "e1n_e8Fc_L2_g10000_b56",
+   "e1n_k0_g10000_b56"
+  ]
+ ],
+ "max_identical_frac": 0.0
+}
